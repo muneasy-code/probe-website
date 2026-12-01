@@ -1022,3 +1022,66 @@ main .editorial-materials .contact-downloads-list .news-preview-card a:hover { b
 @media (max-width: 720px) {
   main .editorial-materials .contact-downloads-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Network: compact editorial introduction, with no legacy mobile back link. */
+body.page-network-mobile main > section > .network-mobile-container {
+  width: min(1440px, calc(100% - var(--editorial-gutter) * 2));
+  max-width: 1440px; margin-inline: auto; box-sizing: border-box;
+}
+body.page-network-mobile main .network-mobile-hero {
+  padding-block: clamp(32px, 3.6vw, 56px) !important;
+}
+body.page-network-mobile main .network-mobile-hero > .network-mobile-container {
+  position: relative; isolation: isolate;
+}
+body.page-network-mobile main .network-mobile-hero > .network-mobile-container::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 4%;
+  width: clamp(110px, 22%, 250px); aspect-ratio: 465 / 422;
+  background: url("../assets/probe-2026/probe-bildmarke.webp") center / contain no-repeat;
+  opacity: .055; pointer-events: none; z-index: -1;
+}
+body.page-network-mobile main .network-mobile-hero h1 {
+  font-family: var(--editorial-header-font); font-weight: 750;
+  font-size: clamp(2.1rem, 3.45vw, 3.85rem) !important;
+  line-height: 1.12 !important; letter-spacing: var(--editorial-title-tracking);
+  max-width: none !important; width: auto; overflow-wrap: break-word;
+  margin: 0; text-wrap: initial;
+}
+body.page-network-mobile main .network-mobile-hero .network-mobile-eyebrow {
+  font-family: var(--editorial-font); font-size: .79rem; letter-spacing: .045em;
+  font-weight: 700; margin-block-end: 12px;
+}
+body.page-network-mobile main .network-mobile-hero .network-mobile-intro {
+  font-family: var(--editorial-font); max-width: 72ch !important;
+  font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.65;
+  margin-block-start: 16px;
+}
+body.page-network-mobile main .network-mobile-list .network-mobile-container {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.5vw, 36px);
+}
+body.page-network-mobile main .network-mobile-list .network-mobile-card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  box-sizing: border-box; min-width: 0; padding: clamp(22px, 2.6vw, 36px);
+  border: 1px solid var(--editorial-line); border-radius: 0;
+  border-end-start-radius: 26px; background: var(--editorial-paper);
+  box-shadow: none;
+}
+body.page-network-mobile main .network-mobile-card h3 {
+  font-family: var(--editorial-header-font); font-weight: 700; line-height: 1.2;
+  letter-spacing: var(--editorial-title-tracking); overflow-wrap: break-word;
+}
+body.page-network-mobile main .network-mobile-card p {
+  font-family: var(--editorial-font); font-size: .98rem; line-height: 1.6;
+  margin-block: 12px 24px;
+}
+body.page-network-mobile main .network-mobile-card > a {
+  margin-block-start: auto; border-radius: 6px; min-height: 44px;
+}
+@media (max-width: 820px) {
+  body.page-network-mobile main .network-mobile-hero h1 {
+    font-size: clamp(1.95rem, 7.5vw, 3.15rem) !important;
+  }
+  body.page-network-mobile main .network-mobile-list .network-mobile-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
