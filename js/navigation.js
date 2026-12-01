@@ -25,5 +25,5 @@
       toggle.focus();
     }
   });
-  matchMedia("(max-width: 1150px)").addEventListener("change", () => setOpen(false));
+  matchMedia("(max-width: 1240px)").addEventListener("change", () => setOpen(false));
 })();
