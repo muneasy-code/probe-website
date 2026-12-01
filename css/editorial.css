@@ -125,8 +125,16 @@ body > header .header-inner {
   min-height: 78px; gap: clamp(14px, 2vw, 34px); padding: 0; background: #fff;
 }
 body > header .mobile-header-top { display: flex; gap: 12px; align-items: center; }
+body > header .logo {
+  display: inline-flex; align-items: center; flex: 0 0 auto; padding: 0;
+  width: auto; height: auto;
+}
 body > header .logo-img {
-  display: block; width: clamp(104px, 12vw, 158px); height: auto; margin: 0; max-height: 56px;
+  display: block; width: auto; height: 56px; max-width: none; max-height: none;
+  object-fit: contain; flex: 0 0 auto; margin: 0;
+}
+@media (max-width: 1240px) {
+  body > header .logo-img { height: 48px; }
 }
 body > header .main-nav { min-width: 0; margin: 0; gap: clamp(14px, 1.5vw, 26px); }
 body > header .main-nav a,
@@ -187,7 +195,7 @@ body > header .menu-toggle { display: none; }
 
 @media (max-width: 380px) {
   body > header .header-inner, body > header .mobile-header-top { gap: 8px; }
-  body > header .logo-img { width: 100px; }
+  body > header .logo-img { width: auto; height: 43px; }
   body > header .language-switcher .language-menu-trigger {
     min-width: 0; max-width: 40vw; padding-inline: 8px; gap: 7px; font-size: .88rem;
   }
