@@ -161,6 +161,12 @@ body > header .menu-toggle { display: none; }
 @media (min-width: 1400px) {
   body > header .main-nav a, body.page-home > header .main-nav a { font-size: 1.1rem; }
 }
+@media (min-width: 1241px) and (max-width: 1399px) {
+  :root:is(:lang(ru), :lang(uk)) body > header .main-nav { gap: 12px; }
+  :root:is(:lang(ru), :lang(uk)) body > header .main-nav a {
+    font-size: .99rem;
+  }
+}
 @media (max-width: 1240px) {
   body > header .header-inner { min-height: 65px; width: calc(100% - var(--editorial-gutter) * 2); }
   body > header .mobile-header-top { flex-direction: row; justify-content: start; width: auto; }
@@ -293,7 +299,7 @@ body.page-home .mobile-entry h1 {
 }
 @media (min-width: 1051px) {
   body.page-home .campaign-hero .campaign-hero-copy h1 {
-    font-size: clamp(2.55rem, 3.8vw, 4.35rem);
+    font-size: clamp(2.5rem, 3.55vw, 3.65rem);
   }
 }
 body.page-home .campaign-hero h1 span, body.page-home .probe-editorial-values { color: var(--editorial-petrol); }
