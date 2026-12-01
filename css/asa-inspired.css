@@ -74,3 +74,12 @@ body.page-home .probe-editorial-values span::before {content:"✓";color:var(--p
 }
 body.page-home a:focus-visible,body.page-home button:focus-visible{outline:3px solid #14796f;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body.page-home .probe-wayfinding-inner>a,body.page-home .campaign-hero .campaign-button{transition:none!important}}
+
+/* Editorial photo variety: individual guidance also takes place beyond the ward. */
+body.page-home .audience-card-people .audience-card-media img{object-position:70% 48%;filter:none}
+body.page-home .campaign-story-image img{object-position:50% 43%;filter:none}
+@media(max-width:820px){
+ body.page-home .mobile-entry-card--person::before{background-image:linear-gradient(90deg,#fff 7%,rgba(255,255,255,.99) 38%,rgba(255,255,255,.88) 60%,rgba(255,255,255,.20) 100%),url("../campaign-everyday-arrival.webp");background-position:78% center}
+ html[dir="rtl"] body.page-home .mobile-entry-card--person::before{background-image:linear-gradient(270deg,#fff 7%,rgba(255,255,255,.99) 38%,rgba(255,255,255,.88) 60%,rgba(255,255,255,.20) 100%),url("../campaign-everyday-arrival.webp");background-position:50% center}
+ body.page-home .mobile-entry-detail .mobile-flow-image--person{background-image:url("../campaign-everyday-arrival.webp");background-position:72% 45%}
+}
