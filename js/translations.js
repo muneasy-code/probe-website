@@ -66,7 +66,7 @@
                 aboutCtaLabel: "Unterstützung", aboutCtaTitle: "Sie möchten wissen, ob ProBe zu Ihrer Situation passt?", aboutCtaBtn: "Kontakt aufnehmen",
 
                 supportPageLabel: "Unterstützung",
-                supportHeroTitle: "Orientieren.<br>Einsteigen.<br>Anerkennung klären.<br>Weiterkommen.",
+                supportHeroTitle: "Orientieren. Einsteigen.<br><span>Anerkennung klären. Weiterkommen.</span>",
                 supportHeroText: "Ob erster Einstieg, FSJ/BFD, Ausbildung, Anerkennung oder bereits im Beruf: ProBe begleitet Menschen mit Migrationsgeschichte auf ihrem Weg in die Pflege. Einrichtungen unterstützen wir bei Einarbeitung, Integration und Beschäftigung.",
                 supportHeroFact: "ProBe steht Einrichtungen jeder Trägerschaft zur Verfügung.",
                 supportParticipantsLabel: "Für Teilnehmende",
@@ -176,7 +176,7 @@
                 aboutCtaLabel: "Support", aboutCtaTitle: "Would you like to know whether ProBe is right for your situation?", aboutCtaBtn: "Get in touch",
 
                 supportPageLabel: "Support",
-                supportHeroTitle: "Find direction.<br>Get started.<br>Clarify recognition.<br>Move forward.",
+                supportHeroTitle: "Find direction. Get started.<br><span>Clarify recognition. Move forward.</span>",
                 supportHeroText: "Whether first entry, FSJ/BFD, vocational training, professional recognition or already working: ProBe supports people with a migration background on their path into nursing. We support institutions with onboarding, integration and employment.",
                 supportHeroFact: "The service is open to institutions of all types of provider.",
                 supportParticipantsLabel: "For participants",
@@ -289,7 +289,7 @@
                 aboutCtaLabel: "الدعم", aboutCtaTitle: "هل ترغبون في معرفة ما إذا كان ProBe مناسبًا لوضعكم؟", aboutCtaBtn: "تواصلوا معنا",
 
                 supportPageLabel: "الدعم",
-                supportHeroTitle: "التوجيه.<br>البدء.<br>توضيح الاعتراف.<br>التقدم.",
+                supportHeroTitle: "التوجيه. البدء.<br><span>توضيح الاعتراف. التقدم.</span>",
                 supportHeroText: "سواء كانت البداية الأولى أو FSJ/BFD أو التدريب المهني أو الاعتراف بالمؤهلات أو العمل بالفعل، يرافق ProBe الأشخاص ذوي تجربة الهجرة في طريقهم إلى مجال الرعاية. كما ندعم المؤسسات في التهيئة للعمل والاندماج والتوظيف.",
                 supportHeroFact: "الخدمة متاحة للمؤسسات بجميع أنواع الجهات المشغلة.",
                 supportParticipantsLabel: "للمشاركين",
@@ -402,7 +402,7 @@
                 aboutCtaLabel: "Поддержка", aboutCtaTitle: "Хотите узнать, подходит ли ProBe для вашей ситуации?", aboutCtaBtn: "Связаться с нами",
 
                 supportPageLabel: "Поддержка",
-                supportHeroTitle: "Сориентироваться.<br>Начать.<br>Разобраться с признанием.<br>Двигаться дальше.",
+                supportHeroTitle: "Сориентироваться. Начать.<br><span>Разобраться с признанием. Двигаться дальше.</span>",
                 supportHeroText: "Первый шаг, FSJ/BFD, профессиональное обучение, признание квалификации или уже работа — ProBe сопровождает людей с миграционной историей на их пути в сферу ухода. Учреждения мы поддерживаем при адаптации, интеграции и трудоустройстве.",
                 supportHeroFact: "Предложение открыто для учреждений любой формы собственности.",
                 supportParticipantsLabel: "Для участников",
@@ -515,7 +515,7 @@
                 aboutCtaLabel: "Destek", aboutCtaTitle: "ProBe'nin durumunuza uygun olup olmadığını öğrenmek ister misiniz?", aboutCtaBtn: "İletişime geçin",
 
                 supportPageLabel: "Destek",
-                supportHeroTitle: "Yönünü bul.<br>Başla.<br>Denkliği netleştir.<br>İlerle.",
+                supportHeroTitle: "Yönünü bul. Başla.<br><span>Denkliği netleştir. İlerle.</span>",
                 supportHeroText: "İlk adım, FSJ/BFD, mesleki eğitim, denklik ya da hâlihazırda çalışma fark etmeksizin ProBe göç deneyimi olan kişilere bakım alanındaki yollarında eşlik eder. Kurumları işe uyum, entegrasyon ve istihdam konularında destekleriz.",
                 supportHeroFact: "Hizmet, tüm kurum ve kuruluş türlerine açıktır.",
                 supportParticipantsLabel: "Katılımcılar için",
@@ -628,7 +628,7 @@
                 aboutCtaLabel: "Підтримка", aboutCtaTitle: "Хочете дізнатися, чи підходить ProBe до вашої ситуації?", aboutCtaBtn: "Зв’язатися",
 
                 supportPageLabel: "Підтримка",
-                supportHeroTitle: "Зорієнтуватися.<br>Почати.<br>Розібратися з визнанням.<br>Рухатися далі.",
+                supportHeroTitle: "Зорієнтуватися. Почати.<br><span>Розібратися з визнанням. Рухатися далі.</span>",
                 supportHeroText: "Перший крок, FSJ/BFD, професійне навчання, визнання кваліфікації чи вже робота — ProBe супроводжує людей з міграційним досвідом на їхньому шляху у сферу догляду. Заклади ми підтримуємо в адаптації, інтеграції та працевлаштуванні.",
                 supportHeroFact: "ProBe доступний закладам будь-якої форми власності та підпорядкування.",
                 supportParticipantsLabel: "Для учасників",
@@ -738,7 +738,7 @@
                 aboutCtaLabel: "Hỗ trợ", aboutCtaTitle: "Bạn muốn biết ProBe có phù hợp với hoàn cảnh của mình không?", aboutCtaBtn: "Liên hệ",
 
                 supportPageLabel: "Hỗ trợ",
-                supportHeroTitle: "Định hướng.<br>Bắt đầu.<br>Làm rõ việc công nhận.<br>Tiến xa hơn.",
+                supportHeroTitle: "Định hướng. Bắt đầu.<br><span>Làm rõ việc công nhận. Tiến xa hơn.</span>",
                 supportHeroText: "Dù là bước đầu tiên, FSJ/BFD, học nghề, công nhận bằng cấp hay đã đi làm, ProBe đồng hành cùng người có trải nghiệm di cư trên con đường đến với ngành điều dưỡng. Chúng tôi hỗ trợ các cơ sở trong tiếp nhận, hội nhập và việc làm.",
                 supportHeroFact: "ProBe dành cho các cơ sở thuộc mọi loại hình chủ quản.",
                 supportParticipantsLabel: "Dành cho người tham gia",
