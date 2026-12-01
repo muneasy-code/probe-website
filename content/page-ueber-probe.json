@@ -385,10 +385,20 @@
     {
       "key": "image-8",
       "label": "Begleitung auf Augenhöhe",
-      "source": "probe-light-begleitung.webp",
-      "alt": "Pflegekraft und Begleiterin im persönlichen Austausch",
+      "source": "assets/probe-2026/beratungsgespraech-buero.webp",
+      "alt": "Persönliches Beratungsgespräch zwischen einem Mann und einer Frau im Büro",
       "position": "",
-      "background": false
+      "background": false,
+      "replacedDefaults": [
+        {
+          "source": "probe-light-begleitung.webp",
+          "alt": "Pflegekraft und Begleiterin im persönlichen Austausch"
+        },
+        {
+          "source": "assets/probe-light-begleitung.webp",
+          "alt": "Pflegekraft und Begleiterin im persönlichen Austausch"
+        }
+      ]
     },
     {
       "key": "photo-portraet-hijab",
