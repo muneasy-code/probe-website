@@ -119,6 +119,11 @@ body > header {
   position: sticky; inset-block-start: 0; z-index: 100; background: #fff !important;
   border-bottom: 1px solid var(--editorial-line); box-shadow: none !important;
 }
+/* Seamless transition from navigation to the two editorial image heroes. */
+body:is(.page-about, .page-support) > header {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
 body > header .header-inner {
   position: relative; display: flex; justify-content: space-between; align-items: center;
   width: min(86rem, calc(100% - var(--editorial-gutter) * 2));
