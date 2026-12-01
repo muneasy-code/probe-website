@@ -17,7 +17,6 @@
 <link rel="stylesheet" href="css/news-ticker.css">
 <link rel="stylesheet" href="css/rtl-light-fix.css">
 <link rel="stylesheet" href="css/homepage-hierarchy.css">
-<link rel="stylesheet" href="css/mobile-entry.css">
 <link rel="stylesheet" href="css/hero-editorial.css">
 <link rel="stylesheet" href="css/asa-inspired.css">
 <script defer src="js/light-images.js"></script>
@@ -75,94 +74,6 @@
 
   <main id="top" class="home-v2" tabindex="-1">
     <!-- Mobile-only journey: pick a target group, then see only relevant support. -->
-    <section class="mobile-entry" aria-labelledby="mobile-entry-title">
-      <div class="container mobile-flow-container">
-        <div class="mobile-entry-landing" data-mobile-landing>
-          <p class="mobile-entry-eyebrow" data-i18n="mobileEntryWelcome">Willkommen bei ProBe</p>
-          <h1 id="mobile-entry-title" data-i18n="mobileEntryTitle">Wie können wir helfen?</h1>
-          <p class="mobile-entry-intro" data-i18n="mobileEntryIntro">Wählen Sie den passenden Bereich.</p>
-          <div class="mobile-entry-choices">
-            <a class="mobile-entry-card mobile-entry-card--org" href="#einrichtung" data-mobile-choice="einrichtung">
-              <div class="mobile-entry-card-content">
-                <span class="mobile-entry-card-label" data-i18n="mobileEntryOrgLabel">Für Einrichtungen</span>
-                <h2 data-i18n="mobileEntryOrgTitle">Ich bin eine Einrichtung</h2>
-                <p data-i18n="mobileEntryOrgText">Wir suchen Unterstützung bei Einarbeitung und Integration.</p>
-                <span class="mobile-entry-card-action"><span data-i18n="mobileEntryAction">Unterstützung finden</span><span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-            <a class="mobile-entry-card mobile-entry-card--person" href="#pflege" data-mobile-choice="pflege">
-              <div class="mobile-entry-card-content">
-                <span class="mobile-entry-card-label" data-i18n="mobileEntryPeopleLabel">Für Menschen mit Migrationsgeschichte</span>
-                <h2 data-i18n="mobileEntryPeopleTitle">Ich suche meinen Weg in die Pflege</h2>
-                <p data-i18n="mobileEntryPeopleText">Ob FSJ/BFD, Ausbildung, Anerkennung oder Beruf: ProBe begleitet meinen nächsten Schritt.</p>
-                <span class="mobile-entry-card-action"><span data-i18n="mobileEntryAction">Unterstützung finden</span><span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </div>
-          <p class="mobile-entry-benefit" data-i18n="mobileEntryBenefit">Persönlich. Auf Augenhöhe. Kostenfrei.</p>
-        </div>
-
-        <div class="mobile-entry-detail" id="einrichtung" data-mobile-view="einrichtung" hidden>
-          <a href="#start" class="mobile-flow-back" data-mobile-back>
-            <span aria-hidden="true">←</span> <span data-i18n="mobileBack">Zurück zur Auswahl</span>
-          </a>
-          <p class="mobile-flow-kicker" data-i18n="mobileOrgKicker">Für Pflege- und Gesundheitseinrichtungen</p>
-          <h1 tabindex="-1" data-mobile-heading>
-            <span data-i18n="mobileOrgHeadingMain">Gute Einarbeitung.</span>
-            <span class="mobile-flow-title-accent" data-i18n="mobileOrgHeadingAccent">Gute Begleitung.</span>
-          </h1>
-          <p class="mobile-flow-lead" data-i18n="mobileOrgIntro">Bei Einarbeitung, Integration und Begleitung von Menschen mit Migrationsgeschichte in Pflege und Gesundheit – persönlich und kostenfrei, für jede Trägerschaft.</p>
-          <div class="mobile-flow-image mobile-flow-image--org" aria-hidden="true"></div>
-          <h2 data-i18n="mobileWhatWeDo">Dabei hilft ProBe:</h2>
-          <ul class="mobile-flow-services">
-            <li><span class="mobile-flow-icon" aria-hidden="true">✓</span><span data-i18n="mobileOrgPoint1">Begleitung bei Einarbeitung und Integration im Pflegealltag</span></li>
-            <li><span class="mobile-flow-icon" aria-hidden="true">✓</span><span data-i18n="mobileOrgPoint2">Unterstützung bei Anerkennung, Beschäftigung und beruflichen Perspektiven</span></li>
-            <li><span class="mobile-flow-icon" aria-hidden="true">✓</span><span data-i18n="mobileOrgPoint3">Vernetzung mit passenden Beratungs- und Unterstützungsangeboten</span></li>
-          </ul>
-          <div class="mobile-flow-contact">
-            <h2 data-i18n="mobileFlowContactTitle">Sprechen wir miteinander.</h2>
-            <p data-i18n="mobileFlowContactIntro">Schildern Sie uns kurz, wobei Sie Unterstützung brauchen.</p>
-            <a class="mobile-flow-primary" href="mailto:probe@sachsen-anhalt.drk.de" data-cms-contact-email>probe@sachsen-anhalt.drk.de</a>
-            <a class="mobile-flow-phone" href="tel:+4939161068972" data-cms-contact-phone>0391 / 61068972</a>
-            <a class="mobile-flow-region" href="team.html" data-i18n="teamHeroTitle">Ihre regionalen Ansprechpersonen</a>
-          </div>
-        </div>
-
-        <div class="mobile-entry-detail" id="pflege" data-mobile-view="pflege" hidden>
-          <a href="#start" class="mobile-flow-back" data-mobile-back>
-            <span aria-hidden="true">←</span> <span data-i18n="mobileBack">Zurück zur Auswahl</span>
-          </a>
-          <p class="mobile-flow-kicker" data-i18n="mobilePeopleKicker">Für Menschen mit Migrationsgeschichte</p>
-          <h1 tabindex="-1" data-mobile-heading>
-            <span data-i18n="mobilePeopleHeadingMain">Dein Weg in die Pflege.</span>
-            <span class="mobile-flow-title-accent" data-i18n="mobilePeopleHeadingAccent">Wir begleiten dich.</span>
-          </h1>
-          <p class="mobile-flow-lead" data-i18n="mobilePeopleIntro">Ganz gleich, ob du dich erst orientierst, deine Anerkennung klärst oder schon in der Pflege arbeitest.</p>
-          <div class="mobile-flow-image mobile-flow-image--person" aria-hidden="true"></div>
-          <h2 data-i18n="mobileWhatWeDo">Dabei hilft ProBe:</h2>
-          <ul class="mobile-flow-services">
-            <li><span class="mobile-flow-icon" aria-hidden="true">✓</span><span data-i18n="mobilePeoplePoint1">Orientierung zu FSJ, BFD, Ausbildung und Berufseinstieg</span></li>
-            <li><span class="mobile-flow-icon" aria-hidden="true">✓</span><span data-i18n="mobilePeoplePoint2">Unterstützung bei Anerkennung, Sprache und Behörden</span></li>
-            <li><span class="mobile-flow-icon" aria-hidden="true">✓</span><span data-i18n="mobilePeoplePoint3">Begleitung bei Fragen im Pflegeberuf und Alltag</span></li>
-          </ul>
-          <div class="mobile-flow-contact">
-            <h2 data-i18n="mobileFlowContactTitle">Sprechen wir miteinander.</h2>
-            <p data-i18n="mobilePeopleContactIntro">Melde dich gern bei uns. Wir schauen gemeinsam, was dir weiterhilft.</p>
-            <a class="mobile-flow-primary" href="mailto:probe@sachsen-anhalt.drk.de" data-cms-contact-email>probe@sachsen-anhalt.drk.de</a>
-            <a class="mobile-flow-phone" href="tel:+4939161068972" data-cms-contact-phone>0391 / 61068972</a>
-            <a class="mobile-flow-region" href="team.html" data-i18n="teamHeroTitle">Ihre regionalen Ansprechpersonen</a>
-          </div>
-        </div>
-
-        <a class="mobile-flow-overview" href="index.html?full=1" data-i18n="showHome">ProBe im Überblick</a>
-        <nav class="mobile-flow-legal" aria-label="Rechtliche Informationen" data-i18n-aria="legalNav">
-          <a href="impressum.html" data-i18n="imprint">Impressum</a>
-          <span aria-hidden="true">·</span>
-          <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
-        </nav>
-      </div>
-    </section>
-
     <section class="campaign-hero" aria-labelledby="home-title">
       <div class="container campaign-hero-grid">
         <div class="campaign-hero-copy">
@@ -451,7 +362,6 @@
 </div>
 </footer>
 
-  <script src="js/mobile-flow.js" defer></script>
   <script src="js/translations.js"></script>
 <script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>

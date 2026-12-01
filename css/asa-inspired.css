@@ -69,7 +69,7 @@ body.page-home .probe-editorial-values span::before {content:"✓";color:var(--p
  body.page-home .mobile-entry-card{box-shadow:0 7px 20px #193b580b;border-radius:15px}
  body.page-home .mobile-entry-card-label{letter-spacing:.04em}
  body.page-home .mobile-entry-benefit{font-weight:600}
- body.page-home.mobile-full-view #top>.campaign-hero{display:none!important}
+ 
 }
 body.page-home a:focus-visible,body.page-home button:focus-visible{outline:3px solid #14796f;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body.page-home .probe-wayfinding-inner>a,body.page-home .campaign-hero .campaign-button{transition:none!important}}
