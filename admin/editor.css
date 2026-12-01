@@ -12,3 +12,26 @@
 .sidebar .nav-item.active { background: #e5f4f0; color: #012639; }
 .preview-pane, .editor-pane .panel { box-shadow: none; }
 :where(button, a, input, select, textarea):focus-visible { outline: 3px solid #126d65; outline-offset: 3px; }
+
+/* AsA-inspired editorial workspace, adapted to ProBe's brand and languages. */
+html,body{max-width:100%;overflow-x:clip}
+:root{--teal:#126d65;--blue:#193b58;--border:#d7e7e4;--muted:#526c76}
+.login-card{padding:clamp(24px,4vw,36px);border-radius:16px}
+.login-card .eyebrow{margin-bottom:0}
+.panel,.preview-pane{border-radius:16px}
+.panel h2{color:#193b58;font-weight:750}
+.editor-grid{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr)}
+.preview-pane iframe{height:clamp(500px,70vh,780px)}
+.field label{overflow-wrap:anywhere}
+.field input,.field textarea,.field select{min-width:0;max-width:100%}
+@media(max-width:1120px){.editor-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  body:has(#workspace:not([hidden])){padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  .top-actions{position:fixed;left:0;right:0;bottom:0;z-index:99;background:white;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px}
+  .top-actions .save-status{display:block;grid-column:1/-1}
+  .top-actions button{min-width:0;min-height:44px;font-size:.8rem}
+  .sidebar{background:#f5faf8}
+  .preview-pane{padding:14px}
+}

@@ -56,15 +56,15 @@ async function seed(){
     catch{return null;}
   }));
   const pages={};for(const [id,p] of pagePairs)if(p)pages[id]=p;
-  return {schema:1,sections:{news:parts[0]||{items:[]},team:parts[1]||{members:[]},settings:parts[2]||{contact:{}},downloads:parts[3]||{items:[]}},pages};
+  return {schema:2,sections:{news:parts[0]||{items:[]},team:parts[1]||{members:[]},settings:parts[2]||{contact:{}},downloads:parts[3]||{items:[]}},pages};
 }
 function withPageDefaults(saved){
-  if (!saved) return structuredClone(defaults);
+  if (!saved || saved.schema !== 2) return structuredClone(defaults);
   const pages={...defaults.pages,...saved.pages};
   for (const [slug, page] of Object.entries(defaults.pages)) {
     pages[slug]=window.mergeProbePage(page, saved.pages?.[slug]);
   }
-  return {...saved,pages};
+  return {...saved,sections:{...structuredClone(defaults.sections),...saved.sections},pages};
 }
 function currentNews(){return doc.sections.news.items;}
 function currentTeam(){return doc.sections.team.members;}
@@ -94,7 +94,8 @@ async function save(){
   if(busy)return false;
   const at=revision;setBusy(true);$("saveStatus").textContent="Speichere …";
   try{
-    const d=await post("save",{document:doc,etag});
+    const payload={schema:2,sections:doc.sections,pages:window.diffProbePages(defaults.pages,doc.pages)};
+    const d=await post("save",{document:payload,etag});
     etag=d.etag;dirty=revision!==at;$("saveStatus").textContent=dirty?"Weitere Änderungen offen":"Entwurf gespeichert";toast("Entwurf gesichert ✓");return true;
   }catch(err){$("saveStatus").textContent="Speichern fehlgeschlagen";toast(err.message);return false;}
   finally{setBusy(false);}
@@ -187,7 +188,7 @@ function renderNews(root){
   const all=currentNews(),box=panel(root,"News & Beiträge");
   const head=node("div","panel-header");
   append(head,node("span","pill",all.length+" Beiträge"),action("+ Neue Meldung",()=>{
-    all.unshift({de:{date:new Date().toLocaleDateString("de-DE"),title:"Neue Meldung",text:""},visible:true});
+    all.unshift({de:{date:new Date().toLocaleDateString("de-DE"),title:"Neue Meldung",text:""},visible:false});
     selected.news=0;language="de";mark();render();
   },"primary"));
   box.append(head);
@@ -199,7 +200,7 @@ function renderNews(root){
   languageTabs(edit);
   const lang=languageData(item);
   if(language!=="de")note(edit,"Eine leere Übersetzung fällt automatisch auf Deutsch zurück. Andere Sprachversionen werden nicht überschrieben.");
-  field(edit,"Datum oder Kategorie",lang.date||"",v=>lang.date=v);
+  field(edit,"Datum oder Kategorie",lang.date||"",v=>lang.date=v,{hint:"Zum Beispiel 01.12.2026."});
   field(edit,"Überschrift",lang.title||"",v=>lang.title=v,{hint:"Pflicht für eine sichtbare Meldung."});
   field(edit,"Text",lang.text||"",v=>lang.text=v,{type:"textarea",rows:5,dir:language==="ar"?"rtl":"auto"});
   assetField(edit,"Beitragsfoto (optional)",item.image||"",v=>item.image=v,"image/*");
@@ -246,14 +247,8 @@ function renderMaterials(root){
   field(panel1,"Projekt-E-Mail",contact.email||"",v=>contact.email=v,{type:"email"});
   field(panel1,"Telefon",contact.phone||"",v=>contact.phone=v);
   field(panel1,"Adresse",contact.address||"",v=>contact.address=v);
-  const flyer=panel(root,"Hauptflyer");
-  assetField(flyer,"Aktuellen PDF-Flyer",settings.flyer||"",v=>{
-    settings.flyer=v;
-    const list=currentDownloads();
-    if(list.length)list[0].file=v;
-  },"application/pdf");
-  note(flyer,"Beim Ersetzen des Hauptflyers wird auch der erste Download aktualisiert. Die alten Dateien bleiben erhalten.");
-  const list=currentDownloads(),all=panel(root,"Weitere Materialien");
+  const list=currentDownloads(),all=panel(root,"Flyer & Materialien");
+  note(all,"Jeder Flyer ist ein eigener Download. Beim Austausch einer Datei bleiben die anderen Materialien unverändert.");
   append(all,action("+ Download hinzufügen",()=>{list.push({visible:true,file:"",translations:{de:{title:"Neues Material",description:""}}});selected.material=list.length-1;mark();render();},"button"));
   if(!list.length)return;
   selected.material=Math.max(0,Math.min(selected.material,list.length-1));
@@ -298,10 +293,11 @@ function renderPages(root){
   const pageSelector=field(choose,"Website-Seite",selected.page,v=>{selected.page=v;render();refreshPreview();},{type:"select",options:PAGES,noDirty:true});
   const page=doc.pages[selected.page]||(doc.pages[selected.page]={texts:{de:{}},plain:{},images:[],links:[]});
   if(["impressum","datenschutz"].includes(selected.page))note(choose,"Rechtstexte bitte nur nach inhaltlicher Freigabe verändern.",true);
+  note(choose,"Die Gestaltung bleibt fest. Gespeichert werden nur Inhalte, die du bewusst änderst; unveränderte Felder folgen immer der aktuellen Website.");
   const texts=panel(root,"Seitentexte");
   languageTabs(texts);
   const de=page.texts?.de||{},localized=(page.texts||(page.texts={}))[language]||{};
-  const keys=Object.keys(de);
+  const keys=Object.keys(de).filter(key=>!(/^(nav|footer|imprint$|privacy$|fundedBy$|inCooperationWith$)/i.test(key)));
   if(!keys.length)note(texts,"Für diese Seite sind noch keine CMS-Texte hinterlegt.");
   for(const key of keys){
     const display=localized[key]??"";
@@ -331,7 +327,7 @@ function renderMedia(root){
   }
   box.append(grid);
 }
-function previewSlug(){return view==="team"?"team":view==="materials"?"downloads":view==="pages"?selected.page:"index";}
+function previewSlug(){return view==="team"?"team":view==="news"?"aktuelles":view==="materials"?"downloads":view==="pages"?selected.page:"index";}
 function previewUrl(){const slug=previewSlug();return "/"+slug+".html?cms-preview=1&lang="+language;}
 function refreshPreview(){const iframe=$("previewFrame");const url=previewUrl();
   if(iframe.getAttribute("src")!==url)iframe.src=url;
@@ -340,7 +336,7 @@ function refreshPreview(){const iframe=$("previewFrame");const url=previewUrl();
 let previewJob=null;
 function sendPreviewSoon(){clearTimeout(previewJob);previewJob=setTimeout(sendPreview,260);}
 function sendPreview(){const iframe=$("previewFrame");if(!iframe?.contentWindow||!doc)return;
-  const page=doc.pages[previewSlug()];
+  const page=window.diffProbePages(defaults.pages,doc.pages)[previewSlug()] || {};
   for(const kind of ["news","team","settings","downloads"]){
     iframe.contentWindow.postMessage({type:"probe:cms-preview",kind,data:doc.sections[kind]},location.origin);
   }

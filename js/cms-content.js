@@ -4,7 +4,7 @@
   // Temporarily freeze the website to repository content during design approval.
   // Stored editorial documents are retained, but cannot override public pages.
   // Re-enable only after the replacement editorial workflow is approved.
-  const ENABLE_REMOTE_CMS = false;
+  const ENABLE_REMOTE_CMS = true;
 
   const SUPPORTED_LANGUAGES = ["de", "en", "ar", "ru", "tr", "uk", "vi"];
   const CONTACT_LABELS = {
@@ -94,7 +94,7 @@
 
     const lang = currentLanguage();
     const container = document.querySelector("[data-cms-news-list]");
-    const visibleItems = state.news.items.filter(item => item.visible !== false);
+    const visibleItems = state.news.items.filter(item => item.visible !== false && safeText(item.de?.title).trim());
     const archive = !!container?.hasAttribute("data-cms-news-archive");
     const displayedItems = archive ? visibleItems : visibleItems.slice(0, 3);
 
@@ -111,7 +111,7 @@
         title.textContent = safeText(content.title);
         const text = document.createElement("p");
         text.textContent = safeText(content.text);
-        if (item.image) {
+        if (item.image && safeUrl(item.image)) {
           const photo = document.createElement("img");
           photo.className = "cms-news-photo";
           photo.alt = safeText(content.title);
@@ -461,7 +461,7 @@
       // Render the fast static defaults immediately, then apply published CMS data.
       fetchJson("/api/probe-cms?mode=published").then(response => {
         const doc = response?.document;
-        if (!doc || !doc.sections) return;
+        if (!doc || doc.schema !== 2 || !doc.sections) return;
         for (const kind of ["news", "team", "settings", "downloads"]) {
           if (doc.sections[kind]) state[kind] = doc.sections[kind];
         }

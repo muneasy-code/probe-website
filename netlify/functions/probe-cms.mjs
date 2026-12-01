@@ -12,9 +12,10 @@ const IS_PRODUCTION = process.env.CONTEXT === 'production';
 const IS_REDESIGN_PREVIEW = !IS_PRODUCTION && (
   process.env.CONTEXT === 'deploy-preview' || Boolean(process.env.PROBE_REDESIGN_SESSION_KEY)
 );
-const STAGE_STORE = 'probe-editor-stage';
-const STORE_NAME = IS_PRODUCTION ? 'probe-editor-live'
-  : IS_REDESIGN_PREVIEW ? 'probe-editor-schwestersite' : STAGE_STORE;
+const LEGACY_STAGE_STORE = 'probe-editor-stage';
+const STAGE_STORE = 'probe-editor-stage-v2';
+const STORE_NAME = IS_PRODUCTION ? 'probe-editor-live-v2'
+  : IS_REDESIGN_PREVIEW ? 'probe-editor-schwestersite-v2' : STAGE_STORE;
 const sessionKey = () => IS_REDESIGN_PREVIEW
   ? process.env.PROBE_REDESIGN_SESSION_KEY : process.env.PROBE_CMS_SESSION_KEY;
 const passwordHash = () => IS_REDESIGN_PREVIEW
@@ -61,7 +62,7 @@ function normalize(raw) {
     if (content && typeof content === 'object') pages[p] = cleanObject(content);
   }
   return {
-    schema: 1,
+    schema: 2,
     sections: {
       news: {items: cleanObject(news)},
       team: {members: cleanObject(team)},
@@ -123,16 +124,14 @@ async function getDocument(key,name=STORE_NAME){
   return {doc:entry.data||null,etag:entry.etag||null};
 }
 async function getPublished(){
-  const local=await getDocument('published');
-  if (local.doc || !IS_REDESIGN_PREVIEW) return local;
-  return getDocument('published',STAGE_STORE);
+  return getDocument('published');
 }
 async function getPublicMedia(key){
   if(!/^media\/[a-f0-9-]{36}\.(png|jpg|webp|gif|pdf)$/.test(key)) return new Response('Nicht gefunden',{status:404});
   const ext=key.split('.').pop();
   const type={png:'image/png',jpg:'image/jpeg',webp:'image/webp',gif:'image/gif',pdf:'application/pdf'}[ext];
   const options={type:'arrayBuffer'};
-  const bytes=await store().get(key,options) ?? (IS_REDESIGN_PREVIEW ? await store(STAGE_STORE).get(key,options) : null);
+  const bytes=await store().get(key,options) ?? (IS_REDESIGN_PREVIEW ? await store(LEGACY_STAGE_STORE).get(key,options) : null);
   if(!bytes)return new Response('Nicht gefunden',{status:404});
   return new Response(bytes,{headers:{
     'content-type':type,'x-content-type-options':'nosniff',
@@ -162,7 +161,7 @@ export default async function handler(req) {
     if(req.method==='GET' && url.searchParams.get('mode')==='media'){
       if(!sessionOk(req))return reply({error:'Nicht angemeldet.'},401);
       const local=await store().list({prefix:'media/'});
-      const inherited=IS_REDESIGN_PREVIEW ? await store(STAGE_STORE).list({prefix:'media/'}) : null;
+      const inherited=IS_REDESIGN_PREVIEW ? await store(LEGACY_STAGE_STORE).list({prefix:'media/'}) : null;
       const keys=new Set([...(local.blobs||[]), ...(inherited?.blobs||[])].map(entry=>entry.key));
       return reply({images:[...keys].map(key=>'/api/probe-cms?media='+encodeURIComponent(key.slice(6)))});
     }
@@ -199,6 +198,7 @@ export default async function handler(req) {
     if(!writable())return reply({error:'Bearbeiten ist in dieser Umgebung gesperrt.'},403);
     if(action==='save'){
       const input=await readJson(req);
+      if(input.document?.schema!==2)return reply({error:'Bitte die aktuelle Redaktion neu laden.'},409);
       const doc=normalize(input.document);
       const current=await getDocument('draft');
       const provided=typeof input.etag==='string'?input.etag:null;
