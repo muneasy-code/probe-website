@@ -21,11 +21,14 @@
 <link rel="stylesheet" href="css/hero-editorial.css">
 <link rel="stylesheet" href="css/asa-inspired.css">
 <script defer src="js/light-images.js"></script>
-  <link rel="preload" as="image" href="assets/probe-light-einrichtungen.webp" media="(min-width: 821px)">
+
+<link rel="stylesheet" href="css/editorial.css">
+<script defer src="js/navigation.js"></script>
 </head>
 
 <body class="page-home">
-  <header>
+  <a class="skip-to-content" href="#main-content" data-i18n="skipContent">Zum Inhalt springen</a>
+<header>
 
     <div class="container header-inner">
         <div class="mobile-header-top">
@@ -33,20 +36,21 @@
   <img fetchpriority="high" decoding="async" loading="eager" data-cms-original="probe-logo.png" data-cms-image="image-0" src="/.netlify/images?url=/probe-logo.png&amp;w=440&amp;q=94" alt="ProBe – Projekt Berufsbegleitung" class="logo-img">
 </a>
 
-<button class="menu-toggle" aria-label="Menü öffnen">
-  ☰
-</button>
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menü öffnen" data-i18n-aria="menuOpen"><span></span><span></span><span></span></button>
 </div>
-<nav class="main-nav">
-  <a data-cms-link="link-1" href="index.html" data-i18n="navStart" aria-current="page">Start</a>
+<nav class="main-nav" id="site-navigation" aria-label="Hauptnavigation" data-i18n-aria="mainNavigation">
+  <a data-cms-link="link-1" href="index.html" aria-current="page" data-i18n="navStart">Start</a>
   <a data-cms-link="link-2" href="ueber-probe.html" data-i18n="navAbout">Über ProBe</a>
   <a data-cms-link="link-3" href="unterstuetzung.html" data-i18n="navSupport">Unterstützung</a>
   <a data-cms-link="link-4" href="team.html" data-i18n="navTeam">Team</a>
-  <a data-cms-link="link-5" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a data-cms-link="link-5" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
+
+  <a href="aktuelles.html" data-i18n="newsLabel">Aktuelles</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
   <a data-cms-link="link-6" href="kontakt.html" data-i18n="navContact">Kontakt</a>
 </nav>
 
-      <div class="language-switcher" aria-label="Sprachauswahl">
+      <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria="languageLabel">
         <button class="active" type="button" data-lang="de">DE</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ar">AR</button>
@@ -54,7 +58,7 @@
         <button type="button" data-lang="tr">TR</button>
         <button type="button" data-lang="uk">UK</button>
         <button type="button" data-lang="vi">VI</button>
-        <select class="language-select" data-language-select aria-label="Sprache auswählen">
+        <select class="language-select" data-language-select aria-label="Sprache auswählen" data-i18n-aria="languageLabel">
           <option value="de">Deutsch</option>
           <option value="en">English</option>
           <option value="ar">العربية</option>
@@ -67,27 +71,12 @@
     </div>
   </header>
 
-  <aside class="news-ticker" aria-label="Aktuelles" data-cms-news-ticker>
-    <span class="news-ticker-label" data-i18n="newsLabel">Aktuelles</span>
-    <div class="news-ticker-window">
-      <div class="news-ticker-track" data-cms-news-ticker-track>
-        <div class="news-ticker-group">
-          <a class="news-ticker-item" href="#aktuelles">Projektstart in Sachsen-Anhalt</a>
-          <a class="news-ticker-item" href="#aktuelles">Flyer und Materialien verfügbar</a>
-          <a class="news-ticker-item" href="#aktuelles">Individuelle Unterstützung möglich</a>
-        </div>
-        <div class="news-ticker-group" aria-hidden="true">
-          <a class="news-ticker-item" href="#aktuelles" tabindex="-1">Projektstart in Sachsen-Anhalt</a>
-          <a class="news-ticker-item" href="#aktuelles" tabindex="-1">Flyer und Materialien verfügbar</a>
-          <a class="news-ticker-item" href="#aktuelles" tabindex="-1">Individuelle Unterstützung möglich</a>
-        </div>
-      </div>
-    </div>
-  </aside>
 
-  <main id="top" class="home-v2">
+
+  <main id="main-content" class="home-v2" tabindex="-1">
+    <span id="top" aria-hidden="true"></span>
     <!-- Mobile-only journey: pick a target group, then see only relevant support. -->
-    <section class="mobile-entry" aria-label="ProBe – Unterstützung wählen">
+    <section class="mobile-entry" aria-labelledby="mobile-entry-title">
       <div class="container mobile-flow-container">
         <div class="mobile-entry-landing" data-mobile-landing>
           <p class="mobile-entry-eyebrow" data-i18n="mobileEntryWelcome">Willkommen bei ProBe</p>
@@ -164,7 +153,7 @@
           </div>
         </div>
 
-        <nav class="mobile-flow-legal" aria-label="Rechtliche Informationen">
+        <nav class="mobile-flow-legal" aria-label="Rechtliche Informationen" data-i18n-aria="legalNav">
           <a href="impressum.html" data-i18n="imprint">Impressum</a>
           <span aria-hidden="true">·</span>
           <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
@@ -186,26 +175,27 @@
               <span data-i18n="secondaryBtn">Wir sind eine Einrichtung</span><span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div class="probe-editorial-values"><span data-i18n="quick1">Persönlich</span><span data-i18n="quick3">Auf Augenhöhe</span><span data-i18n="quick4">Kostenfrei</span></div>
+          <p class="probe-editorial-values" data-i18n="mobileEntryBenefit">Persönlich. Auf Augenhöhe. Kostenfrei.</p>
         </div>
 
         <div class="campaign-hero-media">
           <picture>
-            <img loading="eager" fetchpriority="high" data-cms-original="assets/probe-light-einrichtungen.webp" data-cms-image="image-1" src="assets/probe-light-einrichtungen.webp" width="900" height="600" decoding="async" alt="Internationales Pflegeteam im fachlichen Austausch">
+            <source media="(max-width: 820px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            <img src="assets/probe-2026/mobilitaet-park.webp" srcset="assets/probe-2026/mobilitaet-park-480.webp 480w, assets/probe-2026/mobilitaet-park-800.webp 800w, assets/probe-2026/mobilitaet-park.webp 1440w" sizes="(max-width: 820px) 100vw, (max-width: 1200px) 50vw, 680px" data-i18n-alt="photo-mobilitaet-park" width="1440" height="810" alt="Pflegekraft begleitet eine ältere Frau mit Rollator im Park" loading="eager" fetchpriority="high" decoding="async" data-cms-original="assets/probe-2026/mobilitaet-park.webp" data-cms-image="image-1">
           </picture>
-          
-          
+
+
         </div>
       </div>
-      
+
     </section>
 
     <section class="probe-wayfinding" aria-labelledby="probe-wayfinding-title">
       <div class="container probe-wayfinding-inner">
         <div class="probe-wayfinding-intro"><p class="campaign-eyebrow" data-i18n="offerLabel">Angebot</p><h2 id="probe-wayfinding-title" data-i18n="mobileEntryTitle">Wie können wir helfen?</h2></div>
-        <a href="unterstuetzung.html#fuer-teilnehmende"><span class="probe-way-number" aria-hidden="true">01</span><span><strong data-i18n="primaryBtn">Ich suche Unterstützung</strong><small data-i18n="homePeopleLabel">Für Menschen mit Migrationsgeschichte</small></span><span class="probe-way-arrow" aria-hidden="true">↗</span></a>
-        <a href="unterstuetzung.html#fuer-einrichtungen"><span class="probe-way-number" aria-hidden="true">02</span><span><strong data-i18n="secondaryBtn">Wir sind eine Einrichtung</strong><small data-i18n="homeOrgLabel">Für Pflege- und Gesundheitseinrichtungen</small></span><span class="probe-way-arrow" aria-hidden="true">↗</span></a>
-        <a href="kontakt.html"><span class="probe-way-number" aria-hidden="true">03</span><span><strong data-i18n="contactHeroTitle">Kontakt aufnehmen</strong><small data-i18n="navTeam">Team</small></span><span class="probe-way-arrow" aria-hidden="true">↗</span></a>
+        <a href="unterstuetzung.html#fuer-teilnehmende"><span><strong data-i18n="primaryBtn">Ich suche Unterstützung</strong><small data-i18n="homePeopleLabel">Für Menschen mit Migrationsgeschichte</small></span><span class="probe-way-arrow" aria-hidden="true">↗</span></a>
+        <a href="unterstuetzung.html#fuer-einrichtungen"><span><strong data-i18n="secondaryBtn">Wir sind eine Einrichtung</strong><small data-i18n="homeOrgLabel">Für Pflege- und Gesundheitseinrichtungen</small></span><span class="probe-way-arrow" aria-hidden="true">↗</span></a>
+        <a href="kontakt.html"><span><strong data-i18n="contactHeroTitle">Kontakt aufnehmen</strong><small data-i18n="navTeam">Team</small></span><span class="probe-way-arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -220,7 +210,7 @@
         <div class="audience-grid">
           <article class="audience-card audience-card-people">
             <div class="audience-card-media">
-              <img data-cms-original="campaign-everyday-arrival.webp" data-cms-image="image-10" src="campaign-everyday-arrival.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Zwei Frauen besprechen Unterlagen und die nächsten Schritte am Küchentisch">
+              <img src="assets/probe-2026/beratung-laptop.webp" srcset="assets/probe-2026/beratung-laptop-480.webp 480w, assets/probe-2026/beratung-laptop-800.webp 800w, assets/probe-2026/beratung-laptop.webp 1200w" sizes="(max-width: 820px) 100vw, (max-width: 1200px) 50vw, 680px" data-i18n-alt="photo-beratung-laptop" width="1200" height="800" alt="Eine Frau arbeitet konzentriert am Laptop" loading="lazy" decoding="async" data-cms-original="assets/probe-2026/beratung-laptop.webp" data-cms-image="image-10">
             </div>
             <div class="audience-card-body">
               <p class="audience-label" data-i18n="homePeopleLabel">Für Menschen mit Migrationsgeschichte</p>
@@ -388,28 +378,29 @@
         <form name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form-v2">
           <input type="hidden" name="form-name" value="kontakt">
           <p hidden><label>Bitte nicht ausfüllen: <input name="bot-field"></label></p>
-          <label class="sr-only" for="home-name" data-cms-text="text-8">Name</label>
+          <label class="sr-only" for="home-name" data-i18n="namePlaceholder">Name</label>
           <input id="home-name" type="text" name="name" placeholder="Name" data-i18n-placeholder="namePlaceholder" required>
-          <label class="sr-only" for="home-email" data-cms-text="text-9">E-Mail</label>
+          <label class="sr-only" for="home-email" data-i18n="emailPlaceholder">E-Mail</label>
           <input id="home-email" type="email" name="email" placeholder="E-Mail" data-i18n-placeholder="emailPlaceholder" required>
-          <label class="sr-only" for="home-message" data-cms-text="text-10">Nachricht</label>
+          <label class="sr-only" for="home-message" data-i18n="messagePlaceholder">Nachricht</label>
           <textarea id="home-message" name="nachricht" placeholder="Nachricht" data-i18n-placeholder="messagePlaceholder" required></textarea>
-          <p class="form-note">Informationen zum Datenschutz lesen Sie bitte <a data-cms-link="link-17" href="datenschutz.html">hier</a>.</p>
+          <p class="form-note"><span data-i18n="formPrivacyLead">Informationen zum Datenschutz lesen Sie bitte hier:</span> <a data-cms-link="link-17" href="datenschutz.html" data-i18n="privacy">Datenschutz</a>.</p>
           <button class="submit" type="submit" data-i18n="sendBtn">Anfrage senden</button>
         </form>
       </div>
 
-      <div id="downloads" class="container contact-downloads-v2" data-cms-download-section>
-        <h3 data-cms-download-heading>Downloads & Materialien</h3>
+      <div id="downloads" class="container contact-downloads-v2">
+        <h3 data-i18n="materialsTitle">Downloads &amp; Materialien</h3>
         <div class="contact-downloads-list" data-cms-download-list></div>
+        <a class="editorial-text-link" href="downloads.html" data-i18n="materialsNav">Materialien</a>
       </div>
     </section>
 </main>
 
 <footer>
   <span data-i18n="footerProject">ProBe · Projekt Berufsbegleitung</span>
-  <br>
-    <section class="funding-section">
+
+  <section class="funding-section">
   <p class="funding-title" data-i18n="fundedBy">Gefördert durch</p>
 
   <div class="funding-logos">
@@ -441,7 +432,8 @@
 </span>
 
 <div class="footer-links">
-  <a data-cms-link="link-19" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
+  <a data-cms-link="link-19" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
   <a data-cms-link="link-20" href="https://www.instagram.com/probe.sachsenanhalt/" target="_blank" rel="noopener">
   Instagram
 </a>
@@ -452,16 +444,9 @@
 
   <script src="js/mobile-flow.js" defer></script>
   <script src="js/translations.js"></script>
-<script src="js/network-route.js" defer></script>
+<script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
-  <script>
-    const menuToggle = document.querySelector(".menu-toggle");
-    const mainNav = document.querySelector(".main-nav");
 
-    menuToggle.addEventListener("click", () => {
-      mainNav.classList.toggle("open");
-    });
-  </script>
 </body>
 </html>
 

@@ -16,10 +16,13 @@
 <link rel="stylesheet" href="css/rtl-light-fix.css">
 <link rel="stylesheet" href="css/team-page-v2.css">
 <script defer src="js/light-images.js"></script>
+<link rel="stylesheet" href="css/editorial.css">
+<script defer src="js/navigation.js"></script>
 </head>
 
 <body class="page-team">
 
+<a class="skip-to-content" href="#main-content" data-i18n="skipContent">Zum Inhalt springen</a>
 <header>
   <div class="container header-inner">
   <div class="mobile-header-top">
@@ -28,20 +31,21 @@
   <img fetchpriority="high" decoding="async" loading="eager" data-cms-original="probe-logo.png" data-cms-image="image-0" src="/.netlify/images?url=/probe-logo.png&amp;w=440&amp;q=94" alt="ProBe" class="logo-img">
 </a>
 
-<button class="menu-toggle" aria-label="Menü öffnen">
-  ☰
-</button>
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menü öffnen" data-i18n-aria="menuOpen"><span></span><span></span><span></span></button>
   </div>
-<nav class="main-nav">
+<nav class="main-nav" id="site-navigation" aria-label="Hauptnavigation" data-i18n-aria="mainNavigation">
   <a data-cms-link="link-1" href="index.html" data-i18n="navStart">Start</a>
   <a data-cms-link="link-2" href="ueber-probe.html" data-i18n="navAbout">Über ProBe</a>
   <a data-cms-link="link-3" href="unterstuetzung.html" data-i18n="navSupport">Unterstützung</a>
-  <a data-cms-link="link-4" href="team.html" data-i18n="navTeam" aria-current="page">Team</a>
-  <a data-cms-link="link-5" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a data-cms-link="link-4" href="team.html" aria-current="page" data-i18n="navTeam">Team</a>
+  <a data-cms-link="link-5" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
+
+  <a href="aktuelles.html" data-i18n="newsLabel">Aktuelles</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
   <a data-cms-link="link-6" href="kontakt.html" data-i18n="navContact">Kontakt</a>
 </nav>
 
-<div class="language-switcher" aria-label="Sprachauswahl">
+<div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria="languageLabel">
         <button class="active" type="button" data-lang="de">DE</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ar">AR</button>
@@ -49,7 +53,7 @@
         <button type="button" data-lang="tr">TR</button>
         <button type="button" data-lang="uk">UK</button>
         <button type="button" data-lang="vi">VI</button>
-        <select class="language-select" data-language-select aria-label="Sprache auswählen">
+        <select class="language-select" data-language-select aria-label="Sprache auswählen" data-i18n-aria="languageLabel">
           <option value="de">Deutsch</option><option value="en">English</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="vi">Tiếng Việt</option>
         </select>
       </div>
@@ -57,7 +61,7 @@
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
 <section class="team-hero team-hero-v2">
   <div class="container team-hero-grid">
@@ -123,9 +127,9 @@
         <div class="team-card-actions">
   <div class="team-quick-actions">
     <a class="team-quick-link team-quick-link--email" href="mailto:maren.koerner@sachsen-anhalt.drk.de" aria-label="E-Mail an Maren Körner: maren.koerner@sachsen-anhalt.drk.de"><span class="team-quick-icon" aria-hidden="true">✉</span><span>E-Mail schreiben</span></a>
-    
+
   </div>
-  
+
 </div>
       </article>
 
@@ -154,8 +158,8 @@
 
 <footer>
   <span data-i18n="footerProject">ProBe · Projekt Berufsbegleitung</span>
-  <br>
-    <section class="funding-section">
+
+  <section class="funding-section">
   <p class="funding-title" data-i18n="fundedBy">Gefördert durch</p>
 
   <div class="funding-logos">
@@ -187,7 +191,8 @@
 </span>
 
 <div class="footer-links">
-  <a data-cms-link="link-15" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
+  <a data-cms-link="link-15" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
     <a data-cms-link="link-16" href="https://instagram.com/probe.sachsenanhalt"
    target="_blank"
    class="social-link">
@@ -198,17 +203,10 @@
 </div>
 </footer>
 <script src="js/translations.js"></script>
-<script src="js/network-route.js" defer></script>
+<script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
 
-<script>
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mainNav = document.querySelector(".main-nav");
 
-  menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-</script>
 </body>
 </html>
 

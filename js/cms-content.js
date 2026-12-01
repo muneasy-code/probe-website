@@ -29,6 +29,9 @@
     downloads: null
   };
 
+  const slug = location.pathname.split("/").pop()?.replace(/\.html$/, "") || "index";
+  let defaultPage = null;
+
   function currentLanguage() {
     const lang = document.documentElement.lang || localStorage.getItem("probeLanguage") || "de";
     return SUPPORTED_LANGUAGES.includes(lang) ? lang : "de";
@@ -372,7 +375,10 @@
             const isFooterLogo = Boolean(element.closest("footer"));
             setOptimizedImage(element, url, isLogo ? 440 : isFooterLogo ? 620 : 1440, 90);
           }
-          element.alt = safeText(item.alt);
+          const altKey = element.dataset.i18nAlt;
+          element.alt = altKey && element.dataset.cmsOriginal === item.source
+            && item.alt === defaultPage?.images?.find(image => image.key === item.key)?.alt
+            ? window.probeLabel(altKey, currentLanguage()) : safeText(item.alt);
           if (item.position) element.style.objectPosition = imagePosition(item.position);
         });
       }
@@ -380,11 +386,8 @@
     (page.links || []).forEach(item => {
       document.querySelectorAll("[data-cms-link]").forEach(element => {
         if (element.dataset.cmsLink !== item.key) return;
-        // Network navigation is responsive: do not let a CMS-stored desktop
-        // anchor overwrite the mobile link and cause a homepage flash.
-        if (element.dataset.i18n === "networkNav" || element.hasAttribute("data-network-route")) {
-          element.href = window.matchMedia("(max-width: 820px)").matches
-            ? "netzwerk.html" : "index.html#netzwerk";
+        if (element.dataset.i18n === "networkNav" && /^(?:\.\/|\/)?index\.html#netzwerk$/.test(item.url)) {
+          element.href = "netzwerk.html";
           return;
         }
         if (safeUrl(item.url)) element.href = safeUrl(item.url);
@@ -395,21 +398,18 @@
   function renderDownloads() {
     const container = document.querySelector("[data-cms-download-list]");
     if (!container || !Array.isArray(state.downloads?.items)) return;
-    const headings = {de:"Downloads & Materialien",en:"Downloads & materials",ar:"التنزيلات والمواد",ru:"Загрузки и материалы",tr:"İndirmeler ve materyaller",uk:"Завантаження та матеріали",vi:"Tải xuống và tài liệu"};
-    const heading = document.querySelector("[data-cms-download-heading]");
-    if (heading) heading.textContent = headings[currentLanguage()];
     container.replaceChildren();
     state.downloads.items.filter(item => item.visible !== false).forEach(item => {
       if (!safeUrl(item.file)) return;
       const content = localized(item.translations, currentLanguage());
       const card = document.createElement("article"); card.className = "news-preview-card";
-      const title = document.createElement("h3"); title.textContent = safeText(content.title);
+      const title = document.createElement(slug === "downloads" ? "h2" : "h3"); title.textContent = safeText(content.title);
       const text = document.createElement("p"); text.textContent = safeText(content.description);
-      const link = document.createElement("a"); link.href = safeUrl(item.file); link.download = ""; link.textContent = "Download ↓";
+      const link = document.createElement("a"); link.href = safeUrl(item.file); link.download = ""; link.textContent = window.probeLabel("downloadLabel");
       card.append(title, text, link); container.appendChild(card);
     });
-    const wrapper = container.closest("[data-cms-download-section]");
-    if (wrapper) wrapper.hidden = container.children.length === 0;
+    const empty = document.querySelector("[data-cms-download-empty]");
+    if (empty) empty.hidden = container.children.length > 0;
   }
 
   function renderAll() {
@@ -427,7 +427,7 @@
       fetchJson("/content/news.json").then((data) => { state.news = data; }),
       fetchJson("/content/team.json").then((data) => { state.team = data; }),
       fetchJson("/content/settings.json").then((data) => { state.settings = data; }),
-      fetchJson(`/content/page-${location.pathname.split("/").pop()?.replace(/\.html$/, "") || "index"}.json`).then(data => { state.page = data; }),
+      fetchJson(`/content/page-${slug}.json`).then(data => { defaultPage = data; state.page = data; }),
       fetchJson("/content/downloads.json").then(data => { state.downloads = data; })
     ];
 
@@ -449,8 +449,7 @@
         for (const kind of ["news", "team", "settings", "downloads"]) {
           if (doc.sections[kind]) state[kind] = doc.sections[kind];
         }
-        const slug = location.pathname.split("/").pop()?.replace(/\.html$/, "") || "index";
-        if (doc.pages?.[slug]) state.page = doc.pages[slug];
+        if (doc.pages?.[slug]) state.page = window.mergeProbePage(defaultPage, doc.pages[slug]);
         renderAll();
       }).catch(() => {
         // The original static content remains usable if CMS is unavailable.
@@ -472,7 +471,7 @@
     if (event.data?.type !== "probe:cms-preview") return;
     const { kind, data } = event.data;
     if (!["page", "news", "team", "settings", "downloads"].includes(kind) || !data || typeof data !== "object") return;
-    state[kind] = data;
+    state[kind] = kind === "page" ? window.mergeProbePage(defaultPage, data) : data;
     renderAll();
   });
 

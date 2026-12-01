@@ -363,11 +363,13 @@
     },
     {
       "key": "image-8",
-      "label": "Gemeinsamer Austausch",
-      "source": "probe-light-hero.webp",
-      "alt": "Internationales Pflegeteam im gemeinsamen Austausch",
+      "label": "Pflegealltag in einer Senioreneinrichtung",
+      "source": "assets/probe-2026/altenpflege-garten.webp",
+      "alt": "Ein Pfleger und eine ältere Bewohnerin beschäftigen sich gemeinsam mit Pflanzen",
       "position": "",
-      "background": false
+      "background": false,
+      "previousSource": "probe-light-hero.webp",
+      "previousAlt": "Internationales Pflegeteam im gemeinsamen Austausch"
     }
   ],
   "links": [

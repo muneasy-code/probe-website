@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#f6faf9">
   <title>ProBe Redaktion</title>
   <link rel="stylesheet" href="/admin/editor.css">
+  <script defer src="/js/page-content.js"></script>
   <script defer src="/admin/editor.js"></script>
 </head>
 <body>
   <section id="login" class="login-page">
     <form id="loginForm" class="login-card">
       <img class="login-logo" src="/probe-logo.png" alt="ProBe" width="172">
-      <p class="eyebrow">PROBE REDAKTION</p>
-      <h1>Hallo Katrin! 👋</h1>
-      <p>Hier kannst du eure Website ganz einfach pflegen. Ohne GitHub oder Programmieren.</p>
+      <h1>ProBe Redaktion</h1>
+      <p>Melde dich an, um Beiträge, Kontakte und Materialien der Testwebsite zu bearbeiten.</p>
       <label for="loginPassword">Redaktionspasswort</label>
       <input id="loginPassword" type="password" autocomplete="current-password" required>
       <button class="primary" type="submit">Anmelden</button>
@@ -30,7 +30,6 @@
         <div><strong>Redaktion</strong><small>ProBe · Testumgebung</small></div>
       </div>
       <div class="top-actions">
-        <span class="test-badge">NUR VORSCHAU</span>
         <span id="saveStatus" class="save-status" role="status">Bereit</span>
         <button id="saveButton" class="button" type="button">Entwurf speichern</button>
         <button id="publishButton" class="primary" type="button">In Vorschau veröffentlichen</button>
@@ -55,7 +54,7 @@
 
       <main class="main-panel">
         <div class="section-top">
-          <div><p class="eyebrow">INHALTE VERWALTEN</p><h1 id="viewTitle">Übersicht</h1><p id="viewIntro">Was möchtest du heute aktualisieren?</p></div>
+          <div><h1 id="viewTitle">Übersicht</h1><p id="viewIntro">Was möchtest du heute aktualisieren?</p></div>
           <div class="preview-controls"><a id="openPreview" href="/index.html" class="button" target="_blank" rel="noopener">Veröffentlichte Testseite ↗</a></div>
         </div>
         <div class="editor-grid">

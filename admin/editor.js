@@ -2,9 +2,10 @@
 "use strict";
 const API="/api/probe-cms";
 const LANGS=[["de","Deutsch"],["en","English"],["ar","العربية"],["ru","Русский"],["tr","Türkçe"],["uk","Українська"],["vi","Tiếng Việt"]];
-const PAGES=[["index","Startseite"],["ueber-probe","Über ProBe"],["unterstuetzung","Unterstützung"],["team","Teamseite"],["kontakt","Kontakt"],["impressum","Impressum"],["datenschutz","Datenschutz"]];
+const PAGES=[["index","Startseite"],["ueber-probe","Über ProBe"],["unterstuetzung","Unterstützung"],["team","Teamseite"],["kontakt","Kontakt"],["impressum","Impressum"],["datenschutz","Datenschutz"],["netzwerk","Netzwerk"],["aktuelles","Aktuelles-Archiv"],["downloads","Downloads & Materialien"]];
 const URLS={news:"/content/news.json",team:"/content/team.json",settings:"/content/settings.json",downloads:"/content/downloads.json"};
 const $=id=>document.getElementById(id);
+let defaults=null;
 let doc=null,etag=null,dirty=false,busy=false,view="home",language="de",mediaList=[],selected={news:0,team:0,material:0,page:"index"},revision=0;
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
 function append(parent,...kids){for(const child of kids)if(child)parent.append(child);return parent;}
@@ -57,6 +58,14 @@ async function seed(){
   const pages={};for(const [id,p] of pagePairs)if(p)pages[id]=p;
   return {schema:1,sections:{news:parts[0]||{items:[]},team:parts[1]||{members:[]},settings:parts[2]||{contact:{}},downloads:parts[3]||{items:[]}},pages};
 }
+function withPageDefaults(saved){
+  if (!saved) return structuredClone(defaults);
+  const pages={...defaults.pages,...saved.pages};
+  for (const [slug, page] of Object.entries(defaults.pages)) {
+    pages[slug]=window.mergeProbePage(page, saved.pages?.[slug]);
+  }
+  return {...saved,pages};
+}
 function currentNews(){return doc.sections.news.items;}
 function currentTeam(){return doc.sections.team.members;}
 function currentDownloads(){return doc.sections.downloads.items;}
@@ -65,7 +74,9 @@ async function initialize(){
   setBusy(true);
   try{
     const fetched=await req("?mode=draft");
-    doc=fetched.document||await seed();etag=fetched.etag||null;dirty=false;revision=0;
+    defaults=await seed();
+    doc=withPageDefaults(fetched.document);
+    etag=fetched.etag||null;dirty=false;revision=0;
     const m=await req("?mode=media").catch(()=>({images:[]}));
     mediaList=m.images||[];
     $("login").hidden=true;$("workspace").hidden=false;
@@ -99,7 +110,7 @@ async function publish(){
   finally{setBusy(false);}
 }
 function languageTabs(parent){const tabs=node("div","segmented");for(const [code,name] of LANGS){
-  const b=action(name,()=>{language=code;render();},"");b.className=language===code?"active":"";
+  const b=action(name,()=>{language=code;render();refreshPreview();},"");b.className=language===code?"active":"";
   b.lang=code;b.dir=code==="ar"?"rtl":"ltr";tabs.append(b);
 }parent.append(tabs);}
 function languageData(obj){if(!obj[language])obj[language]={};return obj[language];}
@@ -151,7 +162,7 @@ function clear(parent){parent.replaceChildren();}
 function render(){
   if(!doc)return;
   document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  const titles={home:["Hallo Katrin! 👋","Was möchtest du heute aktualisieren?"],news:["Aktuelles","Beiträge anlegen, bearbeiten und veröffentlichen."],team:["Team & Kontakte","Personen, Fotos und Kontaktdaten pflegen."],materials:["Flyer & Material","Flyer austauschen und Downloads verwalten."],pages:["Website bearbeiten","Texte und Bilder in den einzelnen Seiten pflegen."],media:["Mediathek","Hochgeladene Bilder und PDF-Dateien."],history:["Versionen","Frühere Veröffentlichungen sicher wiederherstellen."]};
+  const titles={home:["Übersicht","Wähle, was du auf der Website aktualisieren möchtest."],news:["Aktuelles","Beiträge anlegen, bearbeiten und veröffentlichen."],team:["Team & Kontakte","Personen, Fotos und Kontaktdaten pflegen."],materials:["Flyer & Material","Flyer austauschen und Downloads verwalten."],pages:["Website bearbeiten","Texte und Bilder in den einzelnen Seiten pflegen."],media:["Mediathek","Hochgeladene Bilder und PDF-Dateien."],history:["Versionen","Frühere Veröffentlichungen sicher wiederherstellen."]};
   $("viewTitle").textContent=titles[view][0];$("viewIntro").textContent=titles[view][1];
   const root=$("editor");clear(root);
   if(view==="home")renderHome(root);
@@ -271,7 +282,7 @@ async function renderHistory(root){
         if(!confirm("Die Version vom "+at+" als neuen Entwurf laden? Die veröffentlichte Website bleibt zunächst unverändert."))return;
         try{
           const restored=await post("restore",{key:version.key,etag});
-          doc=restored.document;etag=restored.etag;dirty=false;revision=0;
+          doc=withPageDefaults(restored.document);etag=restored.etag;dirty=false;revision=0;
           $("saveStatus").textContent="Frühere Version als Entwurf geladen";
           toast("Entwurf wiederhergestellt ✓");
           render();refreshPreview();
@@ -293,7 +304,7 @@ function renderPages(root){
   const keys=Object.keys(de);
   if(!keys.length)note(texts,"Für diese Seite sind noch keine CMS-Texte hinterlegt.");
   for(const key of keys){
-    const display=language==="de"?(localized[key]??""):(localized[key]??"");
+    const display=localized[key]??"";
     field(texts,prettify(key),display,v=>{if(!page.texts[language])page.texts[language]={};page.texts[language][key]=v;},{type:(display.length>90||de[key]?.length>90)?"textarea":"text",dir:language==="ar"?"rtl":"auto",hint:language!=="de"&&!localized[key]?"Leer = deutsche Fassung wird angezeigt.":""});
   }
   if(language==="de"&&Object.keys(page.plain||{}).length){
@@ -320,8 +331,8 @@ function renderMedia(root){
   }
   box.append(grid);
 }
-function previewSlug(){return view==="team"?"team":view==="pages"?selected.page:"index";}
-function previewUrl(){const slug=previewSlug();return "/"+slug+".html?cms-preview=1";}
+function previewSlug(){return view==="team"?"team":view==="materials"?"downloads":view==="pages"?selected.page:"index";}
+function previewUrl(){const slug=previewSlug();return "/"+slug+".html?cms-preview=1&lang="+language;}
 function refreshPreview(){const iframe=$("previewFrame");const url=previewUrl();
   if(iframe.getAttribute("src")!==url)iframe.src=url;
   else sendPreview();

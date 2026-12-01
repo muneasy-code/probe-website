@@ -1206,6 +1206,166 @@ const mobileFlyerHeadingsTranslations = {
 };
 Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Object.assign(translations[lang], entries));
 
+const editorialTranslations = {
+  "de": {
+    "materialsNav": "Materialien",
+    "materialsTitle": "Downloads & Materialien",
+    "materialsIntro": "Der ProBe-Flyer und weitere Materialien zum Herunterladen.",
+    "materialsEmpty": "Aktuell sind keine Materialien zum Download verfügbar.",
+    "skipContent": "Zum Inhalt springen",
+    "mainNavigation": "Hauptnavigation",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "languageLabel": "Sprache auswählen",
+    "legalNav": "Rechtliche Informationen",
+    "formPrivacyLead": "Informationen zum Datenschutz finden Sie hier:",
+    "legalGermanSource": "Diese Rechtshinweise liegen auf Deutsch vor.",
+    "photo-mobilitaet-park": "Pflegekraft begleitet eine ältere Frau mit Rollator im Park",
+    "photo-beratung-laptop": "Eine Frau arbeitet konzentriert am Laptop",
+    "photo-altenpflege-garten": "Pfleger und Bewohnerin beschäftigen sich gemeinsam mit Pflanzen",
+    "photo-portraet-hijab": "Eine Frau mit Kopftuch im Freien",
+    "photo-portraet-stadt": "Eine Frau vor einem Stadtcafé",
+    "photo-haeusliche-pflege": "Pfleger unterstützt eine ältere Frau zu Hause",
+    "photo-ambulante-pflege": "Eine Pflegekraft misst zu Hause den Blutdruck",
+    "photo-stationaere-pflege": "Eine Pflegekraft unterstützt einen älteren Mann im Krankenhaus"
+  },
+  "en": {
+    "materialsNav": "Materials",
+    "materialsTitle": "Downloads & materials",
+    "materialsIntro": "Download the ProBe flyer and other materials.",
+    "materialsEmpty": "There are currently no materials available to download.",
+    "skipContent": "Skip to content",
+    "mainNavigation": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "languageLabel": "Select a language",
+    "legalNav": "Legal information",
+    "formPrivacyLead": "Read our privacy information here:",
+    "legalGermanSource": "This legal information is available in German.",
+    "photo-mobilitaet-park": "A care worker accompanies an older woman using a walker in the park",
+    "photo-beratung-laptop": "A woman concentrates on working at a laptop",
+    "photo-altenpflege-garten": "A care worker and a resident tend plants together",
+    "photo-portraet-hijab": "A woman wearing a headscarf outdoors",
+    "photo-portraet-stadt": "A woman in front of a city café",
+    "photo-haeusliche-pflege": "A care worker supports an older woman at home",
+    "photo-ambulante-pflege": "A care worker checks someone’s blood pressure at home",
+    "photo-stationaere-pflege": "A care worker supports an older man in hospital"
+  },
+  "ar": {
+    "materialsNav": "المواد",
+    "materialsTitle": "التنزيلات والمواد",
+    "materialsIntro": "يمكنك تنزيل منشور ProBe ومواد أخرى.",
+    "materialsEmpty": "لا توجد مواد متاحة للتنزيل حالياً.",
+    "skipContent": "انتقل إلى المحتوى",
+    "mainNavigation": "القائمة الرئيسية",
+    "menuOpen": "افتح القائمة",
+    "menuClose": "أغلق القائمة",
+    "languageLabel": "اختر اللغة",
+    "legalNav": "المعلومات القانونية",
+    "formPrivacyLead": "اطّلع هنا على معلومات حماية البيانات:",
+    "legalGermanSource": "هذه المعلومات القانونية متاحة باللغة الألمانية.",
+    "photo-mobilitaet-park": "أحد أفراد طاقم الرعاية يرافق سيدة مسنة تستخدم مشّاية في الحديقة",
+    "photo-beratung-laptop": "امرأة تعمل بتركيز على حاسوب محمول",
+    "photo-altenpflege-garten": "أحد أفراد طاقم الرعاية وإحدى المقيمات يعتنيان بالنباتات معاً",
+    "photo-portraet-hijab": "امرأة ترتدي الحجاب في الهواء الطلق",
+    "photo-portraet-stadt": "امرأة أمام مقهى في المدينة",
+    "photo-haeusliche-pflege": "مقدّم رعاية يساعد سيدة مسنة في منزلها",
+    "photo-ambulante-pflege": "أحد أفراد طاقم الرعاية يقيس ضغط الدم في المنزل",
+    "photo-stationaere-pflege": "أحد أفراد طاقم الرعاية يساعد رجلاً مسناً في المستشفى"
+  },
+  "ru": {
+    "materialsNav": "Материалы",
+    "materialsTitle": "Загрузки и материалы",
+    "materialsIntro": "Здесь можно скачать буклет ProBe и другие материалы.",
+    "materialsEmpty": "Сейчас нет материалов для скачивания.",
+    "skipContent": "Перейти к содержанию",
+    "mainNavigation": "Основная навигация",
+    "menuOpen": "Открыть меню",
+    "menuClose": "Закрыть меню",
+    "languageLabel": "Выбрать язык",
+    "legalNav": "Правовая информация",
+    "formPrivacyLead": "Информация о защите данных доступна здесь:",
+    "legalGermanSource": "Правовая информация доступна на немецком языке.",
+    "photo-mobilitaet-park": "Специалист по уходу сопровождает пожилую женщину с ходунками в парке",
+    "photo-beratung-laptop": "Женщина сосредоточенно работает за ноутбуком",
+    "photo-altenpflege-garten": "Специалист по уходу и жительница вместе ухаживают за растениями",
+    "photo-portraet-hijab": "Женщина в головном платке на улице",
+    "photo-portraet-stadt": "Женщина перед городским кафе",
+    "photo-haeusliche-pflege": "Специалист по уходу помогает пожилой женщине дома",
+    "photo-ambulante-pflege": "Специалист по уходу измеряет давление на дому",
+    "photo-stationaere-pflege": "Специалист по уходу помогает пожилому мужчине в больнице"
+  },
+  "tr": {
+    "materialsNav": "Materyaller",
+    "materialsTitle": "İndirilebilir materyaller",
+    "materialsIntro": "ProBe broşürünü ve diğer materyalleri indirebilirsiniz.",
+    "materialsEmpty": "Şu anda indirilebilir materyal bulunmuyor.",
+    "skipContent": "İçeriğe geç",
+    "mainNavigation": "Ana gezinme menüsü",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat",
+    "languageLabel": "Dil seçin",
+    "legalNav": "Yasal bilgiler",
+    "formPrivacyLead": "Kişisel verilerin korunmasına ilişkin bilgileri burada bulabilirsiniz:",
+    "legalGermanSource": "Bu yasal bilgiler Almanca olarak sunulmaktadır.",
+    "photo-mobilitaet-park": "Bir bakım çalışanı parkta yürüteç kullanan yaşlı bir kadına eşlik ediyor",
+    "photo-beratung-laptop": "Bir kadın dizüstü bilgisayarda dikkatle çalışıyor",
+    "photo-altenpflege-garten": "Bir bakım çalışanı ve bir kurum sakini birlikte bitkilerle ilgileniyor",
+    "photo-portraet-hijab": "Açık havada başörtülü bir kadın",
+    "photo-portraet-stadt": "Şehirde bir kafenin önünde duran bir kadın",
+    "photo-haeusliche-pflege": "Bir bakım çalışanı yaşlı bir kadına evinde destek oluyor",
+    "photo-ambulante-pflege": "Bir bakım çalışanı evde tansiyon ölçüyor",
+    "photo-stationaere-pflege": "Bir bakım çalışanı hastanede yaşlı bir adama destek oluyor"
+  },
+  "uk": {
+    "materialsNav": "Матеріали",
+    "materialsTitle": "Завантаження й матеріали",
+    "materialsIntro": "Тут можна завантажити буклет ProBe та інші матеріали.",
+    "materialsEmpty": "Наразі немає матеріалів для завантаження.",
+    "skipContent": "Перейти до вмісту",
+    "mainNavigation": "Головна навігація",
+    "menuOpen": "Відкрити меню",
+    "menuClose": "Закрити меню",
+    "languageLabel": "Вибрати мову",
+    "legalNav": "Правова інформація",
+    "formPrivacyLead": "Інформація про захист даних доступна тут:",
+    "legalGermanSource": "Ця правова інформація доступна німецькою мовою.",
+    "photo-mobilitaet-park": "Фахівець із догляду супроводжує літню жінку з ходунками в парку",
+    "photo-beratung-laptop": "Жінка зосереджено працює за ноутбуком",
+    "photo-altenpflege-garten": "Фахівець із догляду й мешканка разом доглядають за рослинами",
+    "photo-portraet-hijab": "Жінка в хустці просто неба",
+    "photo-portraet-stadt": "Жінка перед міською кав’ярнею",
+    "photo-haeusliche-pflege": "Фахівець із догляду допомагає літній жінці вдома",
+    "photo-ambulante-pflege": "Фахівець із догляду вимірює тиск удома",
+    "photo-stationaere-pflege": "Фахівець із догляду допомагає літньому чоловікові в лікарні"
+  },
+  "vi": {
+    "materialsNav": "Tài liệu",
+    "materialsTitle": "Tải xuống và tài liệu",
+    "materialsIntro": "Tải tờ giới thiệu ProBe và các tài liệu khác tại đây.",
+    "materialsEmpty": "Hiện chưa có tài liệu để tải xuống.",
+    "skipContent": "Chuyển đến nội dung",
+    "mainNavigation": "Điều hướng chính",
+    "menuOpen": "Mở menu",
+    "menuClose": "Đóng menu",
+    "languageLabel": "Chọn ngôn ngữ",
+    "legalNav": "Thông tin pháp lý",
+    "formPrivacyLead": "Xem thông tin về bảo vệ dữ liệu tại đây:",
+    "legalGermanSource": "Thông tin pháp lý này được cung cấp bằng tiếng Đức.",
+    "photo-mobilitaet-park": "Nhân viên chăm sóc đi cùng một phụ nữ lớn tuổi dùng khung tập đi trong công viên",
+    "photo-beratung-laptop": "Một phụ nữ tập trung làm việc trên máy tính xách tay",
+    "photo-altenpflege-garten": "Nhân viên chăm sóc và một cư dân cùng chăm cây",
+    "photo-portraet-hijab": "Một phụ nữ đội khăn trùm đầu ở ngoài trời",
+    "photo-portraet-stadt": "Một phụ nữ đứng trước quán cà phê trong thành phố",
+    "photo-haeusliche-pflege": "Nhân viên chăm sóc hỗ trợ một phụ nữ lớn tuổi tại nhà",
+    "photo-ambulante-pflege": "Nhân viên chăm sóc đo huyết áp tại nhà",
+    "photo-stationaere-pflege": "Nhân viên chăm sóc hỗ trợ một người đàn ông lớn tuổi trong bệnh viện"
+  }
+};
+Object.entries(editorialTranslations).forEach(([lang, entries]) => Object.assign(translations[lang], entries));
+
+window.probeLabel = (key, lang = document.documentElement.lang) => translations[lang]?.[key] ?? translations.de[key];
+
             const supportedLanguages = Object.keys(translations);
 
             function normalizeLanguage(lang) {
@@ -1276,6 +1436,12 @@ Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Obj
                 if (value !== undefined) element.setAttribute("placeholder", value);
               });
 
+              document.querySelectorAll("[data-i18n-aria], [data-i18n-alt]").forEach(element => {
+                if (element.dataset.i18nAria) element.setAttribute("aria-label", window.probeLabel(element.dataset.i18nAria, selected));
+                if (element.dataset.i18nAlt) element.alt = window.probeLabel(element.dataset.i18nAlt, selected);
+              });
+              const legalNotice = document.querySelector(".legal-source-note");
+              if (legalNotice) legalNotice.hidden = selected === "de";
               document.querySelectorAll("[data-lang]").forEach((button) => {
                 button.classList.toggle("active", button.dataset.lang === selected);
               });

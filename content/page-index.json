@@ -557,11 +557,13 @@
     },
     {
       "key": "image-1",
-      "label": "Titelbild – Pflegeteam im Austausch",
-      "source": "assets/probe-light-einrichtungen.webp",
-      "alt": "Internationales Pflegeteam im fachlichen Austausch",
+      "label": "Titelbild – Mobilität und Begleitung",
+      "source": "assets/probe-2026/mobilitaet-park.webp",
+      "alt": "Pflegekraft begleitet eine ältere Frau mit Rollator im Park",
       "position": "",
-      "background": false
+      "background": false,
+      "previousSource": "assets/probe-light-einrichtungen.webp",
+      "previousAlt": "Internationales Pflegeteam im fachlichen Austausch"
     },
     {
       "key": "image-2",
@@ -629,11 +631,13 @@
     },
     {
       "key": "image-10",
-      "label": "Teilnehmende – persönliche Beratung im Alltag",
-      "source": "campaign-everyday-arrival.webp",
-      "alt": "Zwei Frauen besprechen Unterlagen und die nächsten Schritte am Küchentisch",
+      "label": "Teilnehmende – Orientierung und Anerkennung",
+      "source": "assets/probe-2026/beratung-laptop.webp",
+      "alt": "Eine Frau arbeitet konzentriert am Laptop",
       "position": "",
-      "background": false
+      "background": false,
+      "previousSource": "campaign-everyday-arrival.webp",
+      "previousAlt": "Zwei Frauen besprechen Unterlagen und die nächsten Schritte am Küchentisch"
     },
     {
       "key": "image-11",

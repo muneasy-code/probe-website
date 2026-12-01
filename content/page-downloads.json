@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "de": {
+      "materialsTitle": "Downloads & Materialien",
+      "materialsIntro": "Der ProBe-Flyer und weitere Materialien zum Herunterladen.",
+      "downloadTitle": "Flyer & Informationen",
+      "downloadBtn": "Flyer herunterladen",
+      "materialsEmpty": "Aktuell sind keine Materialien zum Download verfügbar."
+    },
+    "en": {
+      "materialsTitle": "Downloads & materials",
+      "materialsIntro": "Download the ProBe flyer and other materials.",
+      "downloadTitle": "Flyer & information",
+      "downloadBtn": "Download flyer",
+      "materialsEmpty": "There are currently no materials available to download."
+    },
+    "ar": {
+      "materialsTitle": "التنزيلات والمواد",
+      "materialsIntro": "يمكنك تنزيل منشور ProBe ومواد أخرى.",
+      "downloadTitle": "المنشور والمعلومات",
+      "downloadBtn": "تحميل المنشور",
+      "materialsEmpty": "لا توجد مواد متاحة للتنزيل حالياً."
+    },
+    "ru": {
+      "materialsTitle": "Загрузки и материалы",
+      "materialsIntro": "Здесь можно скачать буклет ProBe и другие материалы.",
+      "downloadTitle": "Флаер и информация",
+      "downloadBtn": "Скачать флаер",
+      "materialsEmpty": "Сейчас нет материалов для скачивания."
+    },
+    "tr": {
+      "materialsTitle": "İndirilebilir materyaller",
+      "materialsIntro": "ProBe broşürünü ve diğer materyalleri indirebilirsiniz.",
+      "downloadTitle": "Broşür ve bilgiler",
+      "downloadBtn": "Broşürü indir",
+      "materialsEmpty": "Şu anda indirilebilir materyal bulunmuyor."
+    },
+    "uk": {
+      "materialsTitle": "Завантаження й матеріали",
+      "materialsIntro": "Тут можна завантажити буклет ProBe та інші матеріали.",
+      "downloadTitle": "Флаєр та інформація",
+      "downloadBtn": "Завантажити флаєр",
+      "materialsEmpty": "Наразі немає матеріалів для завантаження."
+    },
+    "vi": {
+      "materialsTitle": "Tải xuống và tài liệu",
+      "materialsIntro": "Tải tờ giới thiệu ProBe và các tài liệu khác tại đây.",
+      "downloadTitle": "Tờ giới thiệu và thông tin",
+      "downloadBtn": "Tải tờ giới thiệu",
+      "materialsEmpty": "Hiện chưa có tài liệu để tải xuống."
+    }
+  },
+  "plain": {},
+  "images": [],
+  "links": []
+}
