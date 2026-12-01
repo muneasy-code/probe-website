@@ -7,6 +7,20 @@ window.mergeProbePage = (defaults, saved) => {
     ...Object.keys(defaults.texts || {}),
     ...Object.keys(saved.texts || {})
   ])].map(lang => [lang, { ...defaults.texts?.[lang], ...saved.texts?.[lang] }]));
+  // Preserve actual editorial text changes, but migrate legacy formatting of
+  // the About hero when its wording is identical to the new design default.
+  const comparableHeading = value => typeof value === "string"
+    ? value.replace(/<br\s*\/?\s*>/gi, " ").replace(/<\/?span(?:\s[^>]*)?>/gi, "").replace(/\s+/g, " ").trim()
+    : null;
+  for (const [lang, texts] of Object.entries(merged.texts)) {
+    const current = defaults.texts?.[lang]?.aboutHeroTitle;
+    const previous = saved.texts?.[lang]?.aboutHeroTitle;
+    if (typeof current === "string" && typeof previous === "string" &&
+        comparableHeading(current) === comparableHeading(previous)) {
+      texts.aboutHeroTitle = current;
+    }
+  }
+
   merged.plain = { ...defaults.plain, ...saved.plain };
 
   function mergeSlots(base, edits, update) {
