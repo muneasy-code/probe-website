@@ -661,11 +661,21 @@
     },
     {
       "key": "image-11",
-      "label": "Einrichtungen – Zusammenarbeit",
-      "source": "probe-light-einrichtungen.webp",
-      "alt": "Internationales Pflegeteam im fachlichen Austausch in einer Einrichtung",
-      "position": "",
-      "background": false
+      "label": "Einrichtungen – Begleitung im Pflegealltag",
+      "source": "assets/probe-2026/mobilitaet-park.webp",
+      "alt": "Pflegekraft begleitet eine ältere Frau mit Rollator im Park",
+      "position": "center 28%",
+      "background": false,
+      "replacedDefaults": [
+        {
+          "source": "probe-light-einrichtungen.webp",
+          "alt": "Internationales Pflegeteam im fachlichen Austausch in einer Einrichtung"
+        },
+        {
+          "source": "assets/probe-light-einrichtungen.webp",
+          "alt": "Internationales Pflegeteam im fachlichen Austausch in einer Einrichtung"
+        }
+      ]
     }
   ],
   "links": [
