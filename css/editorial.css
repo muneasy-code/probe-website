@@ -228,7 +228,11 @@ body.page-home .campaign-story .story-wave { display: none; }
 body.page-home .audience-grid .audience-card { border-radius: 0; border: 0; box-shadow: none; }
 body.page-home .audience-grid .audience-card-media { border-end-start-radius: 26px; overflow: hidden; }
 body.page-home .audience-grid .audience-card-body { padding-inline: 0; }
-body.page-home .audience-grid .audience-label { padding-inline: 0; }
+body.page-home .audience-grid .audience-label {
+  align-self: stretch; margin: 0 0 16px; padding: 16px 0 0; background: transparent;
+  font: 720 .9rem/1.45 var(--editorial-header-font); letter-spacing: normal;
+  text-transform: none; overflow-wrap: anywhere;
+}
 body.page-home .mobile-entry .mobile-entry-card-label, body.page-home .mobile-entry .mobile-entry-eyebrow {
   text-transform: none; letter-spacing: normal; font-size: .83rem; color: var(--editorial-petrol);
 }

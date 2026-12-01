@@ -260,7 +260,7 @@
   .page-home .audience-card-organisations {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 250px auto;
+    grid-template-rows: clamp(250px, 23vw, 320px) auto;
     justify-content: stretch !important;
     justify-items: stretch !important;
     align-items: stretch !important;
@@ -283,7 +283,7 @@
   .page-home .audience-card-media {
     width: 100% !important;
     max-width: 100% !important;
-    height: 250px;
+    height: 100%;
     margin: 0 !important;
     padding: 0 !important;
     transform: none !important;
@@ -318,11 +318,7 @@
   }
 
   .page-home .audience-card-media img {
-    object-position: center 42%;
-  }
-
-  .page-home .audience-card-people .audience-card-media img {
-    object-position: center 45%;
+    object-position: center 28%;
   }
 
   .page-home .audience-card-body {
@@ -340,32 +336,6 @@
     background-image: none !important;
     background-position: initial !important;
   }
-
-  .page-home .audience-card .audience-label,
-  .page-home .audience-card-organisations .audience-label {
-    align-self: stretch;
-    width: calc(100% + 56px) !important;
-    max-width: none !important;
-    margin: 0 -28px 22px !important;
-    padding: 13px 28px 12px;
-    box-sizing: border-box;
-    color: #fff;
-    font-size: .83rem;
-    font-weight: 950;
-    letter-spacing: .12em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .page-home .audience-card-people .audience-label {
-    background: var(--teal);
-  }
-
-  .page-home .audience-card-organisations .audience-label {
-    background: var(--blue-dark);
-  }
-
-
 
   .page-home .audience-card h3,
   .page-home .audience-card-organisations h3 {
