@@ -224,9 +224,3 @@ html[dir="rtl"] .network-mobile-language {
 html[dir="rtl"] .network-mobile-back {
   direction: rtl;
 }
-
-@media (min-width: 821px) {
-  .page-network-mobile {
-    display: none;
-  }
-}

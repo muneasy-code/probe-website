@@ -18,9 +18,10 @@ window.mergeProbePage = (defaults, saved) => {
   }
 
   merged.images = mergeSlots(defaults.images, saved.images, (base, edit) => {
-    if (base?.previousSource && base.previousSource === edit.source && base.previousAlt === edit.alt) {
-      return { ...edit, source: base.source, alt: base.alt, label: base.label };
-    }
+    const usesReplacedDefault = base?.replacedDefaults?.some(item =>
+      item.source === edit.source && item.alt === edit.alt
+    );
+    if (usesReplacedDefault) return { ...edit, source: base.source, alt: base.alt, label: base.label };
     return { ...base, ...edit };
   });
   merged.links = mergeSlots(defaults.links, saved.links, (base, edit) => ({ ...base, ...edit }));

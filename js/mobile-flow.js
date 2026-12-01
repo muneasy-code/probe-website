@@ -16,7 +16,8 @@
   const views = [...document.querySelectorAll("[data-mobile-view]")];
   if (!landing || views.length !== 2) return;
   const flow = query(".mobile-entry");
-  const fullSectionHashes = new Set(["#netzwerk", "#wege", "#kontakt"]);
+  const fullSectionHashes = new Set(["#netzwerk", "#wege", "#kontakt", "#aktuelles", "#downloads"]);
+  const heroPlaceholder = query("[data-mobile-hero-placeholder]");
   let lastRoute = null;
   let lastChoice = null;
   let navigationIsInteractive = false;
@@ -32,6 +33,7 @@
     const route = normalizedRoute();
     const mobile = media.matches;
     document.body.classList.toggle("mobile-full-view", mobile && route === "full");
+    if (heroPlaceholder) heroPlaceholder.media = route === "full" ? "not all" : "(max-width: 820px)";
     if (!mobile) {
       // Landing/details never need to appear on desktop; keep originals untouched.
       lastRoute = route;

@@ -31,6 +31,7 @@
 
   const slug = location.pathname.split("/").pop()?.replace(/\.html$/, "") || "index";
   let defaultPage = null;
+  const defaultSources = new WeakMap();
 
   function currentLanguage() {
     const lang = document.documentElement.lang || localStorage.getItem("probeLanguage") || "de";
@@ -121,7 +122,7 @@
       if (more) {
         const labels = {de:"Weitere Meldungen",en:"More news",ar:"المزيد من الأخبار",ru:"Другие новости",tr:"Diğer haberler",uk:"Інші новини",vi:"Tin tức khác"};
         more.textContent = (labels[lang] || labels.de) + " →";
-        more.hidden = archive || visibleItems.length <= 3;
+        more.hidden = archive;
       }
     }
 
@@ -369,11 +370,20 @@
         document.querySelectorAll("[data-cms-image]").forEach(element => {
           if (element.dataset.cmsImage !== item.key) return;
           // Preserve static responsive variants unless the CMS image was changed.
+          if (!defaultSources.has(element)) {
+            defaultSources.set(element, { src: element.getAttribute("src"), srcset: element.getAttribute("srcset") });
+          }
           if (element.dataset.cmsOriginal !== item.source) {
             element.removeAttribute("srcset");
             const isLogo = element.classList.contains("logo-img");
             const isFooterLogo = Boolean(element.closest("footer"));
             setOptimizedImage(element, url, isLogo ? 440 : isFooterLogo ? 620 : 1440, 90);
+          } else {
+            const defaults = defaultSources.get(element);
+            if (element.getAttribute("src") !== defaults.src) element.setAttribute("src", defaults.src);
+            if (defaults.srcset && element.getAttribute("srcset") !== defaults.srcset) {
+              element.setAttribute("srcset", defaults.srcset);
+            }
           }
           const altKey = element.dataset.i18nAlt;
           element.alt = altKey && element.dataset.cmsOriginal === item.source

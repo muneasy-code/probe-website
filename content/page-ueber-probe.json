@@ -42,7 +42,8 @@
       "inCooperationWith": "In Kooperation mit",
       "footerCredit": "Digital umgesetzt mit",
       "imprint": "Impressum",
-      "privacy": "Datenschutz"
+      "privacy": "Datenschutz",
+      "aboutTimeInGermany": "Wir begleiten Menschen mit Migrationsgeschichte unabhängig davon, wie lange sie schon in Deutschland leben."
     },
     "en": {
       "navStart": "Home",
@@ -86,7 +87,8 @@
       "inCooperationWith": "In cooperation with",
       "footerCredit": "Digitally implemented by",
       "imprint": "Legal notice",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "aboutTimeInGermany": "We support people with a migration background regardless of how long they have lived in Germany."
     },
     "ar": {
       "navStart": "الرئيسية",
@@ -130,7 +132,8 @@
       "inCooperationWith": "بالتعاون مع",
       "footerCredit": "التنفيذ الرقمي بواسطة",
       "imprint": "بيانات الناشر",
-      "privacy": "حماية البيانات"
+      "privacy": "حماية البيانات",
+      "aboutTimeInGermany": "ندعم الأشخاص ذوي تجربة الهجرة بصرف النظر عن مدة إقامتهم في ألمانيا."
     },
     "ru": {
       "navStart": "Главная",
@@ -174,7 +177,8 @@
       "inCooperationWith": "В сотрудничестве с",
       "footerCredit": "Цифровая реализация:",
       "imprint": "Выходные данные",
-      "privacy": "Защита данных"
+      "privacy": "Защита данных",
+      "aboutTimeInGermany": "Мы поддерживаем людей с миграционной историей независимо от того, как долго они живут в Германии."
     },
     "tr": {
       "navStart": "Ana sayfa",
@@ -218,7 +222,8 @@
       "inCooperationWith": "İş birliğiyle",
       "footerCredit": "Dijital uygulama:",
       "imprint": "Yasal bilgiler",
-      "privacy": "Gizlilik"
+      "privacy": "Gizlilik",
+      "aboutTimeInGermany": "Göç geçmişi olan kişileri, Almanya’da ne kadar süredir yaşadıklarından bağımsız olarak destekliyoruz."
     },
     "uk": {
       "navStart": "Головна",
@@ -262,7 +267,8 @@
       "inCooperationWith": "У співпраці з",
       "footerCredit": "Цифрова реалізація:",
       "imprint": "Вихідні дані",
-      "privacy": "Захист даних"
+      "privacy": "Захист даних",
+      "aboutTimeInGermany": "Ми підтримуємо людей із міграційним досвідом незалежно від того, як довго вони живуть у Німеччині."
     },
     "vi": {
       "navStart": "Trang chủ",
@@ -306,7 +312,8 @@
       "inCooperationWith": "Hợp tác cùng",
       "footerCredit": "Triển khai kỹ thuật số bởi",
       "imprint": "Thông tin pháp lý",
-      "privacy": "Bảo vệ dữ liệu"
+      "privacy": "Bảo vệ dữ liệu",
+      "aboutTimeInGermany": "Chúng tôi hỗ trợ những người có hoàn cảnh di cư, bất kể họ đã sống ở Đức bao lâu."
     }
   },
   "plain": {},
@@ -382,6 +389,20 @@
       "alt": "Pflegekraft und Begleiterin im persönlichen Austausch",
       "position": "",
       "background": false
+    },
+    {
+      "key": "photo-portraet-hijab",
+      "source": "assets/probe-2026/portraet-hijab.webp",
+      "alt": "Eine Frau mit Kopftuch im Freien",
+      "label": "Eine Frau mit Kopftuch im Freien",
+      "position": ""
+    },
+    {
+      "key": "photo-portraet-stadt",
+      "source": "assets/probe-2026/portraet-stadt.webp",
+      "alt": "Eine junge Frau vor einem Stadtcafé",
+      "label": "Eine junge Frau vor einem Stadtcafé",
+      "position": ""
     }
   ],
   "links": [

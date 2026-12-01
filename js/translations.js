@@ -1209,6 +1209,8 @@ Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Obj
 const editorialTranslations = {
   "de": {
     "materialsNav": "Materialien",
+    "showHome": "ProBe im Überblick",
+    "aboutTimeInGermany": "Wir begleiten Menschen mit Migrationsgeschichte unabhängig davon, wie lange sie schon in Deutschland leben.",
     "materialsTitle": "Downloads & Materialien",
     "materialsIntro": "Der ProBe-Flyer und weitere Materialien zum Herunterladen.",
     "materialsEmpty": "Aktuell sind keine Materialien zum Download verfügbar.",
@@ -1231,6 +1233,8 @@ const editorialTranslations = {
   },
   "en": {
     "materialsNav": "Materials",
+    "showHome": "Explore ProBe",
+    "aboutTimeInGermany": "We support people with a migration background regardless of how long they have lived in Germany.",
     "materialsTitle": "Downloads & materials",
     "materialsIntro": "Download the ProBe flyer and other materials.",
     "materialsEmpty": "There are currently no materials available to download.",
@@ -1253,6 +1257,8 @@ const editorialTranslations = {
   },
   "ar": {
     "materialsNav": "المواد",
+    "showHome": "لمحة عن ProBe",
+    "aboutTimeInGermany": "ندعم الأشخاص ذوي تجربة الهجرة بصرف النظر عن مدة إقامتهم في ألمانيا.",
     "materialsTitle": "التنزيلات والمواد",
     "materialsIntro": "يمكنك تنزيل منشور ProBe ومواد أخرى.",
     "materialsEmpty": "لا توجد مواد متاحة للتنزيل حالياً.",
@@ -1275,6 +1281,8 @@ const editorialTranslations = {
   },
   "ru": {
     "materialsNav": "Материалы",
+    "showHome": "Обзор ProBe",
+    "aboutTimeInGermany": "Мы поддерживаем людей с миграционной историей независимо от того, как долго они живут в Германии.",
     "materialsTitle": "Загрузки и материалы",
     "materialsIntro": "Здесь можно скачать буклет ProBe и другие материалы.",
     "materialsEmpty": "Сейчас нет материалов для скачивания.",
@@ -1297,6 +1305,8 @@ const editorialTranslations = {
   },
   "tr": {
     "materialsNav": "Materyaller",
+    "showHome": "ProBe’ye genel bakış",
+    "aboutTimeInGermany": "Göç geçmişi olan kişileri, Almanya’da ne kadar süredir yaşadıklarından bağımsız olarak destekliyoruz.",
     "materialsTitle": "İndirilebilir materyaller",
     "materialsIntro": "ProBe broşürünü ve diğer materyalleri indirebilirsiniz.",
     "materialsEmpty": "Şu anda indirilebilir materyal bulunmuyor.",
@@ -1319,6 +1329,8 @@ const editorialTranslations = {
   },
   "uk": {
     "materialsNav": "Матеріали",
+    "showHome": "Огляд ProBe",
+    "aboutTimeInGermany": "Ми підтримуємо людей із міграційним досвідом незалежно від того, як довго вони живуть у Німеччині.",
     "materialsTitle": "Завантаження й матеріали",
     "materialsIntro": "Тут можна завантажити буклет ProBe та інші матеріали.",
     "materialsEmpty": "Наразі немає матеріалів для завантаження.",
@@ -1341,6 +1353,8 @@ const editorialTranslations = {
   },
   "vi": {
     "materialsNav": "Tài liệu",
+    "showHome": "Tổng quan về ProBe",
+    "aboutTimeInGermany": "Chúng tôi hỗ trợ những người có hoàn cảnh di cư, bất kể họ đã sống ở Đức bao lâu.",
     "materialsTitle": "Tải xuống và tài liệu",
     "materialsIntro": "Tải tờ giới thiệu ProBe và các tài liệu khác tại đây.",
     "materialsEmpty": "Hiện chưa có tài liệu để tải xuống.",
@@ -1477,7 +1491,7 @@ window.probeLabel = (key, lang = document.documentElement.lang) => translations[
                 menu.className = "language-menu-list";
                 menu.id = "probe-language-menu-" + index;
                 menu.setAttribute("role", "listbox");
-                menu.setAttribute("aria-label", "Sprache auswählen");
+                menu.setAttribute("data-i18n-aria", "languageLabel");
                 menu.hidden = true;
 
                 const optionButtons = [...select.options].map((option) => {
@@ -1553,7 +1567,7 @@ window.probeLabel = (key, lang = document.documentElement.lang) => translations[
                   const selected = [...select.options].find((option) => option.value === lang);
                   const name = selected?.textContent.trim() || "Deutsch";
                   currentName.textContent = name;
-                  trigger.setAttribute("aria-label", "Sprache auswählen: " + name);
+                  trigger.setAttribute("aria-label", window.probeLabel("languageLabel", lang) + " · " + name);
                   optionButtons.forEach((button) => {
                     button.setAttribute("aria-selected", String(button.dataset.languageOption === lang));
                   });
@@ -1580,5 +1594,5 @@ window.probeLabel = (key, lang = document.documentElement.lang) => translations[
               });
 
               initializeLanguageDropdowns();
-              setLanguage(initialLanguage, { persist: Boolean(directLanguage) });
+              setLanguage(initialLanguage, { persist: Boolean(directLanguage) && !new URLSearchParams(location.search).has("cms-preview") });
             });

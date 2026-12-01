@@ -61,17 +61,17 @@ body > header .main-nav a[href="kontakt.html"] {
 body > header .main-nav a[href="kontakt.html"]:hover {
   color: #fff; background: var(--editorial-petrol);
 }
-body > header .language-switcher { display: flex; margin: 0; gap: 0; background: none; border: 0; padding: 0; min-width: 0; }
+body > header .language-switcher { position: relative; display: flex; margin: 0; gap: 0; background: none; border: 0; padding: 0; min-width: 0; }
 body > header .language-switcher [data-lang],
 body > header .language-select-enhanced { display: none !important; }
 body > header .language-switcher .language-menu-trigger,
 body > header .language-switcher select:not(.language-select-enhanced) {
-  display: inline-flex; gap: 12px; align-items: center; justify-content: space-between;
+  display: inline-flex !important; gap: 12px; align-items: center; justify-content: space-between;
   padding: 8px 11px; flex: none; min-height: 44px; border: 1px solid var(--editorial-line);
   border-radius: 6px; font: 700 .86rem/1.3 var(--editorial-font); background: #fff; color: var(--editorial-navy);
 }
 body > header .language-menu-list:not([hidden]) {
-  display: grid; position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 0;
+  display: grid !important; position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 0;
   margin: 0; padding: 6px; border: 1px solid var(--editorial-line); border-radius: 9px;
   min-width: 158px; background: #fff; z-index: 6; box-shadow: 0 12px 28px #0126391f;
 }
@@ -242,4 +242,54 @@ body > footer .footer-credit { display: block; margin-block-start: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+body.page-home .mobile-flow-region {
+  display: inline-flex; min-height: 44px; align-items: center;
+  color: var(--editorial-petrol); text-decoration: underline; text-underline-offset: .2em;
+}
+
+@media (max-width: 1150px) {
+  body > header .header-inner { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; }
+  body > header .header-inner .language-switcher { width: auto; flex: 0 0 auto; align-self: center; }
+}
+@media (max-width: 820px) {
+  :root { --editorial-title: clamp(2rem, 7.8vw, 3.1rem); }
+  main :is(.about-hero-v2, .support-hero-v2, .team-hero-v2) h1 {
+    hyphens: auto; overflow-wrap: break-word; max-width: 26ch !important;
+  }
+  body.page-contact main .contact-hero-inner { text-align: start !important; }
+  body.page-contact main .contact-page-hero-v2 h1 { margin-inline: 0; text-align: start !important; }
+  body.page-contact main .contact-page-hero-v2 .lead-text { margin-inline: 0; }
+  body.page-home .mobile-flow-overview {
+    display: inline-flex; min-height: 44px; align-items: center; width: fit-content;
+    color: var(--editorial-petrol); font-weight: 750; text-decoration: underline;
+  }
+  body.page-home.mobile-full-view #top > .campaign-hero { display: block !important; }
+  body.page-home.mobile-full-view .campaign-hero .campaign-hero-grid {
+    display: grid; width: calc(100% - var(--editorial-gutter) * 2); gap: 24px;
+    grid-template-columns: minmax(0, 1fr); padding: 0; background: none;
+  }
+  body.page-home.mobile-full-view .campaign-hero .campaign-hero-copy {
+    width: auto; padding: 34px 0 0; text-align: start; color: var(--editorial-navy);
+  }
+  body.page-home.mobile-full-view .campaign-hero .campaign-hero-media {
+    display: block; position: relative; inset: auto; width: 100%; height: auto;
+    margin: 0; aspect-ratio: 4/3; min-height: 0;
+  }
+  body.page-home.mobile-full-view .campaign-hero-media img {
+    display: block; width: 100%; height: 100%; object-fit: cover; filter: none;
+  }
+  body.page-home.mobile-full-view .campaign-hero-media::after { display: none; }
+}
+
+body > footer img { max-inline-size: 100%; }
+body > footer .ministry-logo-viewport { max-inline-size: 100%; }
+@media (max-width: 820px) {
+  main :is(.about-hero-media, .support-hero-media) { width: 100%; max-width: 100%; min-width: 0; }
+  .page-team main .team-grid { grid-template-columns: minmax(0, 1fr); }
+  .page-team main :is(.team-card, .team-card-header, .team-card-identity, .team-quick-actions) {
+    min-width: 0; max-width: 100%;
+  }
+  .page-team main .team-quick-link { overflow-wrap: anywhere; }
 }

@@ -6,7 +6,7 @@ const out = path.join(root,'dist');
 const excluded = new Set([
   '.git','.github','.netlify','node_modules','dist','netlify','Upload',
   'package.json','package-lock.json','build.mjs','netlify.toml',
-  'CMS-SETUP.txt','README.md','.env','.env.local'
+  'CMS-SETUP.txt','PROBE-REDAKTION-TEST.md','README.md','.gitignore','.env','.env.local'
 ]);
 await mkdir(out,{recursive:true});
 for (const item of await readdir(root,{withFileTypes:true})) {

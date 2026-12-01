@@ -562,8 +562,16 @@
       "alt": "Pflegekraft begleitet eine ältere Frau mit Rollator im Park",
       "position": "",
       "background": false,
-      "previousSource": "assets/probe-light-einrichtungen.webp",
-      "previousAlt": "Internationales Pflegeteam im fachlichen Austausch"
+      "replacedDefaults": [
+        {
+          "source": "assets/probe-light-einrichtungen.webp",
+          "alt": "Internationales Pflegeteam im fachlichen Austausch"
+        },
+        {
+          "source": "probe-light-team.webp",
+          "alt": "Zwei Pflegekräfte im persönlichen Gespräch auf dem Flur einer Einrichtung"
+        }
+      ]
     },
     {
       "key": "image-2",
@@ -636,8 +644,16 @@
       "alt": "Eine Frau arbeitet konzentriert am Laptop",
       "position": "",
       "background": false,
-      "previousSource": "campaign-everyday-arrival.webp",
-      "previousAlt": "Zwei Frauen besprechen Unterlagen und die nächsten Schritte am Küchentisch"
+      "replacedDefaults": [
+        {
+          "source": "campaign-everyday-arrival.webp",
+          "alt": "Zwei Frauen besprechen Unterlagen und die nächsten Schritte am Küchentisch"
+        },
+        {
+          "source": "probe-light-begleitung.webp",
+          "alt": "Pflegekraft und Begleiterin besprechen gemeinsam Unterlagen"
+        }
+      ]
     },
     {
       "key": "image-11",
