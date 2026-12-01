@@ -352,6 +352,7 @@
       else element.textContent = texts[key];
     });
     document.querySelectorAll("[data-cms-text]").forEach(element => {
+      if (element.hasAttribute("data-i18n") && currentLanguage() !== "de") return;
       const value = page.plain?.[element.dataset.cmsText];
       if (typeof value === "string") element.textContent = value;
     });

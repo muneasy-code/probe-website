@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
 <title>Netzwerk | ProBe Projekt Berufsbegleitung</title>
-  <script>
-    if (window.matchMedia("(min-width: 821px)").matches) {
-      window.location.replace("index.html#netzwerk");
-    }
-  </script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/redesign.css">
@@ -184,15 +179,6 @@
 </footer>
 
 <script src="js/translations.js"></script>
-
-<script>
-  const desktopMedia = window.matchMedia("(min-width: 821px)");
-  const leaveMobileNetwork = (event) => {
-    if (event.matches) window.location.replace("index.html#netzwerk");
-  };
-  if (desktopMedia.addEventListener) desktopMedia.addEventListener("change", leaveMobileNetwork);
-  else if (desktopMedia.addListener) desktopMedia.addListener(leaveMobileNetwork);
-</script>
 <script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
 </body>

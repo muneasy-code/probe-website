@@ -54,13 +54,6 @@ body > header .main-nav a::after { display: none; }
 body > header .main-nav a[aria-current="page"] {
   color: var(--editorial-petrol); text-decoration: underline; text-underline-offset: .45em;
 }
-body > header .main-nav a[href="kontakt.html"] {
-  padding: 8px 13px; border: 1px solid var(--editorial-petrol);
-  border-radius: 6px; color: var(--editorial-petrol); background: #fff;
-}
-body > header .main-nav a[href="kontakt.html"]:hover {
-  color: #fff; background: var(--editorial-petrol);
-}
 body > header .language-switcher { position: relative; display: flex; margin: 0; gap: 0; background: none; border: 0; padding: 0; min-width: 0; }
 body > header .language-switcher [data-lang],
 body > header .language-select-enhanced { display: none !important; }
@@ -99,7 +92,6 @@ body > header .menu-toggle { display: none; }
   }
   body > header .main-nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   body > header .main-nav a, body.page-home > header .main-nav a { text-align: start; font-size: 1rem; }
-  body > header .main-nav a[href="kontakt.html"] { align-self: flex-start; margin-block-start: 6px; }
 }
 
 main :is(.editorial-intro, .about-hero-v2, .support-hero-v2, .team-hero-v2, .contact-page-hero-v2, .network-mobile-hero) {
@@ -258,9 +250,6 @@ body.page-home .mobile-flow-region {
   main :is(.about-hero-v2, .support-hero-v2, .team-hero-v2) h1 {
     hyphens: auto; overflow-wrap: break-word; max-width: 26ch !important;
   }
-  body.page-contact main .contact-hero-inner { text-align: start !important; }
-  body.page-contact main .contact-page-hero-v2 h1 { margin-inline: 0; text-align: start !important; }
-  body.page-contact main .contact-page-hero-v2 .lead-text { margin-inline: 0; }
   body.page-home .mobile-flow-overview {
     display: inline-flex; min-height: 44px; align-items: center; width: fit-content;
     color: var(--editorial-petrol); font-weight: 750; text-decoration: underline;
@@ -293,3 +282,43 @@ body > footer .ministry-logo-viewport { max-inline-size: 100%; }
   }
   .page-team main .team-quick-link { overflow-wrap: anywhere; }
 }
+
+body > header .main-nav a[data-i18n="navContact"] {
+  align-self: center; padding: 8px 13px; border: 1px solid var(--editorial-petrol);
+  border-radius: 6px; color: var(--editorial-petrol); background: #fff;
+}
+body > header .main-nav a[data-i18n="navContact"]:hover { color: #fff; background: var(--editorial-petrol); }
+body.page-support .support-hero-v2 h1 {
+  font-size: clamp(2rem, 5vw, 4.1rem) !important; max-width: 100% !important;
+  overflow-wrap: break-word; word-break: normal;
+}
+body.page-contact main .contact-hero-inner { text-align: start !important; }
+body.page-contact main .contact-page-hero-v2 h1 { margin-inline: 0; text-align: start !important; }
+body.page-contact main .contact-page-hero-v2 .lead-text { margin-inline: 0; }
+main .editorial-materials .news-preview-card h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
+@media (max-width: 1150px) {
+  body > header .main-nav a[data-i18n="navContact"] { align-self: start; margin-block-start: 6px; }
+}
+@media (max-width: 820px) {
+  body.page-support .support-hero-v2 h1 { font-size: clamp(2rem, 7.8vw, 3.1rem) !important; }
+}
+
+/* Dark petrol keeps text and white-on-color controls readable on light surfaces. */
+body { --teal: var(--editorial-petrol); }
+body main :is(.label, .campaign-eyebrow, .audience-label, .home-support-link, .team-region),
+body main :is(.audience-card-body, .contact-downloads-list, .form-note) a,
+body main :is(.home-support-overview article > span, .story-process > div > span, .campaign-story blockquote, .process-step > span) {
+  color: var(--editorial-petrol) !important;
+}
+body main :is(.team-hero-copy, .contact-hero-inner) :is(.label, .lead-text) {
+  opacity: 1 !important; color: var(--editorial-text) !important;
+}
+body main .about-story .label, body.page-about main .cta-card .label { opacity: 1 !important; }
+body main .network-mobile-card p { color: var(--editorial-text); }
+body main .contact-page-box .contact-page-data a { color: var(--editorial-navy) !important; }
+body main :is(.team-quick-link--email, .network-mobile-card > a, button.submit),
+body.page-support main section.support-section-tight .support-column:first-child .label {
+  background: var(--editorial-petrol) !important; color: #fff !important;
+}
+body main :is(.team-quick-link--email, .network-mobile-card > a, button.submit):hover { background: var(--editorial-navy) !important; }
+body.page-support main section.support-section-tight .support-column + .support-column .label { color: #fff !important; }
