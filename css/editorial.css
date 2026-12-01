@@ -438,3 +438,77 @@ body.page-support main section.support-section-tight .support-column:first-child
 }
 body main :is(.team-quick-link--email, .network-mobile-card > a, button.submit):hover { background: var(--editorial-navy) !important; }
 body.page-support main section.support-section-tight .support-column + .support-column .label { color: #fff !important; }
+
+
+/* ProBe print identity: League Spartan headlines, Inter reading text.
+   Keep the existing photo selection, CMS keys and mobile entry flow. */
+@media (min-width: 821px) {
+  body.page-home .campaign-hero .campaign-hero-grid,
+  html[dir="rtl"] body.page-home .campaign-hero .campaign-hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: clamp(24px, 3.4vw, 52px);
+    width: min(1440px, calc(100% - var(--editorial-gutter) * 2));
+    align-items: stretch;
+  }
+  body.page-home .campaign-hero .campaign-hero-copy,
+  html[dir="rtl"] body.page-home .campaign-hero .campaign-hero-copy {
+    container-type: inline-size;
+    padding: clamp(36px, 4.7vw, 72px) 0;
+    padding-inline: 0;
+    min-width: 0;
+  }
+  body.page-home .campaign-hero #home-title {
+    font-family: var(--editorial-header-font);
+    font-size: clamp(1.95rem, 3.45vw, 3.85rem);
+    font-size: clamp(1.95rem, 8.35cqw, 3.85rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: .002em;
+    width: 100%;
+    max-width: none;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  body.page-home .campaign-hero #home-title > span {
+    display: inline;
+    font: inherit;
+    color: var(--editorial-petrol);
+  }
+  html[dir="rtl"] body.page-home .campaign-hero #home-title {
+    font-family: var(--editorial-header-font);
+    letter-spacing: normal;
+  }
+  body.page-home .campaign-hero .campaign-lead,
+  html[dir="rtl"] body.page-home .campaign-hero .campaign-lead {
+    font-family: var(--editorial-font);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.65;
+    max-width: 52ch;
+    margin-block-start: 20px;
+  }
+  body.page-home .campaign-hero .campaign-eyebrow {
+    font-family: var(--editorial-font);
+    letter-spacing: .025em;
+    margin-block-end: 18px;
+  }
+  body.page-home .campaign-hero .campaign-actions { margin-block-start: 24px; }
+  body.page-home .campaign-hero .probe-editorial-values { margin-block-start: 22px; }
+  body.page-home .campaign-hero .campaign-hero-media,
+  html[dir="rtl"] body.page-home .campaign-hero .campaign-hero-media {
+    height: auto;
+    min-height: clamp(420px, 35vw, 560px);
+  }
+}
+@media (max-width: 820px) {
+  body.page-home.mobile-full-view .campaign-hero #home-title {
+    font-family: var(--editorial-header-font);
+    font-size: clamp(1.9rem, 7.5vw, 3.15rem);
+    line-height: 1.13;
+    letter-spacing: .002em;
+    max-width: 100%;
+    text-wrap: balance;
+    overflow-wrap: normal;
+  }
+}
