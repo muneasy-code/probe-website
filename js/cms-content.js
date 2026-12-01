@@ -1,6 +1,11 @@
 (() => {
   "use strict";
 
+  // Temporarily freeze the website to repository content during design approval.
+  // Stored editorial documents are retained, but cannot override public pages.
+  // Re-enable only after the replacement editorial workflow is approved.
+  const ENABLE_REMOTE_CMS = false;
+
   const SUPPORTED_LANGUAGES = ["de", "en", "ar", "ru", "tr", "uk", "vi"];
   const CONTACT_LABELS = {
     de: { phone: "Telefon:", email: "E-Mail:" },
@@ -452,7 +457,7 @@
     renderAll();
 
     const isDraftPreview = new URLSearchParams(location.search).has("cms-preview");
-    if (!isDraftPreview) {
+    if (ENABLE_REMOTE_CMS && !isDraftPreview) {
       // Render the fast static defaults immediately, then apply published CMS data.
       fetchJson("/api/probe-cms?mode=published").then(response => {
         const doc = response?.document;
@@ -467,7 +472,7 @@
       });
     }
     document.dispatchEvent(new CustomEvent("probe:cmsready"));
-    if (isDraftPreview && window.parent !== window) {
+    if (ENABLE_REMOTE_CMS && isDraftPreview && window.parent !== window) {
       window.parent.postMessage({type: "probe:cmsready"}, location.origin);
     }
   }
@@ -477,6 +482,7 @@
   });
 
   window.addEventListener("message", event => {
+    if (!ENABLE_REMOTE_CMS) return;
     if (!new URLSearchParams(location.search).has("cms-preview") || event.origin !== location.origin || window.parent === window) return;
     if (event.source !== window.parent && event.source !== window.top) return;
     if (event.data?.type !== "probe:cms-preview") return;
