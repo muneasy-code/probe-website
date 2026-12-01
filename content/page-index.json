@@ -557,10 +557,10 @@
     },
     {
       "key": "image-1",
-      "label": "Titelbild – Mobilität und Begleitung",
-      "source": "assets/probe-2026/mobilitaet-park.webp",
-      "alt": "Pflegekraft begleitet eine ältere Frau mit Rollator im Park",
-      "position": "",
+      "label": "Titelbild – Pflegekraft nach Feierabend",
+      "source": "assets/probe-2026/feierabend.webp",
+      "alt": "Eine Pflegekraft nach Dienstschluss vor einem Krankenhaus in der Abenddämmerung",
+      "position": "60% 30%",
       "background": false,
       "replacedDefaults": [
         {
@@ -570,6 +570,10 @@
         {
           "source": "probe-light-team.webp",
           "alt": "Zwei Pflegekräfte im persönlichen Gespräch auf dem Flur einer Einrichtung"
+        },
+        {
+          "source": "assets/probe-2026/mobilitaet-park.webp",
+          "alt": "Pflegekraft begleitet eine ältere Frau mit Rollator im Park"
         }
       ]
     },
