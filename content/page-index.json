@@ -557,9 +557,9 @@
     },
     {
       "key": "image-1",
-      "label": "Persönliche Begleitung in der Pflege",
-      "source": "probe-light-team.webp",
-      "alt": "Zwei Pflegekräfte im persönlichen Gespräch auf dem Flur einer Einrichtung",
+      "label": "Titelbild – Pflegeteam im Austausch",
+      "source": "assets/probe-light-hero.webp",
+      "alt": "Pflegekräfte im gemeinsamen Austausch an einem Tisch",
       "position": "",
       "background": false
     },
