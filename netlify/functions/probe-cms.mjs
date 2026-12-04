@@ -8,13 +8,24 @@ import { randomUUID, createHmac, timingSafeEqual, scryptSync } from 'node:crypto
 
 const JSON_HEADERS = {'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};
 const REGION = 'eu-central-1';
-const STORE_NAME = process.env.CONTEXT === 'production' ? 'probe-editor-live' : 'probe-editor-stage';
+const IS_PRODUCTION = process.env.CONTEXT === 'production';
+const IS_REDESIGN_PREVIEW = !IS_PRODUCTION && (
+  process.env.CONTEXT === 'deploy-preview' || Boolean(process.env.PROBE_REDESIGN_SESSION_KEY)
+);
+const LEGACY_STAGE_STORE = 'probe-editor-stage';
+const STAGE_STORE = 'probe-editor-stage-v2';
+const STORE_NAME = IS_PRODUCTION ? 'probe-editor-live-v2'
+  : IS_REDESIGN_PREVIEW ? 'probe-editor-schwestersite-v2' : STAGE_STORE;
+const sessionKey = () => IS_REDESIGN_PREVIEW
+  ? process.env.PROBE_REDESIGN_SESSION_KEY : process.env.PROBE_CMS_SESSION_KEY;
+const passwordHash = () => IS_REDESIGN_PREVIEW
+  ? process.env.PROBE_REDESIGN_PASSWORD_HASH : process.env.PROBE_CMS_PASSWORD_HASH;
 const COOKIE = 'probe_cms_session';
-const PAGES = new Set(['index','ueber-probe','unterstuetzung','team','kontakt','impressum','datenschutz']);
+const PAGES = new Set(['index','ueber-probe','unterstuetzung','team','kontakt','impressum','datenschutz','netzwerk','aktuelles','downloads']);
 const MAX_DOC_SIZE = 550000;
 const MAX_UPLOAD_SIZE = 5 * 1024 * 1024;
 const reply=(body,status=200,headers={})=>new Response(JSON.stringify(body),{status,headers:{...JSON_HEADERS,...headers}});
-const store=()=>getStore({name:STORE_NAME,region:REGION,consistency:'strong'});
+const store=(name=STORE_NAME)=>getStore({name,region:REGION,consistency:'strong'});
 const cleanString=(v,len=2000)=>typeof v==='string'?v.slice(0,len):'';
 const safeUrl=(v)=>{
   const value=cleanString(v,1500).trim();
@@ -51,7 +62,7 @@ function normalize(raw) {
     if (content && typeof content === 'object') pages[p] = cleanObject(content);
   }
   return {
-    schema: 1,
+    schema: 2,
     sections: {
       news: {items: cleanObject(news)},
       team: {members: cleanObject(team)},
@@ -71,7 +82,7 @@ function cookieValue(req){
   return cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='))?.split('=').slice(1).join('=')||'';
 }
 function sessionOk(req){
-  const key=process.env.PROBE_CMS_SESSION_KEY;
+  const key=sessionKey();
   if(!key || key.length<32) return false;
   const v=cookieValue(req), parts=v.split('.');
   if(parts.length!==2) return false;
@@ -84,7 +95,7 @@ function sessionOk(req){
 }
 function newCookie(){
   const payload=Buffer.from(JSON.stringify({sub:'probe-editor',exp:Date.now()+8*3600*1000})).toString('base64url');
-  const sig=createHmac('sha256',process.env.PROBE_CMS_SESSION_KEY).update(payload).digest('base64url');
+  const sig=createHmac('sha256',sessionKey()).update(payload).digest('base64url');
   return `${COOKIE}=${payload}.${sig}; Path=/api/probe-cms; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`;
 }
 function checkOrigin(req){
@@ -92,31 +103,35 @@ function checkOrigin(req){
   return !!origin && origin===new URL(req.url).origin;
 }
 function comparePassword(v){
-  const raw=process.env.PROBE_CMS_PASSWORD_HASH||'';
+  const raw=passwordHash()||'';
   const [salt,hash]=raw.split(':');
-  if(!salt||!hash||!process.env.PROBE_CMS_SESSION_KEY)return false;
+  if(!salt||!hash||!sessionKey())return false;
   const actual=scryptSync(cleanString(v,500),salt,64);
   const expected=Buffer.from(hash,'hex');
   return actual.length===expected.length && timingSafeEqual(actual,expected);
 }
-const mutationAllowed=()=>Boolean(process.env.PROBE_CMS_PASSWORD_HASH&&process.env.PROBE_CMS_SESSION_KEY);
+const mutationAllowed=()=>Boolean(passwordHash()&&sessionKey()?.length>=32);
 const readJson=async (req)=>{
   if(Number(req.headers.get('content-length')||0)>MAX_DOC_SIZE)throw Error('Zu große Anfrage.');
   const text=await req.text();
   if(text.length>MAX_DOC_SIZE)throw Error('Zu große Anfrage.');
   return JSON.parse(text);
 };
-async function getDocument(key){
-  const s=store();
+async function getDocument(key,name=STORE_NAME){
+  const s=store(name);
   const entry=await s.getWithMetadata(key,{type:'json'});
   if(!entry)return {doc:null,etag:null};
   return {doc:entry.data||null,etag:entry.etag||null};
 }
-async function getPublicMedia(req,key){
+async function getPublished(){
+  return getDocument('published');
+}
+async function getPublicMedia(key){
   if(!/^media\/[a-f0-9-]{36}\.(png|jpg|webp|gif|pdf)$/.test(key)) return new Response('Nicht gefunden',{status:404});
   const ext=key.split('.').pop();
   const type={png:'image/png',jpg:'image/jpeg',webp:'image/webp',gif:'image/gif',pdf:'application/pdf'}[ext];
-  const bytes=await store().get(key,{type:'arrayBuffer'});
+  const options={type:'arrayBuffer'};
+  const bytes=await store().get(key,options) ?? (IS_REDESIGN_PREVIEW ? await store(LEGACY_STAGE_STORE).get(key,options) : null);
   if(!bytes)return new Response('Nicht gefunden',{status:404});
   return new Response(bytes,{headers:{
     'content-type':type,'x-content-type-options':'nosniff',
@@ -140,13 +155,15 @@ export default async function handler(req) {
     phase='request';
     const url=new URL(req.url);
     const media=url.searchParams.get('media');
-    if(req.method==='GET' && media)return getPublicMedia(req,'media/'+media);
+    if(req.method==='GET' && media)return await getPublicMedia('media/'+media);
     if(req.method==='GET' && url.searchParams.get('mode')==='session')
       return reply({authenticated:sessionOk(req),configured:writable(),environment:process.env.CONTEXT === 'production'?'live':'test'});
     if(req.method==='GET' && url.searchParams.get('mode')==='media'){
       if(!sessionOk(req))return reply({error:'Nicht angemeldet.'},401);
-      const entries=await store().list({prefix:'media/'});
-      return reply({images:(entries.blobs||[]).map(e=>'/api/probe-cms?media='+encodeURIComponent(e.key.slice(6)))});
+      const local=await store().list({prefix:'media/'});
+      const inherited=IS_REDESIGN_PREVIEW ? await store(LEGACY_STAGE_STORE).list({prefix:'media/'}) : null;
+      const keys=new Set([...(local.blobs||[]), ...(inherited?.blobs||[])].map(entry=>entry.key));
+      return reply({images:[...keys].map(key=>'/api/probe-cms?media='+encodeURIComponent(key.slice(6)))});
     }
     if(req.method==='GET' && url.searchParams.get('mode')==='history'){
       if(!sessionOk(req))return reply({error:'Nicht angemeldet.'},401);
@@ -159,12 +176,12 @@ export default async function handler(req) {
       if(!sessionOk(req))return reply({error:'Nicht angemeldet.'},401);
       const {doc,etag}=await getDocument('draft');
       if(doc)return reply({document:doc,etag});
-      const pub=await getDocument('published');
+      const pub=await getPublished();
       return reply({document:pub.doc||null,etag:null});
     }
     if(req.method==='GET'){
       phase='blobs';
-      const pub=await getDocument('published');
+      const pub=await getPublished();
       return reply({document:pub.doc || null},200,{'cache-control':'no-store'});
     }
     if(req.method!=='POST')return reply({error:'Methode nicht erlaubt.'},405);
@@ -181,6 +198,7 @@ export default async function handler(req) {
     if(!writable())return reply({error:'Bearbeiten ist in dieser Umgebung gesperrt.'},403);
     if(action==='save'){
       const input=await readJson(req);
+      if(input.document?.schema!==2)return reply({error:'Bitte die aktuelle Redaktion neu laden.'},409);
       const doc=normalize(input.document);
       const current=await getDocument('draft');
       const provided=typeof input.etag==='string'?input.etag:null;

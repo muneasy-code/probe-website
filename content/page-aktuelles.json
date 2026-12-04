@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "de": {
+      "navStart": "Start",
+      "newsTitle": "Aktuelles aus ProBe"
+    },
+    "en": {
+      "navStart": "Home",
+      "newsTitle": "Latest news from ProBe"
+    },
+    "ar": {
+      "navStart": "الرئيسية",
+      "newsTitle": "أخبار ProBe"
+    },
+    "ru": {
+      "navStart": "Главная",
+      "newsTitle": "Новости ProBe"
+    },
+    "tr": {
+      "navStart": "Ana sayfa",
+      "newsTitle": "ProBe'den güncel haberler"
+    },
+    "uk": {
+      "navStart": "Головна",
+      "newsTitle": "Актуальне від ProBe"
+    },
+    "vi": {
+      "navStart": "Trang chủ",
+      "newsTitle": "Tin tức mới nhất từ ProBe"
+    }
+  },
+  "plain": {},
+  "images": [],
+  "links": []
+}

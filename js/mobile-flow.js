@@ -7,7 +7,7 @@
   const query = (selector, root = document) => root.querySelector(selector);
   const media = window.matchMedia("(max-width: 820px)");
 
-  if (media.matches && decodeURIComponent(window.location.hash || "").toLowerCase() === "#netzwerk") {
+  if (media.matches && window.location.hash.toLowerCase() === "#netzwerk") {
     window.location.replace("netzwerk.html");
     return;
   }
@@ -16,14 +16,14 @@
   const views = [...document.querySelectorAll("[data-mobile-view]")];
   if (!landing || views.length !== 2) return;
   const flow = query(".mobile-entry");
-  const headerMenu = query(".main-nav");
-  const fullSectionHashes = new Set(["#netzwerk", "#wege", "#kontakt"]);
+  const fullSectionHashes = new Set(["#netzwerk", "#wege", "#kontakt", "#aktuelles", "#downloads"]);
+  const heroPlaceholder = query("[data-mobile-hero-placeholder]");
   let lastRoute = null;
   let lastChoice = null;
   let navigationIsInteractive = false;
 
   function normalizedRoute() {
-    const hash = decodeURIComponent(window.location.hash || "").toLowerCase();
+    const hash = window.location.hash.toLowerCase();
     if (hash === "#einrichtung" || hash === "#pflege") return hash.slice(1);
     if (new URLSearchParams(window.location.search).get("full") === "1"
         || fullSectionHashes.has(hash)) return "full";
@@ -33,6 +33,7 @@
     const route = normalizedRoute();
     const mobile = media.matches;
     document.body.classList.toggle("mobile-full-view", mobile && route === "full");
+    if (heroPlaceholder) heroPlaceholder.media = route === "full" ? "not all" : "(max-width: 820px)";
     if (!mobile) {
       // Landing/details never need to appear on desktop; keep originals untouched.
       lastRoute = route;
@@ -40,11 +41,10 @@
     }
     landing.hidden = route !== "start";
     views.forEach((view) => { view.hidden = view.dataset.mobileView !== route; });
-    headerMenu?.classList.remove("open");
     if (flow) flow.dataset.activeRoute = route;
     if (route !== lastRoute) {
       if (route === "full") {
-        const target = document.querySelector(window.location.hash || "body");
+        const target = document.getElementById(window.location.hash.slice(1)) || document.body;
         if (target) requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
       } else {
         window.scrollTo({top:0,behavior:"instant"});
