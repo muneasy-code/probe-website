@@ -1,3 +1,4 @@
+import { createStudioHandler } from '../studio.mjs';
 let getStore;
 async function loadDependencies(){
   if(getStore)return;
@@ -148,12 +149,17 @@ function validMedia(bytes,type){
   if(type==='application/pdf')return b.length>8 && b.toString('ascii',0,5)==='%PDF-';
   return false;
 }
+const handleStudio = createStudioHandler({
+  context: { preview: IS_REDESIGN_PREVIEW && !IS_PRODUCTION },
+  getStudioStore: name => store(name), cmsStore: store, sessionOk, checkOrigin, validMedia, reply
+});
 export default async function handler(req) {
   let phase='modules';
   try{
     await loadDependencies();
     phase='request';
     const url=new URL(req.url);
+    if(url.searchParams.has('studio'))return await handleStudio(req,url);
     const media=url.searchParams.get('media');
     if(req.method==='GET' && media)return await getPublicMedia('media/'+media);
     if(req.method==='GET' && url.searchParams.get('mode')==='session')

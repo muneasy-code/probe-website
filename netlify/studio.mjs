@@ -1,0 +1,76 @@
+import { randomUUID } from 'node:crypto';
+import { blank, normalizeStudio } from '../studio/model.mjs';
+
+const imageKey = /^[a-f0-9-]{36}\.(png|jpg|webp|gif)$/;
+const imageTypes = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+
+export function studioScope(url, context) {
+  return context?.preview === true && url.hostname === 'deploy-preview-7--probe-lsa.netlify.app'
+    ? 'probe-visual-studio-pr-7' : '';
+}
+
+export function createStudioHandler({ context, getStudioStore, cmsStore, sessionOk, checkOrigin, validMedia, reply }) {
+  return async function handleStudio(req, url) {
+    const scope = studioScope(url, context);
+    if (!scope) return reply({ error: 'Visual Studio ist nur in seiner Testvorschau verfügbar.' }, 404);
+    if (!sessionOk(req)) return reply({ error: 'Bitte anmelden.' }, 401);
+    const store = getStudioStore(scope);
+    const action = url.searchParams.get('studio');
+    if (req.method === 'GET') {
+      if (action === 'media') {
+        const name = url.searchParams.get('media');
+        if (name) {
+          if (!imageKey.test(name)) return reply({ error: 'Bild nicht gefunden.' }, 404);
+          const bytes = await store.get('media/' + name, { type: 'arrayBuffer' });
+          return bytes ? new Response(bytes, { headers: {
+            'content-type': imageTypes[name.split('.').pop()], 'cache-control': 'private, max-age=600',
+            'x-content-type-options': 'nosniff'
+          } }) : reply({ error: 'Bild nicht gefunden.' }, 404);
+        }
+        const entries = (await Promise.all([cmsStore().list({ prefix: 'media/' }), store.list({ prefix: 'media/' })]));
+        return reply({ images: entries.flatMap(({ blobs }, i) => blobs
+          .map(({ key }) => key.slice(6)).filter(name => imageKey.test(name))
+          .map(name => '/api/probe-cms?' + (i ? 'studio=media&' : '') + 'media=' + name)) });
+      }
+      if (!['draft','published'].includes(action)) return reply({ error: 'Unbekannte Aktion.' }, 404);
+      const entry = await store.getWithMetadata('editorial', { type: 'json' });
+      return reply({ document: entry?.data?.[action] || blank(), etag: entry?.etag || null });
+    }
+    if (req.method !== 'POST') return reply({ error: 'Methode nicht erlaubt.' }, 405);
+    if (!checkOrigin(req)) return reply({ error: 'Ungültiger Ursprung.' }, 403);
+    if (action === 'upload') {
+      const type = (req.headers.get('content-type') || '').split(';')[0].toLowerCase();
+      const ext = Object.keys(imageTypes).find(key => imageTypes[key] === type);
+      if (!ext) return reply({ error: 'Nur JPG, PNG, WEBP oder GIF.' }, 415);
+      const max = 4 * 1024 * 1024;
+      if (Number(req.headers.get('content-length')) > max) return reply({ error: 'Bild zu groß (maximal 4 MB).' }, 413);
+      const bytes = await req.arrayBuffer();
+      if (bytes.byteLength > max || !validMedia(bytes, type)) return reply({ error: 'Ungültige Bilddatei.' }, 400);
+      const name = randomUUID() + '.' + ext;
+      await store.set('media/' + name, bytes);
+      return reply({ url: '/api/probe-cms?studio=media&media=' + name });
+    }
+    if (!['save','publish'].includes(action)) return reply({ error: 'Unbekannte Aktion.' }, 404);
+    const max = 900000;
+    if (Number(req.headers.get('content-length')) > max) return reply({ error: 'Entwurf zu groß.' }, 413);
+    const body = await req.arrayBuffer();
+    if (body.byteLength > max) return reply({ error: 'Entwurf zu groß.' }, 413);
+    let input;
+    try { input = JSON.parse(new TextDecoder().decode(body)); }
+    catch { return reply({ error: 'Ungültiger Entwurf.' }, 400); }
+    const current = await store.getWithMetadata('editorial', { type: 'json' });
+    const etag = current?.etag || null;
+    const conflict = () => reply({ error: 'Ein anderer Editor hat gespeichert. Eine Sicherung deiner Änderungen bleibt in diesem Tab erhalten.' }, 409);
+    if (input?.etag !== etag) return conflict();
+    if (action === 'save' && input.document?.schema !== 1) return reply({ error: 'Unbekanntes Dokumentformat.' }, 400);
+    if (action === 'publish' && (input.confirm !== true || !current?.data?.draft)) {
+      return reply({ error: 'Bitte zuerst einen Entwurf speichern und die Testveröffentlichung bestätigen.' }, 400);
+    }
+    const next = { ...current?.data };
+    if (action === 'save') next.draft = normalizeStudio(input.document);
+    else next.published = next.draft;
+    const result = await store.setJSON('editorial', next, etag ? { onlyIfMatch: etag } : { onlyIfNew: true });
+    if (result.modified === false) return conflict();
+    return reply({ ok: true, etag: result.etag });
+  };
+}

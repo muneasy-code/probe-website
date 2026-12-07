@@ -472,6 +472,9 @@
       });
     }
     document.dispatchEvent(new CustomEvent("probe:cmsready"));
+    if (new URLSearchParams(location.search).get("studio_canvas") === "1" && window.parent !== window) {
+      import("/studio/probe-runtime.mjs").then(module => module.connectStudio(state.news)).catch(error => console.error("Visual Studio:", error));
+    }
     if (ENABLE_REMOTE_CMS && isDraftPreview && window.parent !== window) {
       window.parent.postMessage({type: "probe:cmsready"}, location.origin);
     }
