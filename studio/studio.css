@@ -90,3 +90,6 @@ dialog h2 { font-size: 1.23rem; margin: 0; }
   #pages { max-width: 170px; }
   #status { order: 4; flex-basis: 100%; }
 }
+
+.preview-language-bar{display:flex;align-items:center;justify-content:center;gap:.65rem;background:var(--paper);border-bottom:1px solid var(--line);padding:.35rem;font-size:.8rem;flex:none}
+#studio-language{max-width:145px}#translate{color:#126d65;font-weight:650}

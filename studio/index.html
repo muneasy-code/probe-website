@@ -28,6 +28,7 @@
     <header class="top">
       <div class="brand"><span class="mark" aria-hidden="true">✦</span><strong>ProBe Visual Studio</strong></div>
       <label class="sr" for="pages">Seite</label><select id="pages"></select>
+      <label class="sr" for="studio-language">Sprache</label><select id="studio-language" aria-label="Sprache der Website"></select>
       <div class="tools" aria-label="Bearbeitungsverlauf">
         <button id="undo" aria-label="Rückgängig" title="Rückgängig">↶</button>
         <button id="redo" aria-label="Wiederholen" title="Wiederholen">↷</button>
@@ -45,6 +46,7 @@
         <a href="/admin/" id="old-cms">Redaktion ↗</a>
       </div>
     </header>
+    <div id="preview-language-bar" class="preview-language-bar" hidden><label for="preview-language">Vorschau-Sprache</label><select id="preview-language"></select></div>
     <div id="canvas-host" class="canvas-host">
       <iframe id="site" title="ProBe-Website"></iframe>
     </div>

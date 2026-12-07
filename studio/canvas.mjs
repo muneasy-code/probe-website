@@ -1,4 +1,4 @@
-import { cleanParts, mergeNews, pageState, safeUrl } from './model.mjs';
+import { cleanParts, mergeNews, pageState, safeUrl, readText, localizedNews } from './model.mjs';
 
 const add = (tag, cls, text) => {
   const element = document.createElement(tag);
@@ -111,6 +111,7 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
   document.head.append(css);
   let current = original;
   let mode = false;
+  const language = new URLSearchParams(location.search).get('lang') || document.documentElement.lang || 'de';
   let selected = '';
   let bridge;
   let dragTarget;
@@ -158,7 +159,7 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
     let element;
     if (type === 'group') {
       element = add('div', 'vs-group');
-      if (item.label) element.append(add('h2','',item.label));
+      if (readText(item,'label',language)) element.append(add('h2','',readText(item,'label',language)));
       const columns = add('div', 'vs-columns');
       columns.dataset.columns = item.columns;
       children.forEach(child => columns.append(renderElement(child, news, children)));
@@ -166,11 +167,11 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
     }
     if (['heading','text','quote'].includes(type)) {
       element = add(item.tag || ({ heading: 'h2', text: 'p', quote: 'blockquote' }[type]), 'vs-copy');
-      paintText(element, item.parts);
+      paintText(element, readText(item,'parts',language) || []);
     }
     if (type === 'media') element = buildGallery(item.gallery);
     if (['button','download','video'].includes(type)) {
-      element = add('a', item.variant === 'quiet' ? 'editorial-text-link' : 'campaign-button campaign-button-primary', item.label);
+      element = add('a', item.variant === 'quiet' ? 'editorial-text-link' : 'campaign-button campaign-button-primary', readText(item,'label',language));
       if (safeUrl(item.href)) element.href = safeUrl(item.href);
       if (type === 'download' && /^\/?(?:assets|uploads)\//.test(item.href)) element.download = '';
     }
@@ -178,9 +179,9 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
     if (type === 'space') element = add('div','vs-space');
     if (type === 'feed') {
       element = add('div', 'vs-feed');
-      if (item.label) element.append(add('h2','',item.label));
+      if (readText(item,'label',language)) element.append(add('h2','',readText(item,'label',language)));
       const items = news.filter(row => row.visible !== false && row.title?.trim() && (row.rubric || row.category) === item.rubric);
-      if (items.length) element.append(articleGrid(items));
+      if (items.length) element.append(articleGrid(items.map(item=>localizedNews(item,language))));
       else element.append(add('p','', 'Aktuell sind keine Beiträge eingetragen.'));
     }
     if (!element) return add('div');
@@ -203,7 +204,7 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
     nodes.clear();
     const local = studio.pages[page] || pageState();
     const news = mergeNews(doc.news, studio.news);
-    const combined = { ...doc, news };
+    const combined = { ...doc, news:news.map(item=>localizedNews(item,language)) };
     const bySection = new Map();
     for (const section of fresh.querySelectorAll('[data-studio-section]')) {
       const key = section.dataset.studioSection;
@@ -281,9 +282,11 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
       const key = el.dataset.studioText || el.dataset.studioLink;
       const patch = local.anchors[key];
       const target = textReplacement(el, patch?.tag);
-      if (patch?.parts) paintText(target, patch.parts);
+      const parts=readText(patch,'parts',language,false);
+      if (parts!==undefined) paintText(target,parts);
       styled(target, patch?.style);
-      if (patch?.label !== undefined) target.textContent = patch.label;
+      const label=readText(patch,'label',language,false);
+      if (label!==undefined) target.textContent = label;
       if (patch?.href !== undefined) {
         if (safeUrl(patch.href)) target.href = safeUrl(patch.href);
         else target.removeAttribute('href');

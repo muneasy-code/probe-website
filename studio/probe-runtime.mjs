@@ -56,9 +56,9 @@ export function connectStudio(news){
  const main=document.querySelector('main');if(!main)return;
  markAnchors(main);
  document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();},true);
- // Canvas edits use German; prevent changes to the visitor's language preference.
+ // Studio controls the language without changing visitor preferences.
  document.querySelectorAll('.language-menu,.language-select,[data-language-option],.language-switcher').forEach(el=>{el.hidden=true;});
- const baseNews=(news?.items||[]).map((n,i)=>({id:'probe-original-'+(i+1),rubric:'Neues',category:n.de?.date||'Aktuelles',title:n.de?.title||'',teaser:n.de?.text||'',content:n.de?.text||'',date:/^\d{4}-\d{2}-\d{2}$/.test(n.de?.date||'')?n.de.date:'',visible:n.visible!==false,images:n.image?[{id:'original-'+i,src:n.image,alt:n.de?.title||''}]:[]}));
+ const baseNews=(news?.items||[]).map((n,i)=>({translations:Object.fromEntries(['en','ar','ru','tr','uk','vi'].filter(lang=>n[lang]).map(lang=>[lang,{title:n[lang].title||'',teaser:n[lang].text||'',content:n[lang].text||'',category:n[lang].date||'Aktuelles'}])),id:'probe-original-'+(i+1),rubric:'Neues',category:n.de?.date||'Aktuelles',title:n.de?.title||'',teaser:n.de?.text||'',content:n.de?.text||'',date:/^\d{4}-\d{2}-\d{2}$/.test(n.de?.date||'')?n.de.date:'',visible:n.visible!==false,images:n.image?[{id:'original-'+i,src:n.image,alt:n.de?.title||''}]:[]}));
  const adapter=attachCanvas({page:slug(),doc:{news:baseNews},renderNews,renderArticle,articleGrid,articleFigure});
  parent.probeVisualStudio.connect(window,adapter);
 }

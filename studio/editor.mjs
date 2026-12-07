@@ -1,9 +1,10 @@
-import { PAGES, PALETTE, LAYOUTS, RUBRICS, pageState, blank, id, safeUrl, cleanGallery, createHistory, mergeNews } from './model.mjs';
+import { PAGES, PALETTE, LAYOUTS, RUBRICS, pageState, blank, id, safeUrl, cleanGallery, createHistory, mergeNews, LANGUAGES, FOREIGN_LANGUAGES, readText, writeText, translationJobs, textSignature } from './model.mjs';
 
 const $ = name => document.getElementById(name);
 const url = new URL(location.href);
 const published = url.searchParams.get('preview') === 'published';
 let page = Object.hasOwn(PAGES, url.searchParams.get('page')) ? url.searchParams.get('page') : 'index';
+let language=Object.hasOwn(LANGUAGES,url.searchParams.get('lang'))?url.searchParams.get('lang'):'de';
 let preview = published, canvas, baseNews = [], history = createHistory(blank()), etag = null;
 let active = '', selected = null, selection, textKey = '', textTime = 0;
 let savedRevision = 0, revision = 0, saveTimer, saving, conflict = false, pendingNavigation, noticeTimer;
@@ -224,7 +225,8 @@ function navigate(name, target = new URL('/' + name + '.html', location.origin))
   const path = new URL('/' + name + '.html', location.origin);
   path.searchParams.set('studio_canvas','1');
   path.searchParams.set('cms-preview','1');
-  path.searchParams.set('lang','de');
+  path.searchParams.set('lang',language);
+  url.searchParams.set('lang',language);
   if (pendingNavigation.article) path.searchParams.set('artikel', pendingNavigation.article);
   $('pages').value = page;
   $('site').src = path;
@@ -248,7 +250,7 @@ const bridge = {
   text(key, parts) {
     const now = Date.now();
     const group = textKey === key && now - textTime < 850;
-    history.change(doc => { writableTarget(doc, key).parts = parts; }, group);
+    history.change(doc => { writeText(writableTarget(doc,key),'parts',parts,language); }, group);
     textKey = key;
     textTime = now;
     changed({ redraw:false });
@@ -303,6 +305,7 @@ function openPreview(value) {
   $('dock').hidden = value;
   if (value) $('notice').hidden = true;
   document.querySelector('.top').hidden = value;
+  $('preview-language-bar').hidden = !value;
   render();
 }
 
@@ -324,7 +327,7 @@ function format(command, value) {
   const key = selected.key;
   const parts = canvas.format(key, command, value, selection);
   if (!parts) return;
-  changeTarget(key, next => { next.parts = parts; }, { redraw:false });
+  changeTarget(key, next => { writeText(next,'parts',parts,language); }, { redraw:false });
 }
 
 function blockStyle(entry) {
@@ -360,11 +363,12 @@ function hrefForm(value, commit) {
 function linkEditor(entry) {
   const key = entry.key;
   const target = entry.item || state().anchors[key] || {};
-  const label = field('Beschriftung', target.label ?? entry.element.textContent.trim());
+  const initialLabel=readText(target,'label',language,Boolean(entry.item)) ?? entry.element.textContent.trim();
+  const label = field('Beschriftung', initialLabel);
   const current = target.href ?? entry.element.getAttribute('href');
   const variants = control('Buttonstil', [['coral','Korall'],['quiet','Textlink']], target.variant || 'coral', () => {});
   dialog('Button & Link', label.wrap, variants, ...hrefForm(current, href => {
-    changeTarget(key, item => { Object.assign(item,{ label: label.input.value, href, variant: variants.value }); });
+    changeTarget(key, item => { if(label.input.value!==initialLabel)writeText(item,'label',label.input.value,language); Object.assign(item,{href,variant:variants.value}); });
   }));
 }
 
@@ -391,7 +395,7 @@ function toolbar() {
       tool('Zurücksetzen', () => format('reset')));
     host.append(control('Schriftgröße',[['0','Schriftgröße'],['0.8','Klein'],['1','Normal'],['1.15','Groß'],['1.35','Sehr groß']], '0', v => { if (Number(v)) format('size',Number(v)); }),
       control('Textart', [['h1','Überschrift 1'],['h2','Überschrift 2'],['h3','Überschrift 3'],['h4','Überschrift 4'],['p','Absatz'],['ul','Aufzählung'],['ol','Nummerierung']], element.localName,
-        tag => changeTarget(key, target => { target.parts ||= originalParts(); target.tag = tag; })),
+        tag => changeTarget(key, target => { if(readText(target,'parts',language,false)===undefined)writeText(target,'parts',originalParts(),language); target.tag = tag; })),
       control('Textausrichtung', [['','Ausrichtung'],['left','Links'],['center','Mittig'],['right','Rechts']], (entry.item || state().anchors[key])?.style?.align || '',
         value => changeTarget(key, target => { (target.style ||= {}).align = value; })));
     if (!element.isContentEditable) host.append(tool('Text bearbeiten', () => bridge.select(entry, true)));
@@ -817,6 +821,7 @@ function restoreOriginal(key) {
 }
 
 function recordDialog(existing, initialRubric = 'Veranstaltungen') {
+  if(!existing&&language!=='de'){toast('Neue Beiträge bitte zuerst in Deutsch anlegen. Anschließend übersetzen.');return;}
   const item = existing ? structuredClone(existing) : {
     id:id(), title:'', teaser:'', content:'', rubric:initialRubric, category:initialRubric,
     date:new Intl.DateTimeFormat('sv-SE',{ timeZone:'Europe/Berlin' }).format(new Date()),
@@ -826,12 +831,13 @@ function recordDialog(existing, initialRubric = 'Veranstaltungen') {
   item.images ||= item.image ? [{ src:item.image, alt:'', source:'' }] : [];
   function show() {
     const form = el('form');
-    const title = field('Titel',item.title);
+    const title = field('Titel',readText(item,'title',language));
     title.input.required = true;
-    const teaser = field('Kurzbeschreibung',item.teaser);
-    const description = field('Beschreibung',item.content || item.contentParts?.map(p => p.text).join(''),'textarea');
-    const date = field('Datum',item.eventDate,'date'), time = field('Uhrzeit',item.eventTime,'time'), place = field('Ort',item.eventPlace);
-    const linkText = field('Anmeldebutton',item.buttonText), href = field('Linkziel',item.buttonHref);
+    const teaser = field('Kurzbeschreibung',readText(item,'teaser',language));
+    const originalDescription=readText(item,'content',language) || readText(item,'contentParts',language)?.map(p=>p.text).join('') || '';
+    const description = field('Beschreibung',originalDescription,'textarea');
+    const date = field('Datum',item.eventDate,'date'), time = field('Uhrzeit',item.eventTime,'time'), place = field('Ort',readText(item,'eventPlace',language));
+    const linkText = field('Anmeldebutton',readText(item,'buttonText',language)), href = field('Linkziel',item.buttonHref);
     const visible = field('Sichtbar',item.visible !== false,'checkbox');
     const rubric = control('Rubrik',RUBRICS.map(name => [name,name]),item.rubric, () => {
       read();
@@ -841,11 +847,15 @@ function recordDialog(existing, initialRubric = 'Veranstaltungen') {
       const currentCategory = item.category;
       const previousRubric = item.rubric;
       const desc = description.input.value;
-      if (item.contentParts && desc !== (item.content || item.contentParts.map(p => p.text).join(''))) delete item.contentParts;
-      Object.assign(item, { rubric:rubric.value, category:previousRubric === rubric.value ? currentCategory : rubric.value,
-        title:title.input.value, teaser:teaser.input.value, content:desc,
-        eventDate:date.input.value, eventTime:time.input.value, eventPlace:place.input.value,
-        buttonText:linkText.input.value, buttonHref:href.input.value, visible:visible.input.checked });
+      for(const [field,value] of [['title',title.input.value],['teaser',teaser.input.value],['eventPlace',place.input.value],['buttonText',linkText.input.value]]){
+        if(value!==(readText(item,field,language)||''))writeText(item,field,value,language);
+      }
+      if(desc!==originalDescription){
+        writeText(item,'content',desc,language);
+        if(language==='de')delete item.contentParts;
+        else if(item.translations?.[language])delete item.translations[language].contentParts;
+      }
+      Object.assign(item,{rubric:rubric.value,category:previousRubric===rubric.value?currentCategory:rubric.value,eventDate:date.input.value,eventTime:time.input.value,buttonHref:href.input.value,visible:visible.input.checked});
     }
     const save = el('button',existing ? 'Beitrag übernehmen' : 'Beitrag anlegen','primary');
     save.type = 'submit';
@@ -862,7 +872,7 @@ function recordDialog(existing, initialRubric = 'Veranstaltungen') {
     form.onsubmit = event => {
       event.preventDefault();
       read();
-      if (!item.title.trim()) { title.input.focus(); return; }
+      if (!title.input.value.trim()) { title.input.focus(); return; }
       if (item.buttonHref && !safeUrl(item.buttonHref)) { toast('Diese Linkadresse kann nicht verwendet werden.'); return; }
       item.buttonHref = safeUrl(item.buttonHref);
       dismiss();
@@ -886,7 +896,7 @@ function openRecords() {
   for (const rubric of RUBRICS) {
     list.append(row(el('strong',rubric),button('＋ Beitrag',() => recordDialog(null,rubric))));
     records.filter(item => (item.rubric || item.category || 'Neues') === rubric).forEach(item => {
-      list.append(button((item.title || 'Ohne Titel') + (item.visible === false ? ' · Ausgeblendet' : ''), () => recordDialog(item)));
+      list.append(button((readText(item,'title',language) || 'Ohne Titel') + (item.visible === false ? ' · Ausgeblendet' : ''), () => recordDialog(item)));
     });
   }
   dialog('News, Veranstaltungen und Einblicke',list);
@@ -934,6 +944,16 @@ for (const [key,label] of Object.entries(PAGES)) {
   option.value = key;
   $('pages').append(option);
 }
+for(const select of [$('studio-language'),$('preview-language')]){
+  for(const [code,name] of Object.entries(LANGUAGES)){const option=el('option',name);option.value=code;select.append(option);}
+  select.value=language;
+  select.onchange=()=>{
+    if(!Object.hasOwn(LANGUAGES,select.value))return;
+    language=select.value;$('studio-language').value=language;$('preview-language').value=language;
+    const target=new URL($('site').src||('/'+page+'.html'),location.origin);
+    navigate(page,target);
+  };
+}
 $('pages').onchange = () => navigate($('pages').value);
 $('undo').onclick = () => bridge.history(false);
 $('redo').onclick = () => bridge.history(true);
@@ -953,7 +973,7 @@ $('publish').onclick = () => {
       if (!(await saveNow())) return;
       const result = await api('?studio=publish',json({ etag, confirm:true }));
       etag = result.etag;
-      const href = '/studio/?preview=published&page=' + encodeURIComponent(page);
+      const href = '/studio/?preview=published&page=' + encodeURIComponent(page)+'&lang='+language;
       const link = el('a','Veröffentlichte Testvorschau öffnen','dialog-link');
       link.href = href; link.target = '_blank'; link.rel = 'noopener';
       dialog('In der Testvorschau veröffentlicht',row(link,button('Fertig',dismiss)));
