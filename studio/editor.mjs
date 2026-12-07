@@ -955,6 +955,57 @@ for(const select of [$('studio-language'),$('preview-language')]){
   };
 }
 $('pages').onchange = () => navigate($('pages').value);
+let translating=false;
+function translationDialog(){
+  if(translating||published)return;
+  const manual=field('Auch manuell korrigierte, veraltete Übersetzungen erneuern',false,'checkbox');
+  const onlyPage=field('Nur die aktuell ausgewählte Seite',true,'checkbox');
+  const langSelect=control('Zielsprache',[['all','Alle sechs Zielsprachen'],...FOREIGN_LANGUAGES.map(code=>[code,LANGUAGES[code]])],'all',()=>{});
+  const getJobs=()=>translationJobs(history.value,baseNews,manual.input.checked).filter(job=>(langSelect.value==='all'||job.lang===langSelect.value)&&(!onlyPage.input.checked||job.id.startsWith(page+'/')||(page==='aktuelles'&&job.id.startsWith('news/'))));
+  const info=el('p');
+  const update=()=>{info.textContent=getJobs().length+' fehlende oder veraltete Übersetzungen. Bereits aktuelle Texte werden nicht erneut gesendet.';};
+  manual.input.onchange=onlyPage.input.onchange=langSelect.onchange=update;
+  const run=button('Übersetzungsentwurf erstellen',async()=>{
+    if(translating)return;
+    const jobs=getJobs();if(!jobs.length){toast('Keine zu aktualisierenden Übersetzungen.');return;}
+    translating=true;run.disabled=true;$('translate').disabled=true;manual.input.disabled=onlyPage.input.disabled=langSelect.disabled=true;
+    let done=0,skipped=0;const overwriteManual=manual.input.checked;
+    try{
+      for(const lang of FOREIGN_LANGUAGES){
+        const pending=jobs.filter(job=>job.lang===lang);let batch=[],chars=0,segments=0;
+        async function flush(){
+          if(!batch.length)return;
+          info.textContent=LANGUAGES[lang]+' · '+done+' von '+jobs.length+' fertig';
+          const snapshot=batch;batch=[];chars=segments=0;
+          const result=await api('?studio=translate',json({lang,items:snapshot.map(job=>({id:job.id,segments:Array.isArray(job.value)?job.value.map(p=>p.text):[job.value]}))}));
+          const values=new Map(result.items.map(item=>[item.id,item.segments]));
+          mutate(doc=>{
+            const current=new Map(translationJobs(doc,baseNews,overwriteManual).map(job=>[job.id,job]));
+            for(const job of snapshot){
+              const latest=current.get(job.id),translated=values.get(job.id);
+              if(!latest||latest.source!==job.source||!translated){skipped++;continue;}
+              const value=Array.isArray(job.value)?job.value.map((part,i)=>({...part,text:translated[i]})):translated[0];
+              writeText(latest.target,latest.field,value,lang,false);done++;
+            }
+          });
+        }
+        for(const job of pending){
+          const parts=Array.isArray(job.value)?job.value.map(p=>p.text):[job.value];
+          const n=parts.reduce((sum,text)=>sum+text.length,0);
+          if(n>6000||parts.length>160){skipped++;continue;}
+          if(batch.length>=12||chars+n>6000||segments+parts.length>160)await flush();
+          batch.push(job);chars+=n;segments+=parts.length;
+        }
+        await flush();
+      }
+      info.textContent=done+' Übersetzungen im Entwurf. '+(skipped?skipped+' übersprungen (zu lang oder inzwischen geändert). ':'')+'Bitte in der jeweiligen Sprache prüfen und anschließend speichern/veröffentlichen.';
+      toast('Übersetzungsentwurf erstellt. Bitte prüfen.');
+    }catch(error){info.textContent=done+' Übersetzungen übernommen. '+error.message;}
+    finally{translating=false;run.disabled=false;$('translate').disabled=false;manual.input.disabled=onlyPage.input.disabled=langSelect.disabled=false;}
+  },'primary');
+  update();dialog('Automatische Übersetzung',el('p','Nur öffentliche Website-Texte werden auf deine ausdrückliche Anforderung an den Übersetzungsdienst gesendet. Die Funktion kann Netlify-Credits verbrauchen. Keine personenbezogenen oder vertraulichen Angaben übersetzen. Die Ergebnisse sind Entwürfe.'),onlyPage.wrap,manual.wrap,langSelect,info,run);
+}
+$('translate').onclick=translationDialog;
 $('undo').onclick = () => bridge.history(false);
 $('redo').onclick = () => bridge.history(true);
 $('save').onclick = () => { if (conflict) conflictDialog(); else saveNow(); };

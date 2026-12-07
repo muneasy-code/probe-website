@@ -1,3 +1,4 @@
+import {translateEditorial,validateTranslationRequest} from './translate.mjs';
 import { randomUUID } from 'node:crypto';
 import { blank, normalizeStudio } from '../studio/model.mjs';
 
@@ -38,6 +39,20 @@ export function createStudioHandler({ context, getStudioStore, cmsStore, session
     }
     if (req.method !== 'POST') return reply({ error: 'Methode nicht erlaubt.' }, 405);
     if (!checkOrigin(req)) return reply({ error: 'Ungültiger Ursprung.' }, 403);
+    if(action==='translate'){
+      if(Number(req.headers.get('content-length'))>60000)return reply({error:'Übersetzungsauftrag zu groß.'},413);
+      let input;
+      try{const bytes=await req.arrayBuffer();if(bytes.byteLength>60000)return reply({error:'Übersetzungsauftrag zu groß.'},413);input=validateTranslationRequest(JSON.parse(new TextDecoder().decode(bytes)));}catch(e){return reply({error:'Ungültiger Übersetzungsauftrag.'},400);}
+      // Authenticated, explicit requests only. Limit expensive calls per preview.
+      const windowKey='translation-limit/'+Math.floor(Date.now()/3600000);
+      const old=await store.getWithMetadata(windowKey,{type:'json'});
+      const count=Number(old?.data?.count||0);
+      if(count>=30)return reply({error:'Das stündliche Übersetzungslimit ist erreicht.'},429);
+      const lock=await store.setJSON(windowKey,{count:count+1},old?.etag?{onlyIfMatch:old.etag}:{onlyIfNew:true});
+      if(lock.modified===false)return reply({error:'Eine andere Übersetzung läuft. Bitte erneut versuchen.'},409);
+      try{return reply(await translateEditorial(input,store));}
+      catch(e){return reply({error:e.status===503?e.message:'Die automatische Übersetzung war nicht erfolgreich. Manuelle Bearbeitung ist weiterhin möglich.'},e.status===503?503:502);}
+    }
     if (action === 'upload') {
       const type = (req.headers.get('content-type') || '').split(';')[0].toLowerCase();
       const ext = Object.keys(imageTypes).find(key => imageTypes[key] === type);
