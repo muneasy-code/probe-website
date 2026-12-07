@@ -3,6 +3,11 @@
   "version": "1.0.0-test",
   "private": true,
   "type": "module",
-  "scripts": {"build": "node build.mjs"},
-  "dependencies": {"@netlify/blobs": "^11.1.9"}
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.9",
+    "openai": "^6.0.0"
+  }
 }

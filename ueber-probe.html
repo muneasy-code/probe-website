@@ -14,9 +14,12 @@
 <link rel="stylesheet" href="css/rtl-light-fix.css">
 <link rel="stylesheet" href="css/about-page-v2.css">
 <script defer src="js/light-images.js"></script>
+<link rel="stylesheet" href="css/editorial.css">
+<script defer src="js/navigation.js"></script>
 </head>
 
 <body class="page-about">
+<a class="skip-to-content" href="#main-content" data-i18n="skipContent">Zum Inhalt springen</a>
 <header>
   <div class="container header-inner">
       <div class="mobile-header-top">
@@ -24,20 +27,21 @@
       <img fetchpriority="high" decoding="async" loading="eager" data-cms-original="probe-logo.png" data-cms-image="image-0" src="/.netlify/images?url=/probe-logo.png&amp;w=440&amp;q=94" alt="ProBe" class="logo-img">
     </a>
 
-<button class="menu-toggle" aria-label="Menü öffnen">
-  ☰
-</button>
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menü öffnen" data-i18n-aria="menuOpen"><span></span><span></span><span></span></button>
 </div>
-<nav class="main-nav">
+<nav class="main-nav" id="site-navigation" aria-label="Hauptnavigation" data-i18n-aria="mainNavigation">
   <a data-cms-link="link-1" href="index.html" data-i18n="navStart">Start</a>
-  <a data-cms-link="link-2" href="ueber-probe.html" data-i18n="navAbout" aria-current="page">Über ProBe</a>
+  <a data-cms-link="link-2" href="ueber-probe.html" aria-current="page" data-i18n="navAbout">Über ProBe</a>
   <a data-cms-link="link-3" href="unterstuetzung.html" data-i18n="navSupport">Unterstützung</a>
   <a data-cms-link="link-4" href="team.html" data-i18n="navTeam">Team</a>
-  <a data-cms-link="link-5" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a data-cms-link="link-5" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
+
+  <a href="aktuelles.html" data-i18n="newsLabel">Aktuelles</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
   <a data-cms-link="link-6" href="kontakt.html" data-i18n="navContact">Kontakt</a>
 </nav>
 
-<div class="language-switcher" aria-label="Sprachauswahl">
+<div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria="languageLabel">
         <button class="active" type="button" data-lang="de">DE</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ar">AR</button>
@@ -45,20 +49,21 @@
         <button type="button" data-lang="tr">TR</button>
         <button type="button" data-lang="uk">UK</button>
         <button type="button" data-lang="vi">VI</button>
-        <select class="language-select" data-language-select aria-label="Sprache auswählen">
+        <select class="language-select" data-language-select aria-label="Sprache auswählen" data-i18n-aria="languageLabel">
           <option value="de">Deutsch</option><option value="en">English</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="vi">Tiếng Việt</option>
         </select>
       </div>
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 <section class="about-hero about-hero-v2">
   <div class="container about-hero-grid">
     <div class="about-hero-copy">
       <p class="label" data-i18n="aboutPageLabel">Über ProBe</p>
-      <h1 data-i18n-html="aboutHeroTitle">Viele Wege.<br>Ein Ziel:<br><span class="about-hero-keep">deine Perspektive</span><br>in der Pflege.</h1>
+      <h1 data-i18n-html="aboutHeroTitle">Viele Wege. Ein Ziel:<br><span>deine Perspektive in der Pflege.</span></h1>
       <p class="lead-text" data-i18n="aboutHeroText">ProBe begleitet Menschen mit Migrationsgeschichte auf ihrem Weg in die Pflege – vom ersten Interesse über FSJ/BFD und Ausbildung bis zu Anerkennung, Berufseinstieg und Berufsalltag.</p>
+      <p class="lead-text" data-i18n="aboutTimeInGermany">Wir begleiten Menschen mit Migrationsgeschichte unabhängig davon, wie lange sie schon in Deutschland leben.</p>
 
       <div class="about-quickfacts">
         <span data-i18n="aboutFact1">Individuelle Begleitung</span>
@@ -69,7 +74,7 @@
     </div>
 
     <div class="about-hero-media">
-      <img data-cms-original="probe-light-begleitung.webp" data-cms-image="image-8" src="probe-light-begleitung.webp" srcset="assets/probe-light-begleitung.webp 900w, probe-light-begleitung.webp 1200w" sizes="(max-width: 820px) 100vw, (max-width: 1200px) 58vw, 700px" width="1200" height="800" loading="eager" decoding="async" alt="Pflegekraft und Begleiterin im persönlichen Austausch">
+      <img data-cms-original="assets/probe-2026/beratungsgespraech-buero.webp" data-cms-image="image-8" src="assets/probe-2026/beratungsgespraech-buero.webp" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async" alt="Persönliches Beratungsgespräch zwischen einem Mann und einer Frau im Büro">
     </div>
   </div>
 </section>
@@ -88,6 +93,7 @@
     </div>
   </section>
 
+<div class="container probe-photo-strip probe-photo-strip--portraits"><figure><img data-cms-image="photo-portraet-hijab" data-cms-original="assets/probe-2026/portraet-hijab.webp" src="assets/probe-2026/portraet-hijab.webp" srcset="assets/probe-2026/portraet-hijab-480.webp 480w, assets/probe-2026/portraet-hijab-800.webp 800w, assets/probe-2026/portraet-hijab.webp 1200w" sizes="(max-width: 820px) 100vw, (max-width: 1200px) 50vw, 680px" data-i18n-alt="photo-portraet-hijab" width="1200" height="801" alt="Eine Frau mit Kopftuch im Freien" loading="lazy" decoding="async" ></figure><figure><img data-cms-image="photo-portraet-stadt" data-cms-original="assets/probe-2026/portraet-stadt.webp" src="assets/probe-2026/portraet-stadt.webp" srcset="assets/probe-2026/portraet-stadt-480.webp 480w, assets/probe-2026/portraet-stadt-800.webp 800w, assets/probe-2026/portraet-stadt.webp 1200w" sizes="(max-width: 820px) 100vw, (max-width: 1200px) 50vw, 680px" data-i18n-alt="photo-portraet-stadt" width="1200" height="801" alt="Eine junge Frau vor einem Stadtcafé" loading="lazy" decoding="async" ></figure></div>
   <section class="content muted-section">
     <div class="container">
       <p class="label" data-i18n="aboutGoalsLabel">Was ProBe erreichen möchte</p>
@@ -158,8 +164,8 @@
 
 <footer>
   <span data-i18n="footerProject">ProBe · Projekt Berufsbegleitung</span>
-  <br>
-    <section class="funding-section">
+
+  <section class="funding-section">
   <p class="funding-title" data-i18n="fundedBy">Gefördert durch</p>
 
   <div class="funding-logos">
@@ -191,7 +197,8 @@
 </span>
 
 <div class="footer-links">
-  <a data-cms-link="link-9" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
+  <a data-cms-link="link-9" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
     <a data-cms-link="link-10" href="https://instagram.com/probe.sachsenanhalt"
    target="_blank"
    class="social-link">
@@ -203,16 +210,9 @@
 </footer>
 
 <script src="js/translations.js"></script>
-<script src="js/network-route.js" defer></script>
 
-<script>
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mainNav = document.querySelector(".main-nav");
 
-  menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-</script>
+<script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
 </body>
 </html>

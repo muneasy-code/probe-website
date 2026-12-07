@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Netzwerk | ProBe Projekt Berufsbegleitung</title>
-  <script>
-    if (window.matchMedia("(min-width: 821px)").matches) {
-      window.location.replace("index.html#netzwerk");
-    }
-  </script>
+  <meta name="robots" content="noindex,nofollow">
+<title>Netzwerk | ProBe Projekt Berufsbegleitung</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/redesign.css">
@@ -17,9 +13,12 @@
   <link rel="stylesheet" href="css/desktop-compact.css">
   <link rel="stylesheet" href="css/rtl-light-fix.css">
   <link rel="stylesheet" href="css/network-mobile.css">
+<link rel="stylesheet" href="css/editorial.css">
+<script defer src="js/navigation.js"></script>
 </head>
 <body class="page-network-mobile">
 
+<a class="skip-to-content" href="#main-content" data-i18n="skipContent">Zum Inhalt springen</a>
 <header>
   <div class="container header-inner">
     <div class="mobile-header-top">
@@ -27,21 +26,22 @@
         <img fetchpriority="high" decoding="async" loading="eager" src="/.netlify/images?url=/probe-logo.png&amp;w=440&amp;q=94" alt="ProBe" class="logo-img">
       </a>
 
-      <button class="menu-toggle" aria-label="Menü öffnen">
-        ☰
-      </button>
+      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menü öffnen" data-i18n-aria="menuOpen"><span></span><span></span><span></span></button>
     </div>
 
-    <nav class="main-nav">
+    <nav class="main-nav" id="site-navigation" aria-label="Hauptnavigation" data-i18n-aria="mainNavigation">
       <a href="index.html" data-i18n="navStart">Start</a>
       <a href="ueber-probe.html" data-i18n="navAbout">Über ProBe</a>
       <a href="unterstuetzung.html" data-i18n="navSupport">Unterstützung</a>
       <a href="team.html" data-i18n="navTeam">Team</a>
-      <a href="netzwerk.html" data-i18n="networkNav" aria-current="page">Netzwerk</a>
-      <a href="kontakt.html" data-i18n="navContact">Kontakt</a>
+      <a href="netzwerk.html" aria-current="page" data-i18n="networkNav">Netzwerk</a>
+
+  <a href="aktuelles.html" data-i18n="newsLabel">Aktuelles</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
+  <a href="kontakt.html" data-i18n="navContact">Kontakt</a>
     </nav>
 
-    <div class="language-switcher" aria-label="Sprachauswahl">
+    <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria="languageLabel">
       <button class="active" type="button" data-lang="de">DE</button>
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="ar">AR</button>
@@ -49,7 +49,7 @@
       <button type="button" data-lang="tr">TR</button>
       <button type="button" data-lang="uk">UK</button>
       <button type="button" data-lang="vi">VI</button>
-      <select class="language-select" data-language-select aria-label="Sprache auswählen">
+      <select class="language-select" data-language-select aria-label="Sprache auswählen" data-i18n-aria="languageLabel">
         <option value="de">Deutsch</option>
         <option value="en">English</option>
         <option value="ar">العربية</option>
@@ -62,10 +62,9 @@
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="network-mobile-hero">
     <div class="network-mobile-container">
-      <a class="network-mobile-back" href="index.html">← <span data-i18n="navStart">Start</span></a>
       <p class="network-mobile-eyebrow" data-i18n="networkNav">Netzwerk</p>
       <h1 data-i18n="networkTitle">Weitere Unterstützung finden</h1>
       <p class="network-mobile-intro" data-i18n="networkIntro">Anerkennung, Arbeit, Qualifizierung und Alltag: In unserem Netzwerk finden Sie spezialisierte Anlaufstellen und weiterführende Angebote in Sachsen-Anhalt.</p>
@@ -170,6 +169,7 @@
     <span data-i18n="footerCredit">Digital umgesetzt mit</span> muneasy.de
   </span>
   <div class="footer-links">
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
     <a href="netzwerk.html" aria-current="page" data-i18n="networkNav">Netzwerk</a>
     <a href="https://www.instagram.com/probe.sachsenanhalt/" target="_blank" rel="noopener">Instagram</a>
     <a href="impressum.html" data-i18n="imprint">Impressum</a>
@@ -178,22 +178,7 @@
 </footer>
 
 <script src="js/translations.js"></script>
-<script src="js/network-route.js" defer></script>
-<script>
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mainNav = document.querySelector(".main-nav");
-
-  menuToggle?.addEventListener("click", () => {
-    mainNav?.classList.toggle("open");
-  });
-</script>
-<script>
-  const desktopMedia = window.matchMedia("(min-width: 821px)");
-  const leaveMobileNetwork = (event) => {
-    if (event.matches) window.location.replace("index.html#netzwerk");
-  };
-  if (desktopMedia.addEventListener) desktopMedia.addEventListener("change", leaveMobileNetwork);
-  else if (desktopMedia.addListener) desktopMedia.addListener(leaveMobileNetwork);
-</script>
+<script src="js/page-content.js"></script>
+<script src="js/cms-content.js"></script>
 </body>
 </html>

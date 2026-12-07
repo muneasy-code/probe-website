@@ -24,3 +24,12 @@
   for = "/content/*"
   [headers.values]
     Cache-Control = "public, max-age=120"
+
+[[headers]]
+  for = "/studio/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    Referrer-Policy = "same-origin"
+    X-Content-Type-Options = "nosniff"
+    Content-Security-Policy = "frame-ancestors 'self'; base-uri 'none'; form-action 'self'; script-src 'self'; object-src 'none'"

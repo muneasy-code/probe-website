@@ -9,7 +9,7 @@
         "de": {
           "region": "ALTMARKKREIS SALZWEDEL",
           "role": "Berufsbegleiterin, Standort Stendal",
-          "about": "„Vor 29 Jahren bin ich selbst nach Deutschland gekommen. Daher weiß ich aus eigener Erfahrung, wie viel Mut, Ausdauer und Unterstützung ein erfolgreicher Neuanfang braucht. Heute begleite ich Menschen mit Migrationsgeschichte auf ihrem Weg in Arbeit und Ausbildung im Pflege- und Gesundheitsbereich. Es erfüllt mich, individuelle Potenziale zu entdecken, Perspektiven aufzuzeigen und Menschen dabei zu unterstützen, ihren eigenen Weg in Deutschland erfolgreich zu gestalten.“"
+          "about": "Vor 29 Jahren bin ich selbst nach Deutschland gekommen. Daher weiß ich aus eigener Erfahrung, wie viel Mut, Ausdauer und Unterstützung ein erfolgreicher Neuanfang braucht. Heute begleite ich Menschen mit Migrationsgeschichte auf ihrem Weg in Arbeit und Ausbildung im Pflege- und Gesundheitsbereich. Es erfüllt mich, individuelle Potenziale zu entdecken, Perspektiven aufzuzeigen und Menschen dabei zu unterstützen, ihren eigenen Weg in Deutschland erfolgreich zu gestalten."
         },
         "en": {
           "region": "ALTMARK DISTRICT OF SALZWEDEL",
@@ -52,7 +52,7 @@
         "de": {
           "region": "BÖRDE & MAGDEBURG",
           "role": "Berufsbegleiterin, Standort Wanzleben",
-          "about": "„Jeder Mensch bringt seine eigene Geschichte, Erfahrungen und Stärken mit. Mir ist es wichtig, diese Potenziale sichtbar zu machen und Menschen auf ihrem Weg in Deutschland zu begleiten. Als Berufsbegleiterin unterstütze ich internationale Fachkräfte und Auszubildende dabei, sich im Pflege- und Gesundheitsbereich zurechtzufinden, Herausforderungen zu meistern und neue Perspektiven zu entwickeln. Dabei geht es nicht nur um Formulare, Sprache oder berufliche Fragen – sondern vor allem darum, Sicherheit, Orientierung und Vertrauen zu schaffen. Zu erleben, wie aus ersten Schritten neue Chancen entstehen, ist für mich das Schönste an meiner Arbeit.“"
+          "about": "Jeder Mensch bringt seine eigene Geschichte, Erfahrungen und Stärken mit. Mir ist es wichtig, diese Potenziale sichtbar zu machen und Menschen auf ihrem Weg in Deutschland zu begleiten. Als Berufsbegleiterin unterstütze ich internationale Fachkräfte und Auszubildende dabei, sich im Pflege- und Gesundheitsbereich zurechtzufinden, Herausforderungen zu meistern und neue Perspektiven zu entwickeln. Dabei geht es nicht nur um Formulare, Sprache oder berufliche Fragen – sondern vor allem darum, Sicherheit, Orientierung und Vertrauen zu schaffen. Zu erleben, wie aus ersten Schritten neue Chancen entstehen, ist für mich das Schönste an meiner Arbeit."
         },
         "en": {
           "region": "BÖRDE & MAGDEBURG",
@@ -88,52 +88,61 @@
     },
     {
       "name": "Maren Körner",
-      "image": "/foto-platzhalter-weiblich.svg",
+      "image": "/assets/probe-2026/maren-koerner.webp",
       "translations": {
         "de": {
           "name": "Maren Körner",
-          "imageAlt": "Weibliche Platzhalterillustration für die Ansprechperson",
+          "imageAlt": "Maren Körner",
           "region": "JERICHOWER LAND & MAGDEBURG",
-          "role": "Berufsbegleitung am Standort Burg"
+          "role": "Berufsbegleitung am Standort Burg",
+          "about": "Ich bin davon überzeugt, dass jeder Mensch eigene Potenziale mitbringt und manchmal nur die passende Unterstützung und ein wenig Ermutigung braucht, um seinen eigenen Weg gehen zu können. Als Berufsbegleiterin im Jerichower Land liegt es mir am Herzen, Menschen mit Migrationsgeschichte auf ihrem Weg in den Pflege- und Gesundheitsbereich zu unterstützen und ihnen die Orientierung in Deutschland zu erleichtern. Mein Ziel dabei ist es gesellschaftliche Teilhabe zu ermöglichen und ein Gefühl von Zugehörigkeit zu schaffen. Für mich gehören gegenseitiger Respekt und ein Miteinander auf Augenhöhe zu den wichtigsten Grundlagen unseres Zusammenlebens. Fachkräfte aus dem Ausland bereichern Sachsen-Anhalt und unsere Gesellschaft und ich möchte dazu beitragen, dass diese Menschen hier eine erfolgreiche berufliche sowie private Perspektive haben, welche von gegenseitigem Verständnis, Offenheit und Wertschätzung geprägt ist."
         },
         "en": {
           "name": "Maren Körner",
-          "imageAlt": "Female placeholder illustration for the local contact",
+          "imageAlt": "Maren Körner",
           "region": "JERICHOWER LAND & MAGDEBURG",
-          "role": "Career support, Burg location"
+          "role": "Career support, Burg location",
+          "about": "I believe that everyone has their own unique potential and sometimes simply needs the right support and a little encouragement to find their own way.\n\nAs a career support advisor in the Jerichower Land district, I am passionate about supporting people with a migration background on their journey into the nursing and healthcare sector and helping them find their way in Germany. My aim is to promote participation in society and foster a sense of belonging.\n\nFor me, mutual respect and treating one another as equals are among the most important foundations of living together. Skilled professionals from abroad enrich Saxony-Anhalt and our society. I want to help them build a successful professional and personal future here, shaped by mutual understanding, openness and appreciation."
         },
         "ar": {
           "name": "Maren Körner",
-          "imageAlt": "رسم توضيحي مؤقت لجهة الاتصال",
+          "imageAlt": "Maren Körner",
           "region": "يريخوفر لاند وماغديبورغ",
-          "role": "المرافقة المهنية، موقع بورغ"
+          "role": "المرافقة المهنية، موقع بورغ",
+          "about": "أؤمن بأن لكل إنسان إمكاناته الخاصة، وأنه في بعض الأحيان لا يحتاج سوى إلى الدعم المناسب والقليل من التشجيع ليتمكن من المضي في طريقه الخاص.\n\nبصفتي مستشارة ومرافقة مهنية في مقاطعة يريشوفر لاند (Jerichower Land)، يهمني بشكل خاص دعم الأشخاص من ذوي الخلفيات المهاجرة في مسيرتهم نحو العمل في مجال التمريض والرعاية الصحية، ومساعدتهم على التعرف على الحياة في ألمانيا والتأقلم معها. ويهدف عملي إلى تعزيز مشاركتهم في المجتمع وإيجاد شعور بالانتماء لديهم.\n\nبالنسبة لي، يُعد الاحترام المتبادل والتعامل على قدم المساواة من أهم أسس العيش المشترك. وتُثري الكفاءات المهنية القادمة من الخارج ولاية ساكسونيا أنهالت ومجتمعنا. وأرغب في المساهمة في تمكين هؤلاء الأشخاص من بناء مستقبل مهني وشخصي ناجح هنا، يقوم على التفاهم المتبادل والانفتاح والتقدير."
         },
         "ru": {
           "name": "Maren Körner",
-          "imageAlt": "Иллюстрация-заполнитель для контактного лица",
+          "imageAlt": "Maren Körner",
           "region": "Йериховер-Ланд и Магдебург",
-          "role": "Профессиональное сопровождение, Бург"
+          "role": "Профессиональное сопровождение, Бург",
+          "about": "Я убеждена, что каждый человек обладает собственным потенциалом и порой нуждается лишь в подходящей поддержке и небольшом ободрении, чтобы идти своим путём.\n\nКак консультант по профессиональному сопровождению в районе Йериховер-Ланд (Jerichower Land), я стремлюсь поддерживать людей с миграционным прошлым на их пути в сферу ухода и здравоохранения, а также помогать им ориентироваться в Германии. Моя цель — содействовать их участию в общественной жизни и создавать чувство принадлежности к обществу.\n\nДля меня взаимное уважение и общение на равных являются важнейшими основами совместной жизни. Квалифицированные специалисты из других стран обогащают землю Саксония-Анхальт и наше общество. Я хочу помочь этим людям построить здесь успешное профессиональное и личное будущее, основанное на взаимопонимании, открытости и уважении."
         },
         "tr": {
           "name": "Maren Körner",
-          "imageAlt": "İletişim kişisi için kadın placeholder çizimi",
+          "imageAlt": "Maren Körner",
           "region": "JERICHOWER LAND VE MAGDEBURG",
-          "role": "Burg’da mesleki destek"
+          "role": "Burg’da mesleki destek",
+          "about": "Her insanın kendine özgü bir potansiyele sahip olduğuna ve bazen kendi yolunda ilerleyebilmek için yalnızca doğru desteğe ve biraz cesaretlendirilmeye ihtiyaç duyduğuna inanıyorum.\n\nJerichower Land bölgesinde mesleki rehberlik danışmanı olarak, göç geçmişi olan kişileri bakım ve sağlık sektörüne adım atarken desteklemek ve Almanya'daki yaşama uyum sağlamalarını kolaylaştırmak benim için büyük önem taşıyor. Amacım, toplumsal yaşama katılımlarını desteklemek ve aidiyet duygusu oluşturmaktır.\n\nKarşılıklı saygının ve birbirimize eşit bireyler olarak yaklaşmanın, birlikte yaşamın en önemli temellerinden olduğuna inanıyorum. Yurt dışından gelen nitelikli çalışanlar, Saksonya-Anhalt eyaletine ve toplumumuza değer katıyor. Bu kişilerin burada karşılıklı anlayış, açıklık ve değer görme üzerine kurulu, başarılı bir mesleki ve kişisel gelecek inşa etmelerine katkıda bulunmak istiyorum."
         },
         "uk": {
           "name": "Maren Körner",
-          "imageAlt": "Жіноча ілюстрація-заповнювач для контактної особи",
+          "imageAlt": "Maren Körner",
           "region": "Єриховський район і Магдебург",
-          "role": "Професійний супровід, Бург"
+          "role": "Професійний супровід, Бург",
+          "about": "Я переконана, що кожна людина має власний потенціал і часом потребує лише належної підтримки та трохи заохочення, щоб іти своїм шляхом.\n\nЯк консультантка з професійного супроводу в районі Єриховер-Ланд (Jerichower Land), я прагну підтримувати людей з міграційним досвідом на їхньому шляху до роботи у сфері догляду та охорони здоров’я, а також допомагати їм орієнтуватися в Німеччині. Моя мета — сприяти їхній участі в суспільному житті та формувати відчуття приналежності до суспільства.\n\nДля мене взаємна повага та рівноправне ставлення одне до одного є одними з найважливіших основ спільного життя. Кваліфіковані фахівці з інших країн збагачують землю Саксонія-Ангальт і наше суспільство. Я хочу допомогти цим людям побудувати тут успішне професійне та особисте майбутнє, засноване на взаєморозумінні, відкритості та повазі."
         },
         "vi": {
           "name": "Maren Körner",
-          "imageAlt": "Hình minh họa nữ tạm thời cho người liên hệ",
+          "imageAlt": "Maren Körner",
           "region": "JERICHOWER LAND VÀ MAGDEBURG",
-          "role": "Hỗ trợ nghề nghiệp tại Burg"
+          "role": "Hỗ trợ nghề nghiệp tại Burg",
+          "about": "Tôi tin rằng mỗi người đều có những tiềm năng riêng và đôi khi chỉ cần sự hỗ trợ phù hợp cùng một chút động viên để có thể tự tin bước đi trên con đường của mình.\n\nVới vai trò là chuyên viên tư vấn và đồng hành nghề nghiệp tại huyện Jerichower Land, tôi đặc biệt mong muốn hỗ trợ những người có hoàn cảnh di cư trên hành trình bước vào lĩnh vực điều dưỡng và chăm sóc sức khỏe, đồng thời giúp họ dễ dàng định hướng và thích nghi với cuộc sống tại Đức. Mục tiêu của tôi là tạo điều kiện để họ tham gia vào đời sống xã hội và cảm nhận được sự gắn kết, thuộc về cộng đồng.\n\nĐối với tôi, sự tôn trọng lẫn nhau và cách đối xử bình đẳng là những nền tảng quan trọng nhất của cuộc sống chung. Những người lao động có chuyên môn đến từ nước ngoài góp phần làm phong phú thêm bang Sachsen-Anhalt và xã hội của chúng ta. Tôi mong muốn góp phần giúp họ xây dựng một tương lai thành công cả trong công việc lẫn cuộc sống cá nhân tại đây, dựa trên sự thấu hiểu, cởi mở và trân trọng lẫn nhau."
         }
       },
-      "email": "maren.koerner@sachsen-anhalt.drk.de"
+      "email": "maren.koerner@sachsen-anhalt.drk.de",
+      "phone": "0155 633882 34",
+      "imageAlt": "Maren Körner"
     },
     {
       "name": "Sascha Bornkampf",

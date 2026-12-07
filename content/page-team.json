@@ -221,10 +221,16 @@
     {
       "key": "image-8",
       "label": "ProBe-Projektregionen",
-      "source": "probe-regionen.png",
-      "alt": "ProBe-Projektregionen mit Stendal, Haldensleben, Burg und Wanzleben",
+      "source": "assets/probe-2026/regionen-magdeburg.webp",
+      "alt": "ProBe-Projektregionen mit Stendal, Haldensleben, Burg und Magdeburg",
       "position": "",
-      "background": false
+      "background": false,
+      "replacedDefaults": [
+        {
+          "source": "probe-regionen.png",
+          "alt": "ProBe-Projektregionen mit Stendal, Haldensleben, Burg und Wanzleben"
+        }
+      ]
     }
   ],
   "links": [

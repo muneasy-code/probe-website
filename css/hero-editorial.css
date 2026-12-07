@@ -163,5 +163,5 @@
 }
 @media (max-width: 820px) {
   /* Only the exceptional full-page mobile route shows this hero. */
-  body.page-home.mobile-full-view .campaign-hero h1 { text-transform: none !important; line-height: 1.12; }
+  body.page-home .campaign-hero h1 { text-transform: none !important; line-height: 1.12; }
 }

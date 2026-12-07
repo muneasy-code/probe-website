@@ -9,7 +9,7 @@
                 visualTitle: "Gemeinsam gelingt’s.", visualText: "Menschen begleiten. Zukunft gestalten.",
                 quick1: "Persönlich", quick2: "Individuell", quick3: "Auf Augenhöhe", quick4: "Kostenfrei",
                 homeAudienceLabel: "Für wen ist ProBe da?",
-                homeAudienceTitle: "Wie können wir helfen?",
+                homeAudienceTitle: "Zwei Perspektiven. Ein gemeinsamer Weg.",
                 homeAudienceText: "ProBe unterstützt Menschen mit Migrationsgeschichte auf ihrem Weg in die Pflege und begleitet Einrichtungen dort, wo zusätzliche Unterstützung gebraucht wird.",
                 homeSupportTitle: "Wobei unterstützt ProBe?",
                 homePeopleLabel: "Teilnehmende",
@@ -43,6 +43,7 @@
                 downloadText: "Hier kann der aktuelle ProBe-Flyer heruntergeladen werden. Weitere Sprachversionen folgen bald.",
                 downloadBtn: "Flyer herunterladen",
                 newsLabel: "Aktuelles", newsTitle: "Aktuelles aus ProBe",
+                newsArchiveIntro: "Alle Meldungen und Neuigkeiten aus unserem Projekt.",
                 news1Date: "2026", news1Title: "Projektstart in Sachsen-Anhalt",
                 news1Text: "ProBe begleitet Menschen mit Migrationsgeschichte und Einrichtungen auf dem Weg in und durch den Pflege- und Gesundheitsbereich.",
                 news2Date: "Information", news2Title: "Flyer und Materialien verfügbar",
@@ -53,7 +54,7 @@
                 contactText: "Sie möchten ProBe nutzen, haben Fragen oder möchten als Einrichtung Kontakt aufnehmen? Schreiben Sie uns gern.",
                 namePlaceholder: "Name", emailPlaceholder: "E-Mail", messagePlaceholder: "Nachricht", sendBtn: "Anfrage senden",
 
-                aboutPageLabel: "Über ProBe", aboutHeroTitle: "Viele Wege.<br>Ein Ziel:<br><span class=\"about-hero-keep\">deine Perspektive</span><br>in der Pflege.", aboutHeroText: "ProBe begleitet Menschen mit Migrationsgeschichte auf ihrem Weg in die Pflege – vom ersten Interesse über FSJ/BFD und Ausbildung bis zu Anerkennung, Berufseinstieg und Berufsalltag.",
+                aboutPageLabel: "Über ProBe", aboutHeroTitle: "Viele Wege. Ein Ziel:<br><span>deine Perspektive in der Pflege.</span>", aboutHeroText: "ProBe begleitet Menschen mit Migrationsgeschichte auf ihrem Weg in die Pflege – vom ersten Interesse über FSJ/BFD und Ausbildung bis zu Anerkennung, Berufseinstieg und Berufsalltag.",
                 aboutFact1: "Individuelle Begleitung", aboutFact2: "Anerkennung & Qualifizierung", aboutFact3: "Ausbildung & Arbeit", aboutFact4: "Kostenfrei",
                 aboutWhyLabel: "Warum ProBe?", aboutWhyTitle: "Weil jeder Weg in die Pflege anders beginnt.", aboutWhyText1: "Der Weg in die Pflege kann an ganz unterschiedlichen Punkten beginnen: mit Interesse an einem FSJ oder BFD, mit einer Ausbildung, mit einem ausländischen Berufsabschluss oder bereits mitten im Arbeitsleben. Oft entstehen dabei Fragen zu Anerkennung, Qualifizierung, Sprache, Behörden oder den nächsten beruflichen Schritten.", aboutWhyText2: "ProBe setzt genau dort an. Die Berufs-Begleiter*innen unterstützen individuell – bei Orientierung, FSJ/BFD, Ausbildung, Anerkennung, Berufseinstieg und im Berufsalltag.",
                 aboutGoalsLabel: "Was ProBe erreichen möchte", aboutGoalsTitle: "Unser Ziel: gute Perspektiven in Pflege und Gesundheit.",
@@ -66,7 +67,7 @@
                 aboutCtaLabel: "Unterstützung", aboutCtaTitle: "Sie möchten wissen, ob ProBe zu Ihrer Situation passt?", aboutCtaBtn: "Kontakt aufnehmen",
 
                 supportPageLabel: "Unterstützung",
-                supportHeroTitle: "Orientieren.<br>Einsteigen.<br>Anerkennung klären.<br>Weiterkommen.",
+                supportHeroTitle: "Orientieren. Einsteigen.<br><span>Anerkennung klären. Weiterkommen.</span>",
                 supportHeroText: "Ob erster Einstieg, FSJ/BFD, Ausbildung, Anerkennung oder bereits im Beruf: ProBe begleitet Menschen mit Migrationsgeschichte auf ihrem Weg in die Pflege. Einrichtungen unterstützen wir bei Einarbeitung, Integration und Beschäftigung.",
                 supportHeroFact: "ProBe steht Einrichtungen jeder Trägerschaft zur Verfügung.",
                 supportParticipantsLabel: "Für Teilnehmende",
@@ -119,7 +120,7 @@
                 visualTitle: "Together, it works.", visualText: "Supporting people. Shaping the future.",
                 quick1: "Personal", quick2: "Individual", quick3: "As equals", quick4: "Free of charge",
                 homeAudienceLabel: "Who is ProBe for?",
-                homeAudienceTitle: "How can we help?",
+                homeAudienceTitle: "Two perspectives. One shared path.",
                 homeAudienceText: "ProBe supports people with a migration background on their path into nursing and assists institutions wherever additional support is needed.",
                 homeSupportTitle: "What can ProBe support you with?",
                 homePeopleLabel: "Participants",
@@ -153,6 +154,7 @@
                 downloadText: "The current ProBe flyer can be downloaded here. Additional language versions will follow soon.",
                 downloadBtn: "Download flyer",
                 newsLabel: "News", newsTitle: "Latest news from ProBe",
+                newsArchiveIntro: "All news and updates from our project.",
                 news1Date: "2026", news1Title: "Project launch in Saxony-Anhalt",
                 news1Text: "ProBe supports people with a migration background and institutions on their path into and through nursing and healthcare.",
                 news2Date: "Information", news2Title: "Flyer and materials available",
@@ -163,7 +165,7 @@
                 contactText: "Would you like to use ProBe, do you have questions, or would you like to contact us as an institution? We look forward to hearing from you.",
                 namePlaceholder: "Name", emailPlaceholder: "Email", messagePlaceholder: "Message", sendBtn: "Send enquiry",
 
-                aboutPageLabel: "About ProBe", aboutHeroTitle: "Many paths.<br>One goal:<br>your future<br>in nursing.", aboutHeroText: "ProBe supports people with a migration background on their path into nursing – from first interest and FSJ/BFD to vocational training, professional recognition, career entry and working life.",
+                aboutPageLabel: "About ProBe", aboutHeroTitle: "Many paths. One goal:<br><span>your future in nursing.</span>", aboutHeroText: "ProBe supports people with a migration background on their path into nursing – from first interest and FSJ/BFD to vocational training, professional recognition, career entry and working life.",
                 aboutFact1: "Individual support", aboutFact2: "Recognition & qualification", aboutFact3: "Training & employment", aboutFact4: "Free of charge",
                 aboutWhyLabel: "Why ProBe?", aboutWhyTitle: "Because every path into nursing starts differently.", aboutWhyText1: "The path into nursing can begin at many different points: with an interest in an FSJ or BFD, vocational training, a foreign professional qualification, or while already working. Questions often arise about recognition, further qualification, language, authorities or the next career step.", aboutWhyText2: "This is exactly where ProBe comes in. Our career support professionals provide individual guidance – with orientation, FSJ/BFD, vocational training, professional recognition, career entry and everyday working life.",
                 aboutGoalsLabel: "What ProBe aims to achieve", aboutGoalsTitle: "Our goal: strong prospects in nursing and healthcare.",
@@ -176,7 +178,7 @@
                 aboutCtaLabel: "Support", aboutCtaTitle: "Would you like to know whether ProBe is right for your situation?", aboutCtaBtn: "Get in touch",
 
                 supportPageLabel: "Support",
-                supportHeroTitle: "Find direction.<br>Get started.<br>Clarify recognition.<br>Move forward.",
+                supportHeroTitle: "Find direction. Get started.<br><span>Clarify recognition. Move forward.</span>",
                 supportHeroText: "Whether first entry, FSJ/BFD, vocational training, professional recognition or already working: ProBe supports people with a migration background on their path into nursing. We support institutions with onboarding, integration and employment.",
                 supportHeroFact: "The service is open to institutions of all types of provider.",
                 supportParticipantsLabel: "For participants",
@@ -232,7 +234,7 @@
                 visualTitle: "معًا ننجح.", visualText: "نرافق الناس. ونصنع المستقبل.",
                 quick1: "شخصي", quick2: "فردي", quick3: "على قدم المساواة", quick4: "مجاني",
                 homeAudienceLabel: "لمن يقدم ProBe خدماته؟",
-                homeAudienceTitle: "كيف يمكننا مساعدتك؟",
+                homeAudienceTitle: "منظوران. طريق واحد مشترك.",
                 homeAudienceText: "يدعم ProBe الأشخاص ذوي تجربة الهجرة في طريقهم إلى مجال الرعاية، ويرافق المؤسسات عندما تكون هناك حاجة إلى دعم إضافي.",
                 homeSupportTitle: "في ماذا يمكن أن يدعمك ProBe؟",
                 homePeopleLabel: "المشاركون",
@@ -266,6 +268,7 @@
                 downloadText: "يمكن تحميل منشور ProBe الحالي هنا. وستتبع نسخ بلغات إضافية قريبًا.",
                 downloadBtn: "تحميل المنشور",
                 newsLabel: "آخر الأخبار", newsTitle: "أخبار ProBe",
+                newsArchiveIntro: "جميع الأخبار والمستجدات من مشروعنا.",
                 news1Date: "2026", news1Title: "انطلاق المشروع في ساكسونيا أنهالت",
                 news1Text: "يرافق ProBe الأشخاص ذوي تجربة الهجرة والمؤسسات في الطريق إلى قطاعي الرعاية والصحة وفي داخلهما.",
                 news2Date: "معلومات", news2Title: "المنشور والمواد متاحة",
@@ -276,7 +279,7 @@
                 contactText: "هل ترغبون في الاستفادة من ProBe، أو لديكم أسئلة، أو تريدون التواصل معنا بصفتكم مؤسسة؟ يسعدنا أن تكتبوا لنا.",
                 namePlaceholder: "الاسم", emailPlaceholder: "البريد الإلكتروني", messagePlaceholder: "الرسالة", sendBtn: "إرسال الطلب",
 
-                aboutPageLabel: "عن ProBe", aboutHeroTitle: "طرق عديدة.<br>هدف واحد:<br>مستقبلك<br>في الرعاية.", aboutHeroText: "يرافق ProBe الأشخاص ذوي تجربة الهجرة في طريقهم إلى مجال الرعاية – من الاهتمام الأول وFSJ/BFD إلى التدريب المهني والاعتراف بالمؤهلات وبدء العمل والحياة المهنية اليومية.",
+                aboutPageLabel: "عن ProBe", aboutHeroTitle: "طرق عديدة. هدف واحد:<br><span>مستقبلك في الرعاية.</span>", aboutHeroText: "يرافق ProBe الأشخاص ذوي تجربة الهجرة في طريقهم إلى مجال الرعاية – من الاهتمام الأول وFSJ/BFD إلى التدريب المهني والاعتراف بالمؤهلات وبدء العمل والحياة المهنية اليومية.",
                 aboutFact1: "مرافقة فردية", aboutFact2: "الاعتراف والتأهيل", aboutFact3: "التدريب والعمل", aboutFact4: "مجاني",
                 aboutWhyLabel: "لماذا ProBe؟", aboutWhyTitle: "لأن لكل شخص طريقًا مختلفًا إلى مجال الرعاية.", aboutWhyText1: "يمكن أن يبدأ الطريق إلى مجال الرعاية من نقاط مختلفة جدًا: بالاهتمام بـ FSJ أو BFD، أو بالتدريب المهني، أو بمؤهل مهني أجنبي، أو أثناء العمل بالفعل. وغالبًا ما تظهر أسئلة حول الاعتراف بالمؤهلات والتأهيل واللغة والجهات الرسمية أو الخطوة المهنية التالية.", aboutWhyText2: "هنا يأتي دور ProBe. يقدم مرافقو المسار المهني دعمًا فرديًا في التوجيه وFSJ/BFD والتدريب المهني والاعتراف بالمؤهلات وبدء العمل والحياة المهنية اليومية.",
                 aboutGoalsLabel: "ما الذي يسعى ProBe إلى تحقيقه", aboutGoalsTitle: "هدفنا: آفاق جيدة في الرعاية والصحة.",
@@ -289,7 +292,7 @@
                 aboutCtaLabel: "الدعم", aboutCtaTitle: "هل ترغبون في معرفة ما إذا كان ProBe مناسبًا لوضعكم؟", aboutCtaBtn: "تواصلوا معنا",
 
                 supportPageLabel: "الدعم",
-                supportHeroTitle: "التوجيه.<br>البدء.<br>توضيح الاعتراف.<br>التقدم.",
+                supportHeroTitle: "التوجيه. البدء.<br><span>توضيح الاعتراف. التقدم.</span>",
                 supportHeroText: "سواء كانت البداية الأولى أو FSJ/BFD أو التدريب المهني أو الاعتراف بالمؤهلات أو العمل بالفعل، يرافق ProBe الأشخاص ذوي تجربة الهجرة في طريقهم إلى مجال الرعاية. كما ندعم المؤسسات في التهيئة للعمل والاندماج والتوظيف.",
                 supportHeroFact: "الخدمة متاحة للمؤسسات بجميع أنواع الجهات المشغلة.",
                 supportParticipantsLabel: "للمشاركين",
@@ -345,7 +348,7 @@
                 visualTitle: "Вместе всё получится.", visualText: "Поддерживаем людей. Формируем будущее.",
                 quick1: "Лично", quick2: "Индивидуально", quick3: "На равных", quick4: "Бесплатно",
                 homeAudienceLabel: "Для кого предназначен ProBe?",
-                homeAudienceTitle: "Чем мы можем помочь?",
+                homeAudienceTitle: "Две перспективы. Один общий путь.",
                 homeAudienceText: "ProBe поддерживает людей с миграционной историей на их пути в сферу ухода и сопровождает учреждения там, где нужна дополнительная поддержка.",
                 homeSupportTitle: "В чём помогает ProBe?",
                 homePeopleLabel: "Участники",
@@ -379,6 +382,7 @@
                 downloadText: "Здесь можно скачать актуальный флаер ProBe. Другие языковые версии появятся позже.",
                 downloadBtn: "Скачать флаер",
                 newsLabel: "Новости", newsTitle: "Новости ProBe",
+                newsArchiveIntro: "Все новости и обновления нашего проекта.",
                 news1Date: "2026", news1Title: "Старт проекта в Саксонии-Анхальт",
                 news1Text: "ProBe сопровождает людей с миграционной историей и учреждения на пути в сферу ухода и здравоохранения и внутри неё.",
                 news2Date: "Информация", news2Title: "Флаер и материалы доступны",
@@ -389,7 +393,7 @@
                 contactText: "Хотите воспользоваться ProBe, у вас есть вопросы или вы представляете учреждение? Напишите нам.",
                 namePlaceholder: "Имя", emailPlaceholder: "Электронная почта", messagePlaceholder: "Сообщение", sendBtn: "Отправить запрос",
 
-                aboutPageLabel: "О ProBe", aboutHeroTitle: "Много путей.<br>Одна цель:<br>ваша перспектива<br>в сфере ухода.", aboutHeroText: "ProBe сопровождает людей с миграционной историей на пути в сферу ухода — от первого интереса и FSJ/BFD до профессионального обучения, признания квалификации, начала карьеры и повседневной работы.",
+                aboutPageLabel: "О ProBe", aboutHeroTitle: "Много путей. Одна цель:<br><span>ваша перспектива в сфере ухода.</span>", aboutHeroText: "ProBe сопровождает людей с миграционной историей на пути в сферу ухода — от первого интереса и FSJ/BFD до профессионального обучения, признания квалификации, начала карьеры и повседневной работы.",
                 aboutFact1: "Индивидуальное сопровождение", aboutFact2: "Признание и квалификация", aboutFact3: "Обучение и работа", aboutFact4: "Бесплатно",
                 aboutWhyLabel: "Почему ProBe?", aboutWhyTitle: "Потому что путь каждого человека в сферу ухода начинается по-разному.", aboutWhyText1: "Путь в сферу ухода может начинаться с самых разных точек: с интереса к FSJ или BFD, профессионального обучения, иностранной профессиональной квалификации или уже в процессе работы. Часто возникают вопросы о признании квалификации, дополнительной подготовке, языке, государственных органах или следующем карьерном шаге.", aboutWhyText2: "Именно здесь помогает ProBe. Специалисты по профессиональному сопровождению оказывают индивидуальную поддержку — в ориентации, FSJ/BFD, обучении, признании квалификации, начале карьеры и повседневной работе.",
                 aboutGoalsLabel: "Чего хочет достичь ProBe", aboutGoalsTitle: "Наша цель: хорошие перспективы в сфере ухода и здравоохранения.",
@@ -402,7 +406,7 @@
                 aboutCtaLabel: "Поддержка", aboutCtaTitle: "Хотите узнать, подходит ли ProBe для вашей ситуации?", aboutCtaBtn: "Связаться с нами",
 
                 supportPageLabel: "Поддержка",
-                supportHeroTitle: "Сориентироваться.<br>Начать.<br>Разобраться с признанием.<br>Двигаться дальше.",
+                supportHeroTitle: "Сориентироваться. Начать.<br><span>Разобраться с признанием. Двигаться дальше.</span>",
                 supportHeroText: "Первый шаг, FSJ/BFD, профессиональное обучение, признание квалификации или уже работа — ProBe сопровождает людей с миграционной историей на их пути в сферу ухода. Учреждения мы поддерживаем при адаптации, интеграции и трудоустройстве.",
                 supportHeroFact: "Предложение открыто для учреждений любой формы собственности.",
                 supportParticipantsLabel: "Для участников",
@@ -458,7 +462,7 @@
                 visualTitle: "Birlikte başarırız.", visualText: "İnsanlara eşlik etmek. Geleceği şekillendirmek.",
                 quick1: "Kişisel", quick2: "Bireysel", quick3: "Eşit düzeyde", quick4: "Ücretsiz",
                 homeAudienceLabel: "ProBe kimler için?",
-                homeAudienceTitle: "Nasıl yardımcı olabiliriz?",
+                homeAudienceTitle: "İki bakış açısı. Ortak bir yol.",
                 homeAudienceText: "ProBe, göç deneyimi olan kişilere bakım alanındaki yollarında destek olur ve ek desteğe ihtiyaç duyulan noktalarda kurumlara eşlik eder.",
                 homeSupportTitle: "ProBe hangi konularda destek olur?",
                 homePeopleLabel: "Katılımcılar",
@@ -492,6 +496,7 @@
                 downloadText: "Güncel ProBe broşürü buradan indirilebilir. Diğer dil sürümleri yakında eklenecektir.",
                 downloadBtn: "Broşürü indir",
                 newsLabel: "Güncel", newsTitle: "ProBe'den güncel haberler",
+                newsArchiveIntro: "Projemizden tüm haberler ve gelişmeler.",
                 news1Date: "2026", news1Title: "Saksonya-Anhalt'ta proje başlangıcı",
                 news1Text: "ProBe, göç deneyimi olan kişilere ve kurumlara bakım ve sağlık alanına girişte ve bu alandaki yollarında eşlik eder.",
                 news2Date: "Bilgi", news2Title: "Broşür ve materyaller mevcut",
@@ -502,7 +507,7 @@
                 contactText: "ProBe'den yararlanmak, soru sormak veya kurum olarak bizimle iletişime geçmek mi istiyorsunuz? Bize yazabilirsiniz.",
                 namePlaceholder: "Ad", emailPlaceholder: "E-posta", messagePlaceholder: "Mesaj", sendBtn: "Talep gönder",
 
-                aboutPageLabel: "ProBe hakkında", aboutHeroTitle: "Birçok yol.<br>Tek hedef:<br>bakım alanındaki<br>geleceğin.", aboutHeroText: "ProBe, göç deneyimi olan kişilere bakım alanındaki yollarında eşlik eder – ilk ilgiden FSJ/BFD ve mesleki eğitime, denklikten işe girişe ve günlük çalışma hayatına kadar.",
+                aboutPageLabel: "ProBe hakkında", aboutHeroTitle: "Birçok yol. Tek hedef:<br><span>bakım alanındaki geleceğin.</span>", aboutHeroText: "ProBe, göç deneyimi olan kişilere bakım alanındaki yollarında eşlik eder – ilk ilgiden FSJ/BFD ve mesleki eğitime, denklikten işe girişe ve günlük çalışma hayatına kadar.",
                 aboutFact1: "Bireysel destek", aboutFact2: "Denklik ve yeterlilik", aboutFact3: "Eğitim ve iş", aboutFact4: "Ücretsiz",
                 aboutWhyLabel: "Neden ProBe?", aboutWhyTitle: "Çünkü bakım alanına giden her yol farklı başlar.", aboutWhyText1: "Bakım alanına giden yol çok farklı noktalardan başlayabilir: FSJ veya BFD ilgisiyle, mesleki eğitimle, yurt dışında alınmış bir mesleki yeterlilikle ya da hâlihazırda çalışırken. Bu süreçte denklik, yeterlilik geliştirme, dil, resmî kurumlar veya bir sonraki mesleki adım hakkında sorular ortaya çıkabilir.", aboutWhyText2: "ProBe tam da burada devreye girer. Mesleki rehberler; yönlendirme, FSJ/BFD, mesleki eğitim, denklik, işe giriş ve günlük çalışma hayatında bireysel destek sunar.",
                 aboutGoalsLabel: "ProBe'nin hedefleri", aboutGoalsTitle: "Hedefimiz: bakım ve sağlık alanında iyi mesleki perspektifler.",
@@ -515,7 +520,7 @@
                 aboutCtaLabel: "Destek", aboutCtaTitle: "ProBe'nin durumunuza uygun olup olmadığını öğrenmek ister misiniz?", aboutCtaBtn: "İletişime geçin",
 
                 supportPageLabel: "Destek",
-                supportHeroTitle: "Yönünü bul.<br>Başla.<br>Denkliği netleştir.<br>İlerle.",
+                supportHeroTitle: "Yönünü bul. Başla.<br><span>Denkliği netleştir. İlerle.</span>",
                 supportHeroText: "İlk adım, FSJ/BFD, mesleki eğitim, denklik ya da hâlihazırda çalışma fark etmeksizin ProBe göç deneyimi olan kişilere bakım alanındaki yollarında eşlik eder. Kurumları işe uyum, entegrasyon ve istihdam konularında destekleriz.",
                 supportHeroFact: "Hizmet, tüm kurum ve kuruluş türlerine açıktır.",
                 supportParticipantsLabel: "Katılımcılar için",
@@ -571,7 +576,7 @@
                 visualTitle: "Разом усе вдається.", visualText: "Супроводжувати людей. Формувати майбутнє.",
                 quick1: "Особисто", quick2: "Індивідуально", quick3: "На рівних", quick4: "Безкоштовно",
                 homeAudienceLabel: "Для кого працює ProBe?",
-                homeAudienceTitle: "Як ми можемо допомогти?",
+                homeAudienceTitle: "Два погляди. Один спільний шлях.",
                 homeAudienceText: "ProBe підтримує людей з міграційним досвідом на їхньому шляху у сферу догляду та супроводжує заклади там, де потрібна додаткова підтримка.",
                 homeSupportTitle: "У чому допомагає ProBe?",
                 homePeopleLabel: "Учасники",
@@ -605,6 +610,7 @@
                 downloadText: "Актуальний флаєр ProBe можна завантажити тут. Інші мовні версії з’являться незабаром.",
                 downloadBtn: "Завантажити флаєр",
                 newsLabel: "Новини", newsTitle: "Актуальне від ProBe",
+                newsArchiveIntro: "Усі новини та оновлення нашого проєкту.",
                 news1Date: "2026", news1Title: "Початок проєкту в Саксонії-Ангальт",
                 news1Text: "ProBe супроводжує людей з міграційним досвідом і заклади на шляху у сферу догляду та охорони здоров’я і в ній.",
                 news2Date: "Інформація", news2Title: "Флаєр та матеріали доступні",
@@ -615,7 +621,7 @@
                 contactText: "Ви хочете скористатися послугами ProBe, маєте запитання або бажаєте звернутися від імені закладу? Напишіть нам.",
                 namePlaceholder: "Ім’я", emailPlaceholder: "Електронна пошта", messagePlaceholder: "Повідомлення", sendBtn: "Надіслати запит",
 
-                aboutPageLabel: "Про ProBe", aboutHeroTitle: "Багато шляхів.<br>Одна мета:<br>твоя перспектива<br>у сфері догляду.", aboutHeroText: "ProBe супроводжує людей з міграційним досвідом на шляху у сферу догляду — від першого інтересу та FSJ/BFD до професійного навчання, визнання кваліфікації, початку кар’єри й повсякденної роботи.",
+                aboutPageLabel: "Про ProBe", aboutHeroTitle: "Багато шляхів. Одна мета:<br><span>твоя перспектива у сфері догляду.</span>", aboutHeroText: "ProBe супроводжує людей з міграційним досвідом на шляху у сферу догляду — від першого інтересу та FSJ/BFD до професійного навчання, визнання кваліфікації, початку кар’єри й повсякденної роботи.",
                 aboutFact1: "Індивідуальний супровід", aboutFact2: "Визнання та кваліфікація", aboutFact3: "Навчання та робота", aboutFact4: "Безкоштовно",
                 aboutWhyLabel: "Чому ProBe?", aboutWhyTitle: "Тому що шлях кожної людини у сферу догляду починається по-різному.", aboutWhyText1: "Шлях у сферу догляду може починатися з дуже різних точок: з інтересу до FSJ або BFD, професійного навчання, іноземної професійної кваліфікації або вже під час роботи. Часто виникають питання щодо визнання кваліфікації, додаткового навчання, мови, державних органів або наступного професійного кроку.", aboutWhyText2: "Саме тут допомагає ProBe. Фахівці з професійного супроводу надають індивідуальну підтримку — з орієнтацією, FSJ/BFD, професійним навчанням, визнанням кваліфікації, початком кар’єри та повсякденною роботою.",
                 aboutGoalsLabel: "Чого прагне ProBe", aboutGoalsTitle: "Наша мета: хороші перспективи у сфері догляду та охорони здоров’я.",
@@ -628,7 +634,7 @@
                 aboutCtaLabel: "Підтримка", aboutCtaTitle: "Хочете дізнатися, чи підходить ProBe до вашої ситуації?", aboutCtaBtn: "Зв’язатися",
 
                 supportPageLabel: "Підтримка",
-                supportHeroTitle: "Зорієнтуватися.<br>Почати.<br>Розібратися з визнанням.<br>Рухатися далі.",
+                supportHeroTitle: "Зорієнтуватися. Почати.<br><span>Розібратися з визнанням. Рухатися далі.</span>",
                 supportHeroText: "Перший крок, FSJ/BFD, професійне навчання, визнання кваліфікації чи вже робота — ProBe супроводжує людей з міграційним досвідом на їхньому шляху у сферу догляду. Заклади ми підтримуємо в адаптації, інтеграції та працевлаштуванні.",
                 supportHeroFact: "ProBe доступний закладам будь-якої форми власності та підпорядкування.",
                 supportParticipantsLabel: "Для учасників",
@@ -681,7 +687,7 @@
                 visualTitle: "Đồng hành để thành công.", visualText: "Đồng hành cùng con người. Kiến tạo tương lai.",
                 quick1: "Tận tình", quick2: "Cá nhân hóa", quick3: "Bình đẳng", quick4: "Miễn phí",
                 homeAudienceLabel: "ProBe dành cho ai?",
-                homeAudienceTitle: "ProBe có thể hỗ trợ như thế nào?",
+                homeAudienceTitle: "Hai góc nhìn. Một hành trình chung.",
                 homeAudienceText: "ProBe hỗ trợ những người có trải nghiệm di cư trên con đường đến với ngành điều dưỡng và đồng hành cùng các cơ sở khi cần thêm hỗ trợ.",
                 homeSupportTitle: "ProBe hỗ trợ những gì?",
                 homePeopleLabel: "Người tham gia",
@@ -715,6 +721,7 @@
                 downloadText: "Có thể tải tờ giới thiệu ProBe hiện tại tại đây. Các phiên bản ngôn ngữ khác sẽ sớm được bổ sung.",
                 downloadBtn: "Tải tờ giới thiệu",
                 newsLabel: "Tin mới", newsTitle: "Tin tức mới nhất từ ProBe",
+                newsArchiveIntro: "Tất cả tin tức và cập nhật từ dự án của chúng tôi.",
                 news1Date: "2026", news1Title: "Khởi động dự án tại Sachsen-Anhalt",
                 news1Text: "ProBe đồng hành cùng người có trải nghiệm di cư và các cơ sở trên con đường đến với và phát triển trong lĩnh vực điều dưỡng và y tế.",
                 news2Date: "Thông tin", news2Title: "Đã có tờ giới thiệu và tài liệu",
@@ -725,7 +732,7 @@
                 contactText: "Bạn muốn sử dụng dịch vụ của ProBe, có câu hỏi hoặc muốn liên hệ với tư cách cơ sở? Hãy viết cho chúng tôi.",
                 namePlaceholder: "Họ và tên", emailPlaceholder: "Email", messagePlaceholder: "Nội dung", sendBtn: "Gửi yêu cầu",
 
-                aboutPageLabel: "Về ProBe", aboutHeroTitle: "Nhiều con đường.<br>Một mục tiêu:<br>tương lai của bạn<br>trong ngành điều dưỡng.", aboutHeroText: "ProBe đồng hành cùng người có trải nghiệm di cư trên con đường đến với ngành điều dưỡng – từ sự quan tâm ban đầu và FSJ/BFD đến học nghề, công nhận bằng cấp, bắt đầu sự nghiệp và công việc hằng ngày.",
+                aboutPageLabel: "Về ProBe", aboutHeroTitle: "Nhiều con đường. Một mục tiêu:<br><span>tương lai của bạn trong ngành điều dưỡng.</span>", aboutHeroText: "ProBe đồng hành cùng người có trải nghiệm di cư trên con đường đến với ngành điều dưỡng – từ sự quan tâm ban đầu và FSJ/BFD đến học nghề, công nhận bằng cấp, bắt đầu sự nghiệp và công việc hằng ngày.",
                 aboutFact1: "Đồng hành cá nhân", aboutFact2: "Công nhận và nâng cao trình độ", aboutFact3: "Học nghề và việc làm", aboutFact4: "Miễn phí",
                 aboutWhyLabel: "Tại sao chọn ProBe?", aboutWhyTitle: "Vì mỗi con đường đến với ngành điều dưỡng bắt đầu theo một cách khác nhau.", aboutWhyText1: "Con đường đến với ngành điều dưỡng có thể bắt đầu ở nhiều điểm khác nhau: từ việc quan tâm đến FSJ hoặc BFD, học nghề, có bằng cấp nghề nghiệp nước ngoài hoặc đã đi làm. Trong quá trình đó thường xuất hiện các câu hỏi về công nhận bằng cấp, nâng cao trình độ, ngôn ngữ, cơ quan hành chính hoặc bước nghề nghiệp tiếp theo.", aboutWhyText2: "ProBe hỗ trợ chính ở những điểm này. Các chuyên viên đồng hành nghề nghiệp hỗ trợ theo nhu cầu cá nhân – từ định hướng, FSJ/BFD, học nghề, công nhận bằng cấp, bắt đầu sự nghiệp đến công việc hằng ngày.",
                 aboutGoalsLabel: "Mục tiêu của ProBe", aboutGoalsTitle: "Mục tiêu của chúng tôi: triển vọng tốt trong lĩnh vực điều dưỡng và y tế.",
@@ -738,7 +745,7 @@
                 aboutCtaLabel: "Hỗ trợ", aboutCtaTitle: "Bạn muốn biết ProBe có phù hợp với hoàn cảnh của mình không?", aboutCtaBtn: "Liên hệ",
 
                 supportPageLabel: "Hỗ trợ",
-                supportHeroTitle: "Định hướng.<br>Bắt đầu.<br>Làm rõ việc công nhận.<br>Tiến xa hơn.",
+                supportHeroTitle: "Định hướng. Bắt đầu.<br><span>Làm rõ việc công nhận. Tiến xa hơn.</span>",
                 supportHeroText: "Dù là bước đầu tiên, FSJ/BFD, học nghề, công nhận bằng cấp hay đã đi làm, ProBe đồng hành cùng người có trải nghiệm di cư trên con đường đến với ngành điều dưỡng. Chúng tôi hỗ trợ các cơ sở trong tiếp nhận, hội nhập và việc làm.",
                 supportHeroFact: "ProBe dành cho các cơ sở thuộc mọi loại hình chủ quản.",
                 supportParticipantsLabel: "Dành cho người tham gia",
@@ -1206,6 +1213,180 @@ const mobileFlyerHeadingsTranslations = {
 };
 Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Object.assign(translations[lang], entries));
 
+const editorialTranslations = {
+  "de": {
+    "materialsNav": "Materialien",
+    "showHome": "ProBe im Überblick",
+    "aboutTimeInGermany": "Wir begleiten Menschen mit Migrationsgeschichte unabhängig davon, wie lange sie schon in Deutschland leben.",
+    "materialsTitle": "Downloads & Materialien",
+    "materialsIntro": "Der ProBe-Flyer und weitere Materialien zum Herunterladen.",
+    "materialsEmpty": "Aktuell sind keine Materialien zum Download verfügbar.",
+    "skipContent": "Zum Inhalt springen",
+    "mainNavigation": "Hauptnavigation",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "languageLabel": "Sprache auswählen",
+    "legalNav": "Rechtliche Informationen",
+    "formPrivacyLead": "Informationen zum Datenschutz finden Sie hier:",
+    "legalGermanSource": "Diese Rechtshinweise liegen auf Deutsch vor.",
+    "photo-mobilitaet-park": "Pflegekraft begleitet eine ältere Frau mit Rollator im Park",
+    "photo-beratung-laptop": "Eine Frau arbeitet konzentriert am Laptop",
+    "photo-altenpflege-garten": "Pfleger und Bewohnerin beschäftigen sich gemeinsam mit Pflanzen",
+    "photo-portraet-hijab": "Eine Frau mit Kopftuch im Freien",
+    "photo-portraet-stadt": "Eine Frau vor einem Stadtcafé",
+    "photo-haeusliche-pflege": "Pfleger unterstützt eine ältere Frau zu Hause",
+    "photo-ambulante-pflege": "Eine Pflegekraft misst zu Hause den Blutdruck",
+    "photo-stationaere-pflege": "Eine Pflegekraft unterstützt einen älteren Mann im Krankenhaus"
+  },
+  "en": {
+    "materialsNav": "Materials",
+    "showHome": "Explore ProBe",
+    "aboutTimeInGermany": "We support people with a migration background regardless of how long they have lived in Germany.",
+    "materialsTitle": "Downloads & materials",
+    "materialsIntro": "Download the ProBe flyer and other materials.",
+    "materialsEmpty": "There are currently no materials available to download.",
+    "skipContent": "Skip to content",
+    "mainNavigation": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "languageLabel": "Select a language",
+    "legalNav": "Legal information",
+    "formPrivacyLead": "Read our privacy information here:",
+    "legalGermanSource": "This legal information is available in German.",
+    "photo-mobilitaet-park": "A care worker accompanies an older woman using a walker in the park",
+    "photo-beratung-laptop": "A woman concentrates on working at a laptop",
+    "photo-altenpflege-garten": "A care worker and a resident tend plants together",
+    "photo-portraet-hijab": "A woman wearing a headscarf outdoors",
+    "photo-portraet-stadt": "A woman in front of a city café",
+    "photo-haeusliche-pflege": "A care worker supports an older woman at home",
+    "photo-ambulante-pflege": "A care worker checks someone’s blood pressure at home",
+    "photo-stationaere-pflege": "A care worker supports an older man in hospital"
+  },
+  "ar": {
+    "materialsNav": "المواد",
+    "showHome": "لمحة عن ProBe",
+    "aboutTimeInGermany": "ندعم الأشخاص ذوي تجربة الهجرة بصرف النظر عن مدة إقامتهم في ألمانيا.",
+    "materialsTitle": "التنزيلات والمواد",
+    "materialsIntro": "يمكنك تنزيل منشور ProBe ومواد أخرى.",
+    "materialsEmpty": "لا توجد مواد متاحة للتنزيل حالياً.",
+    "skipContent": "انتقل إلى المحتوى",
+    "mainNavigation": "القائمة الرئيسية",
+    "menuOpen": "افتح القائمة",
+    "menuClose": "أغلق القائمة",
+    "languageLabel": "اختر اللغة",
+    "legalNav": "المعلومات القانونية",
+    "formPrivacyLead": "اطّلع هنا على معلومات حماية البيانات:",
+    "legalGermanSource": "هذه المعلومات القانونية متاحة باللغة الألمانية.",
+    "photo-mobilitaet-park": "أحد أفراد طاقم الرعاية يرافق سيدة مسنة تستخدم مشّاية في الحديقة",
+    "photo-beratung-laptop": "امرأة تعمل بتركيز على حاسوب محمول",
+    "photo-altenpflege-garten": "أحد أفراد طاقم الرعاية وإحدى المقيمات يعتنيان بالنباتات معاً",
+    "photo-portraet-hijab": "امرأة ترتدي الحجاب في الهواء الطلق",
+    "photo-portraet-stadt": "امرأة أمام مقهى في المدينة",
+    "photo-haeusliche-pflege": "مقدّم رعاية يساعد سيدة مسنة في منزلها",
+    "photo-ambulante-pflege": "أحد أفراد طاقم الرعاية يقيس ضغط الدم في المنزل",
+    "photo-stationaere-pflege": "أحد أفراد طاقم الرعاية يساعد رجلاً مسناً في المستشفى"
+  },
+  "ru": {
+    "materialsNav": "Материалы",
+    "showHome": "Обзор ProBe",
+    "aboutTimeInGermany": "Мы поддерживаем людей с миграционной историей независимо от того, как долго они живут в Германии.",
+    "materialsTitle": "Загрузки и материалы",
+    "materialsIntro": "Здесь можно скачать буклет ProBe и другие материалы.",
+    "materialsEmpty": "Сейчас нет материалов для скачивания.",
+    "skipContent": "Перейти к содержанию",
+    "mainNavigation": "Основная навигация",
+    "menuOpen": "Открыть меню",
+    "menuClose": "Закрыть меню",
+    "languageLabel": "Выбрать язык",
+    "legalNav": "Правовая информация",
+    "formPrivacyLead": "Информация о защите данных доступна здесь:",
+    "legalGermanSource": "Правовая информация доступна на немецком языке.",
+    "photo-mobilitaet-park": "Специалист по уходу сопровождает пожилую женщину с ходунками в парке",
+    "photo-beratung-laptop": "Женщина сосредоточенно работает за ноутбуком",
+    "photo-altenpflege-garten": "Специалист по уходу и жительница вместе ухаживают за растениями",
+    "photo-portraet-hijab": "Женщина в головном платке на улице",
+    "photo-portraet-stadt": "Женщина перед городским кафе",
+    "photo-haeusliche-pflege": "Специалист по уходу помогает пожилой женщине дома",
+    "photo-ambulante-pflege": "Специалист по уходу измеряет давление на дому",
+    "photo-stationaere-pflege": "Специалист по уходу помогает пожилому мужчине в больнице"
+  },
+  "tr": {
+    "materialsNav": "Materyaller",
+    "showHome": "ProBe’ye genel bakış",
+    "aboutTimeInGermany": "Göç geçmişi olan kişileri, Almanya’da ne kadar süredir yaşadıklarından bağımsız olarak destekliyoruz.",
+    "materialsTitle": "İndirilebilir materyaller",
+    "materialsIntro": "ProBe broşürünü ve diğer materyalleri indirebilirsiniz.",
+    "materialsEmpty": "Şu anda indirilebilir materyal bulunmuyor.",
+    "skipContent": "İçeriğe geç",
+    "mainNavigation": "Ana gezinme menüsü",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat",
+    "languageLabel": "Dil seçin",
+    "legalNav": "Yasal bilgiler",
+    "formPrivacyLead": "Kişisel verilerin korunmasına ilişkin bilgileri burada bulabilirsiniz:",
+    "legalGermanSource": "Bu yasal bilgiler Almanca olarak sunulmaktadır.",
+    "photo-mobilitaet-park": "Bir bakım çalışanı parkta yürüteç kullanan yaşlı bir kadına eşlik ediyor",
+    "photo-beratung-laptop": "Bir kadın dizüstü bilgisayarda dikkatle çalışıyor",
+    "photo-altenpflege-garten": "Bir bakım çalışanı ve bir kurum sakini birlikte bitkilerle ilgileniyor",
+    "photo-portraet-hijab": "Açık havada başörtülü bir kadın",
+    "photo-portraet-stadt": "Şehirde bir kafenin önünde duran bir kadın",
+    "photo-haeusliche-pflege": "Bir bakım çalışanı yaşlı bir kadına evinde destek oluyor",
+    "photo-ambulante-pflege": "Bir bakım çalışanı evde tansiyon ölçüyor",
+    "photo-stationaere-pflege": "Bir bakım çalışanı hastanede yaşlı bir adama destek oluyor"
+  },
+  "uk": {
+    "materialsNav": "Матеріали",
+    "showHome": "Огляд ProBe",
+    "aboutTimeInGermany": "Ми підтримуємо людей із міграційним досвідом незалежно від того, як довго вони живуть у Німеччині.",
+    "materialsTitle": "Завантаження й матеріали",
+    "materialsIntro": "Тут можна завантажити буклет ProBe та інші матеріали.",
+    "materialsEmpty": "Наразі немає матеріалів для завантаження.",
+    "skipContent": "Перейти до вмісту",
+    "mainNavigation": "Головна навігація",
+    "menuOpen": "Відкрити меню",
+    "menuClose": "Закрити меню",
+    "languageLabel": "Вибрати мову",
+    "legalNav": "Правова інформація",
+    "formPrivacyLead": "Інформація про захист даних доступна тут:",
+    "legalGermanSource": "Ця правова інформація доступна німецькою мовою.",
+    "photo-mobilitaet-park": "Фахівець із догляду супроводжує літню жінку з ходунками в парку",
+    "photo-beratung-laptop": "Жінка зосереджено працює за ноутбуком",
+    "photo-altenpflege-garten": "Фахівець із догляду й мешканка разом доглядають за рослинами",
+    "photo-portraet-hijab": "Жінка в хустці просто неба",
+    "photo-portraet-stadt": "Жінка перед міською кав’ярнею",
+    "photo-haeusliche-pflege": "Фахівець із догляду допомагає літній жінці вдома",
+    "photo-ambulante-pflege": "Фахівець із догляду вимірює тиск удома",
+    "photo-stationaere-pflege": "Фахівець із догляду допомагає літньому чоловікові в лікарні"
+  },
+  "vi": {
+    "materialsNav": "Tài liệu",
+    "showHome": "Tổng quan về ProBe",
+    "aboutTimeInGermany": "Chúng tôi hỗ trợ những người có hoàn cảnh di cư, bất kể họ đã sống ở Đức bao lâu.",
+    "materialsTitle": "Tải xuống và tài liệu",
+    "materialsIntro": "Tải tờ giới thiệu ProBe và các tài liệu khác tại đây.",
+    "materialsEmpty": "Hiện chưa có tài liệu để tải xuống.",
+    "skipContent": "Chuyển đến nội dung",
+    "mainNavigation": "Điều hướng chính",
+    "menuOpen": "Mở menu",
+    "menuClose": "Đóng menu",
+    "languageLabel": "Chọn ngôn ngữ",
+    "legalNav": "Thông tin pháp lý",
+    "formPrivacyLead": "Xem thông tin về bảo vệ dữ liệu tại đây:",
+    "legalGermanSource": "Thông tin pháp lý này được cung cấp bằng tiếng Đức.",
+    "photo-mobilitaet-park": "Nhân viên chăm sóc đi cùng một phụ nữ lớn tuổi dùng khung tập đi trong công viên",
+    "photo-beratung-laptop": "Một phụ nữ tập trung làm việc trên máy tính xách tay",
+    "photo-altenpflege-garten": "Nhân viên chăm sóc và một cư dân cùng chăm cây",
+    "photo-portraet-hijab": "Một phụ nữ đội khăn trùm đầu ở ngoài trời",
+    "photo-portraet-stadt": "Một phụ nữ đứng trước quán cà phê trong thành phố",
+    "photo-haeusliche-pflege": "Nhân viên chăm sóc hỗ trợ một phụ nữ lớn tuổi tại nhà",
+    "photo-ambulante-pflege": "Nhân viên chăm sóc đo huyết áp tại nhà",
+    "photo-stationaere-pflege": "Nhân viên chăm sóc hỗ trợ một người đàn ông lớn tuổi trong bệnh viện"
+  }
+};
+Object.entries(editorialTranslations).forEach(([lang, entries]) => Object.assign(translations[lang], entries));
+
+window.probeLabel = (key, lang = document.documentElement.lang) => translations[lang]?.[key] ?? translations.de[key];
+
             const supportedLanguages = Object.keys(translations);
 
             function normalizeLanguage(lang) {
@@ -1276,6 +1457,12 @@ Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Obj
                 if (value !== undefined) element.setAttribute("placeholder", value);
               });
 
+              document.querySelectorAll("[data-i18n-aria], [data-i18n-alt]").forEach(element => {
+                if (element.dataset.i18nAria) element.setAttribute("aria-label", window.probeLabel(element.dataset.i18nAria, selected));
+                if (element.dataset.i18nAlt) element.alt = window.probeLabel(element.dataset.i18nAlt, selected);
+              });
+              const legalNotice = document.querySelector(".legal-source-note");
+              if (legalNotice) legalNotice.hidden = selected === "de";
               document.querySelectorAll("[data-lang]").forEach((button) => {
                 button.classList.toggle("active", button.dataset.lang === selected);
               });
@@ -1311,7 +1498,7 @@ Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Obj
                 menu.className = "language-menu-list";
                 menu.id = "probe-language-menu-" + index;
                 menu.setAttribute("role", "listbox");
-                menu.setAttribute("aria-label", "Sprache auswählen");
+                menu.setAttribute("data-i18n-aria", "languageLabel");
                 menu.hidden = true;
 
                 const optionButtons = [...select.options].map((option) => {
@@ -1387,7 +1574,7 @@ Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Obj
                   const selected = [...select.options].find((option) => option.value === lang);
                   const name = selected?.textContent.trim() || "Deutsch";
                   currentName.textContent = name;
-                  trigger.setAttribute("aria-label", "Sprache auswählen: " + name);
+                  trigger.setAttribute("aria-label", window.probeLabel("languageLabel", lang) + " · " + name);
                   optionButtons.forEach((button) => {
                     button.setAttribute("aria-selected", String(button.dataset.languageOption === lang));
                   });
@@ -1414,5 +1601,5 @@ Object.entries(mobileFlyerHeadingsTranslations).forEach(([lang, entries]) => Obj
               });
 
               initializeLanguageDropdowns();
-              setLanguage(initialLanguage, { persist: Boolean(directLanguage) });
+              setLanguage(initialLanguage, { persist: Boolean(directLanguage) && !new URLSearchParams(location.search).has("cms-preview") });
             });

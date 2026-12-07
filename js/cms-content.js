@@ -1,6 +1,11 @@
 (() => {
   "use strict";
 
+  // Temporarily freeze the website to repository content during design approval.
+  // Stored editorial documents are retained, but cannot override public pages.
+  // Re-enable only after the replacement editorial workflow is approved.
+  const ENABLE_REMOTE_CMS = true;
+
   const SUPPORTED_LANGUAGES = ["de", "en", "ar", "ru", "tr", "uk", "vi"];
   const CONTACT_LABELS = {
     de: { phone: "Telefon:", email: "E-Mail:" },
@@ -28,6 +33,10 @@
     page: null,
     downloads: null
   };
+
+  const slug = location.pathname.split("/").pop()?.replace(/\.html$/, "") || "index";
+  let defaultPage = null;
+  const defaultSources = new WeakMap();
 
   function currentLanguage() {
     const lang = document.documentElement.lang || localStorage.getItem("probeLanguage") || "de";
@@ -85,7 +94,7 @@
 
     const lang = currentLanguage();
     const container = document.querySelector("[data-cms-news-list]");
-    const visibleItems = state.news.items.filter(item => item.visible !== false);
+    const visibleItems = state.news.items.filter(item => item.visible !== false && safeText(item.de?.title).trim());
     const archive = !!container?.hasAttribute("data-cms-news-archive");
     const displayedItems = archive ? visibleItems : visibleItems.slice(0, 3);
 
@@ -102,7 +111,7 @@
         title.textContent = safeText(content.title);
         const text = document.createElement("p");
         text.textContent = safeText(content.text);
-        if (item.image) {
+        if (item.image && safeUrl(item.image)) {
           const photo = document.createElement("img");
           photo.className = "cms-news-photo";
           photo.alt = safeText(content.title);
@@ -118,7 +127,7 @@
       if (more) {
         const labels = {de:"Weitere Meldungen",en:"More news",ar:"المزيد من الأخبار",ru:"Другие новости",tr:"Diğer haberler",uk:"Інші новини",vi:"Tin tức khác"};
         more.textContent = (labels[lang] || labels.de) + " →";
-        more.hidden = archive || visibleItems.length <= 3;
+        more.hidden = archive;
       }
     }
 
@@ -348,6 +357,7 @@
       else element.textContent = texts[key];
     });
     document.querySelectorAll("[data-cms-text]").forEach(element => {
+      if (element.hasAttribute("data-i18n") && currentLanguage() !== "de") return;
       const value = page.plain?.[element.dataset.cmsText];
       if (typeof value === "string") element.textContent = value;
     });
@@ -366,13 +376,25 @@
         document.querySelectorAll("[data-cms-image]").forEach(element => {
           if (element.dataset.cmsImage !== item.key) return;
           // Preserve static responsive variants unless the CMS image was changed.
+          if (!defaultSources.has(element)) {
+            defaultSources.set(element, { src: element.getAttribute("src"), srcset: element.getAttribute("srcset") });
+          }
           if (element.dataset.cmsOriginal !== item.source) {
             element.removeAttribute("srcset");
             const isLogo = element.classList.contains("logo-img");
             const isFooterLogo = Boolean(element.closest("footer"));
             setOptimizedImage(element, url, isLogo ? 440 : isFooterLogo ? 620 : 1440, 90);
+          } else {
+            const defaults = defaultSources.get(element);
+            if (element.getAttribute("src") !== defaults.src) element.setAttribute("src", defaults.src);
+            if (defaults.srcset && element.getAttribute("srcset") !== defaults.srcset) {
+              element.setAttribute("srcset", defaults.srcset);
+            }
           }
-          element.alt = safeText(item.alt);
+          const altKey = element.dataset.i18nAlt;
+          element.alt = altKey && element.dataset.cmsOriginal === item.source
+            && item.alt === defaultPage?.images?.find(image => image.key === item.key)?.alt
+            ? window.probeLabel(altKey, currentLanguage()) : safeText(item.alt);
           if (item.position) element.style.objectPosition = imagePosition(item.position);
         });
       }
@@ -380,11 +402,8 @@
     (page.links || []).forEach(item => {
       document.querySelectorAll("[data-cms-link]").forEach(element => {
         if (element.dataset.cmsLink !== item.key) return;
-        // Network navigation is responsive: do not let a CMS-stored desktop
-        // anchor overwrite the mobile link and cause a homepage flash.
-        if (element.dataset.i18n === "networkNav" || element.hasAttribute("data-network-route")) {
-          element.href = window.matchMedia("(max-width: 820px)").matches
-            ? "netzwerk.html" : "index.html#netzwerk";
+        if (element.dataset.i18n === "networkNav" && /^(?:\.\/|\/)?index\.html#netzwerk$/.test(item.url)) {
+          element.href = "netzwerk.html";
           return;
         }
         if (safeUrl(item.url)) element.href = safeUrl(item.url);
@@ -395,21 +414,18 @@
   function renderDownloads() {
     const container = document.querySelector("[data-cms-download-list]");
     if (!container || !Array.isArray(state.downloads?.items)) return;
-    const headings = {de:"Downloads & Materialien",en:"Downloads & materials",ar:"التنزيلات والمواد",ru:"Загрузки и материалы",tr:"İndirmeler ve materyaller",uk:"Завантаження та матеріали",vi:"Tải xuống và tài liệu"};
-    const heading = document.querySelector("[data-cms-download-heading]");
-    if (heading) heading.textContent = headings[currentLanguage()];
     container.replaceChildren();
     state.downloads.items.filter(item => item.visible !== false).forEach(item => {
       if (!safeUrl(item.file)) return;
       const content = localized(item.translations, currentLanguage());
       const card = document.createElement("article"); card.className = "news-preview-card";
-      const title = document.createElement("h3"); title.textContent = safeText(content.title);
+      const title = document.createElement(slug === "downloads" ? "h2" : "h3"); title.textContent = safeText(content.title);
       const text = document.createElement("p"); text.textContent = safeText(content.description);
-      const link = document.createElement("a"); link.href = safeUrl(item.file); link.download = ""; link.textContent = "Download ↓";
+      const link = document.createElement("a"); link.href = safeUrl(item.file); link.download = ""; link.textContent = window.probeLabel("downloadLabel");
       card.append(title, text, link); container.appendChild(card);
     });
-    const wrapper = container.closest("[data-cms-download-section]");
-    if (wrapper) wrapper.hidden = container.children.length === 0;
+    const empty = document.querySelector("[data-cms-download-empty]");
+    if (empty) empty.hidden = container.children.length > 0;
   }
 
   function renderAll() {
@@ -427,7 +443,7 @@
       fetchJson("/content/news.json").then((data) => { state.news = data; }),
       fetchJson("/content/team.json").then((data) => { state.team = data; }),
       fetchJson("/content/settings.json").then((data) => { state.settings = data; }),
-      fetchJson(`/content/page-${location.pathname.split("/").pop()?.replace(/\.html$/, "") || "index"}.json`).then(data => { state.page = data; }),
+      fetchJson(`/content/page-${slug}.json`).then(data => { defaultPage = data; state.page = data; }),
       fetchJson("/content/downloads.json").then(data => { state.downloads = data; })
     ];
 
@@ -441,23 +457,39 @@
     renderAll();
 
     const isDraftPreview = new URLSearchParams(location.search).has("cms-preview");
-    if (!isDraftPreview) {
+    const isStudioCanvas = new URLSearchParams(location.search).get("studio_canvas") === "1" && window.parent !== window;
+    if (ENABLE_REMOTE_CMS && (!isDraftPreview || isStudioCanvas)) {
       // Render the fast static defaults immediately, then apply published CMS data.
-      fetchJson("/api/probe-cms?mode=published").then(response => {
+      await fetchJson("/api/probe-cms?mode=published").then(response => {
         const doc = response?.document;
-        if (!doc || !doc.sections) return;
+        if (!doc || doc.schema !== 2 || !doc.sections) return;
         for (const kind of ["news", "team", "settings", "downloads"]) {
           if (doc.sections[kind]) state[kind] = doc.sections[kind];
         }
-        const slug = location.pathname.split("/").pop()?.replace(/\.html$/, "") || "index";
-        if (doc.pages?.[slug]) state.page = doc.pages[slug];
+        if (doc.pages?.[slug]) state.page = window.mergeProbePage(defaultPage, doc.pages[slug]);
         renderAll();
       }).catch(() => {
         // The original static content remains usable if CMS is unavailable.
       });
     }
     document.dispatchEvent(new CustomEvent("probe:cmsready"));
-    if (isDraftPreview && window.parent !== window) {
+    if (isStudioCanvas) {
+      import("/studio/probe-runtime.mjs").then(module => module.connectStudio(state.news)).catch(error => console.error("Visual Studio:", error));
+    }
+    if(!isDraftPreview && ['probe-sachsen-anhalt.de','www.probe-sachsen-anhalt.de','probe-lsa.netlify.app','main--probe-lsa.netlify.app'].includes(location.hostname)){
+      try{
+        const response=await fetchJson('/api/probe-cms?studio=published');
+        if(response.document?.schema===1 && (response.document.pages?.[slug] || response.document.news?.length)){
+          const module=await import('/studio/probe-runtime.mjs');
+          if(module.renderPublishedStudio(state.news,response.document)){
+            document.addEventListener('probe:languagechange',()=>{
+              const target=new URL(location.href);target.searchParams.set('lang',currentLanguage());location.replace(target.href);
+            },{once:true});
+          }
+        }
+      }catch(error){console.warn('ProBe: veröffentlichte Studio-Inhalte nicht verfügbar.',error);}
+    }
+    if (ENABLE_REMOTE_CMS && isDraftPreview && window.parent !== window) {
       window.parent.postMessage({type: "probe:cmsready"}, location.origin);
     }
   }
@@ -467,12 +499,13 @@
   });
 
   window.addEventListener("message", event => {
+    if (!ENABLE_REMOTE_CMS) return;
     if (!new URLSearchParams(location.search).has("cms-preview") || event.origin !== location.origin || window.parent === window) return;
     if (event.source !== window.parent && event.source !== window.top) return;
     if (event.data?.type !== "probe:cms-preview") return;
     const { kind, data } = event.data;
     if (!["page", "news", "team", "settings", "downloads"].includes(kind) || !data || typeof data !== "object") return;
-    state[kind] = data;
+    state[kind] = kind === "page" ? window.mergeProbePage(defaultPage, data) : data;
     renderAll();
   });
 

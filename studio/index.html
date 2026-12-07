@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#126d65">
+  <title>ProBe Visual Studio</title>
+  <link rel="stylesheet" href="/studio/studio.css">
+  <script type="module" src="/studio/editor.mjs"></script>
+</head>
+<body>
+  <main id="login" class="login">
+    <div class="login-card">
+      <a href="/admin/" class="return-link">← Redaktion</a>
+      <div class="mark" aria-hidden="true">✦</div>
+      <h1>ProBe Visual Studio</h1>
+      <p>Gestalte die ProBe-Website direkt auf der Seite. Willkommen, Katrin!</p>
+      <form id="login-form">
+        <label for="password">CMS-Passwort</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Anmelden</button>
+      </form>
+      <p id="login-status" role="status">CMS-Zugang wird geprüft …</p>
+    </div>
+  </main>
+  <div id="studio" hidden>
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true">✦</span><strong>ProBe Visual Studio</strong></div>
+      <label class="sr" for="pages">Seite</label><select id="pages"></select>
+      <label class="sr" for="studio-language">Sprache</label><select id="studio-language" aria-label="Sprache der Website"></select>
+      <button id="translate" title="Geänderte Inhalte übersetzen">Übersetzen</button>
+      <div class="tools" aria-label="Bearbeitungsverlauf">
+        <button id="undo" aria-label="Rückgängig" title="Rückgängig">↶</button>
+        <button id="redo" aria-label="Wiederholen" title="Wiederholen">↷</button>
+      </div>
+      <div class="tools devices" aria-label="Ansichtsgröße">
+        <button data-device="desktop" aria-pressed="true" title="Desktop">Desktop</button>
+        <button data-device="tablet" aria-pressed="false" title="Tablet">Tablet</button>
+        <button data-device="phone" aria-pressed="false" title="Smartphone">Mobil</button>
+      </div>
+      <button id="preview" aria-pressed="false">Vorschau</button>
+      <div class="save-tools">
+        <span id="status" role="status" aria-live="polite"></span>
+        <button id="save">Entwurf speichern</button>
+        <button id="publish" class="primary">Veröffentlichen</button>
+        <a href="/admin/" id="old-cms">Redaktion ↗</a>
+      </div>
+    </header>
+    <div id="preview-language-bar" class="preview-language-bar" hidden><label for="preview-language">Vorschau-Sprache</label><select id="preview-language"></select></div>
+    <div id="canvas-host" class="canvas-host">
+      <iframe id="site" title="ProBe-Website"></iframe>
+    </div>
+    <aside id="context" class="context" aria-label="Auswahl bearbeiten" hidden></aside>
+    <footer id="dock" class="dock" aria-label="Werkzeugbibliothek">
+      <div class="dock-head">
+        <div class="tabs" aria-label="Bausteinkategorien">
+          <button data-tab="Inhalte" aria-pressed="true">Inhalte</button>
+          <button data-tab="Layouts" aria-pressed="false">Layouts</button>
+          <button data-tab="Themen" aria-pressed="false">Themen</button>
+          <button data-tab="Design" aria-pressed="false">Design</button>
+        </div>
+        <button id="dock-toggle" aria-expanded="true" aria-controls="tiles">Einklappen</button>
+      </div>
+      <div id="tiles" class="tiles"></div>
+    </footer>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+  </div>
+  <dialog id="dialog">
+    <header><h2 id="dialog-title"></h2><button id="dialog-close" type="button" aria-label="Schließen">×</button></header>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>

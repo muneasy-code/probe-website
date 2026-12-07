@@ -16,10 +16,13 @@
 <link rel="stylesheet" href="css/rtl-light-fix.css">
 <link rel="stylesheet" href="css/support-page-v2.css">
 <script defer src="js/light-images.js"></script>
+<link rel="stylesheet" href="css/editorial.css">
+<script defer src="js/navigation.js"></script>
 </head>
 
 <body class="page-support">
 
+<a class="skip-to-content" href="#main-content" data-i18n="skipContent">Zum Inhalt springen</a>
 <header>
   <div class="container header-inner">
   <div class="mobile-header-top">
@@ -28,20 +31,21 @@
   <img fetchpriority="high" decoding="async" loading="eager" data-cms-original="probe-logo.png" data-cms-image="image-0" src="/.netlify/images?url=/probe-logo.png&amp;w=440&amp;q=94" alt="ProBe" class="logo-img">
 </a>
 
-<button class="menu-toggle" aria-label="Menü öffnen">
-  ☰
-</button>
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menü öffnen" data-i18n-aria="menuOpen"><span></span><span></span><span></span></button>
 </div>
-<nav class="main-nav">
+<nav class="main-nav" id="site-navigation" aria-label="Hauptnavigation" data-i18n-aria="mainNavigation">
   <a data-cms-link="link-1" href="index.html" data-i18n="navStart">Start</a>
   <a data-cms-link="link-2" href="ueber-probe.html" data-i18n="navAbout">Über ProBe</a>
-  <a data-cms-link="link-3" href="unterstuetzung.html" data-i18n="navSupport" aria-current="page">Unterstützung</a>
+  <a data-cms-link="link-3" href="unterstuetzung.html" aria-current="page" data-i18n="navSupport">Unterstützung</a>
   <a data-cms-link="link-4" href="team.html" data-i18n="navTeam">Team</a>
-  <a data-cms-link="link-5" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a data-cms-link="link-5" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
+
+  <a href="aktuelles.html" data-i18n="newsLabel">Aktuelles</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
   <a data-cms-link="link-6" href="kontakt.html" data-i18n="navContact">Kontakt</a>
 </nav>
 
-<div class="language-switcher" aria-label="Sprachauswahl">
+<div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria="languageLabel">
         <button class="active" type="button" data-lang="de">DE</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ar">AR</button>
@@ -49,7 +53,7 @@
         <button type="button" data-lang="tr">TR</button>
         <button type="button" data-lang="uk">UK</button>
         <button type="button" data-lang="vi">VI</button>
-        <select class="language-select" data-language-select aria-label="Sprache auswählen">
+        <select class="language-select" data-language-select aria-label="Sprache auswählen" data-i18n-aria="languageLabel">
           <option value="de">Deutsch</option><option value="en">English</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="vi">Tiếng Việt</option>
         </select>
       </div>
@@ -57,12 +61,12 @@
 
   </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="support-hero-v2">
   <div class="container support-hero-grid">
     <div class="support-hero-copy">
       <p class="label" data-i18n="supportPageLabel">Unterstützung</p>
-      <h1 data-i18n-html="supportHeroTitle">Orientieren.<br>Einsteigen.<br>Anerkennung klären.<br>Weiterkommen.</h1>
+      <h1 data-i18n-html="supportHeroTitle">Orientieren. Einsteigen.<br><span>Anerkennung klären. Weiterkommen.</span></h1>
       <p class="lead-text" data-i18n="supportHeroText">Ob erster Einstieg, FSJ/BFD, Ausbildung, Anerkennung oder bereits im Beruf: ProBe begleitet Menschen mit Migrationsgeschichte auf ihrem Weg in die Pflege. Einrichtungen unterstützen wir bei Einarbeitung, Integration und Beschäftigung.</p>
       <div class="zusatzinfo">
         <span data-i18n="supportHeroFact">ProBe steht Einrichtungen jeder Trägerschaft zur Verfügung.</span>
@@ -70,7 +74,7 @@
     </div>
 
     <div class="support-hero-media">
-      <img data-cms-original="probe-light-hero.webp" data-cms-image="image-8" src="probe-light-hero.webp" srcset="assets/probe-light-hero.webp 1200w, probe-light-hero.webp 1440w" sizes="(max-width: 820px) 100vw, (max-width: 1200px) 58vw, 700px" width="1440" height="960" loading="eager" decoding="async" alt="Internationales Pflegeteam im gemeinsamen Austausch">
+      <img src="assets/probe-2026/altenpflege-garten.webp" srcset="assets/probe-2026/altenpflege-garten-480.webp 480w, assets/probe-2026/altenpflege-garten-800.webp 800w, assets/probe-2026/altenpflege-garten.webp 1200w" sizes="(max-width: 1100px) 100vw, (max-width: 1200px) 50vw, 680px" data-i18n-alt="photo-altenpflege-garten" width="1200" height="675" alt="Ein Pfleger und eine ältere Bewohnerin beschäftigen sich gemeinsam mit Pflanzen" loading="eager" fetchpriority="high" decoding="async" data-cms-original="assets/probe-2026/altenpflege-garten.webp" data-cms-image="image-8">
     </div>
   </div>
 </section>
@@ -79,7 +83,7 @@
     <div class="container support-columns">
 
       <div class="support-column" id="fuer-teilnehmende">
-        <p class="label" data-i18n="supportParticipantsLabel">Für Teilnehmende</p>
+        <h2 class="support-audience-title" data-i18n="supportParticipantsLabel">Für Teilnehmende</h2>
         <ul class="support-points">
           <li data-i18n="supportParticipant1">Unterstützung bei Anerkennungsverfahren</li>
           <li data-i18n="supportParticipant2">Vermittlung zu Sprachkursen und Qualifizierungsangeboten</li>
@@ -90,7 +94,7 @@
       </div>
 
       <div class="support-column" id="fuer-einrichtungen">
-        <p class="label" data-i18n="supportInstitutionsLabel">Für Einrichtungen</p>
+        <h2 class="support-audience-title" data-i18n="supportInstitutionsLabel">Für Einrichtungen</h2>
         <ul class="support-points">
           <li data-i18n="supportInstitution1">Unterstützung bei Integrationsprozessen</li>
           <li data-i18n="supportInstitution2">Begleitung bei Fragen zu Anerkennung, Beschäftigung und beruflichen Perspektiven</li>
@@ -103,6 +107,7 @@
     </div>
   </section>
 
+<div class="container probe-photo-strip probe-photo-strip--care"><figure><img data-cms-image="photo-haeusliche-pflege" data-cms-original="assets/probe-2026/haeusliche-pflege.webp" src="assets/probe-2026/haeusliche-pflege.webp" srcset="assets/probe-2026/haeusliche-pflege-480.webp 480w, assets/probe-2026/haeusliche-pflege-800.webp 800w, assets/probe-2026/haeusliche-pflege.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 33vw, 380px" data-i18n-alt="photo-haeusliche-pflege" width="1200" height="675" alt="Pfleger unterstützt eine ältere Frau im häuslichen Umfeld" loading="lazy" decoding="async" ></figure><figure><img data-cms-image="photo-ambulante-pflege" data-cms-original="assets/probe-2026/ambulante-pflege.webp" src="assets/probe-2026/ambulante-pflege.webp" srcset="assets/probe-2026/ambulante-pflege-480.webp 480w, assets/probe-2026/ambulante-pflege-800.webp 800w, assets/probe-2026/ambulante-pflege.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 33vw, 380px" data-i18n-alt="photo-ambulante-pflege" width="1200" height="675" alt="Pflegekraft misst einer Frau zu Hause den Blutdruck" loading="lazy" decoding="async" ></figure><figure><img data-cms-image="photo-stationaere-pflege" data-cms-original="assets/probe-2026/stationaere-pflege.webp" src="assets/probe-2026/stationaere-pflege.webp" srcset="assets/probe-2026/stationaere-pflege-480.webp 480w, assets/probe-2026/stationaere-pflege-800.webp 800w, assets/probe-2026/stationaere-pflege.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 33vw, 380px" data-i18n-alt="photo-stationaere-pflege" width="1200" height="675" alt="Pflegekraft unterstützt einen älteren Mann im Krankenhaus" loading="lazy" decoding="async" ></figure></div>
   <section class="content process-content">
   <div class="container">
 
@@ -145,6 +150,7 @@
       <div class="blue-box support-info-box">
         <h3 data-i18n="supportFreeTitle">Persönlich. Auf Augenhöhe. Kostenfrei.</h3>
         <p data-i18n="supportFreeText">Die Berufs-Begleitung von ProBe ist persönlich, vertraulich und kostenfrei. Der Förderzeitraum des Modellprojekts läuft von Januar 2026 bis Dezember 2028.</p>
+        <a class="support-contact-cta" href="kontakt.html" data-i18n="contactHeroTitle">Kontakt aufnehmen</a>
       </div>
     </div>
   </section>
@@ -153,8 +159,8 @@
 
 <footer>
   <span data-i18n="footerProject">ProBe · Projekt Berufsbegleitung</span>
-  <br>
-    <section class="funding-section">
+
+  <section class="funding-section">
   <p class="funding-title" data-i18n="fundedBy">Gefördert durch</p>
 
   <div class="funding-logos">
@@ -186,7 +192,8 @@
 </span>
 
 <div class="footer-links">
-  <a data-cms-link="link-8" href="index.html#netzwerk" data-i18n="networkNav">Netzwerk</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
+  <a data-cms-link="link-8" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
     <a data-cms-link="link-9" href="https://instagram.com/probe.sachsenanhalt"
    target="_blank"
    class="social-link">
@@ -197,16 +204,9 @@
 </div>
 </footer>
 <script src="js/translations.js"></script>
-<script src="js/network-route.js" defer></script>
 
-<script>
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mainNav = document.querySelector(".main-nav");
 
-  menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-</script>
+<script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
 </body>
 </html>
