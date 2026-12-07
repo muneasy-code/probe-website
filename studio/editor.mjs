@@ -3,6 +3,7 @@ import { PAGES, PALETTE, LAYOUTS, RUBRICS, pageState, blank, id, safeUrl, cleanG
 const $ = name => document.getElementById(name);
 const url = new URL(location.href);
 const published = url.searchParams.get('preview') === 'published';
+const live = ['probe-sachsen-anhalt.de','www.probe-sachsen-anhalt.de','probe-lsa.netlify.app','main--probe-lsa.netlify.app'].includes(location.hostname);
 let page = Object.hasOwn(PAGES, url.searchParams.get('page')) ? url.searchParams.get('page') : 'index';
 let language=Object.hasOwn(LANGUAGES,url.searchParams.get('lang'))?url.searchParams.get('lang'):'de';
 let preview = published, canvas, baseNews = [], history = createHistory(blank()), etag = null;
@@ -1018,23 +1019,23 @@ window.addEventListener('keydown', event => {
   if (event.key === 'Escape' && preview && !published) window.history.back();
 });
 $('publish').onclick = () => {
-  const publish = button('In Testvorschau veröffentlichen', async () => {
+  const publish = button(live?'Auf der Website veröffentlichen':'In Testvorschau veröffentlichen', async () => {
     publish.disabled = true;
     try {
       if (!(await saveNow())) return;
       const result = await api('?studio=publish',json({ etag, confirm:true }));
       etag = result.etag;
-      const href = '/studio/?preview=published&page=' + encodeURIComponent(page)+'&lang='+language;
-      const link = el('a','Veröffentlichte Testvorschau öffnen','dialog-link');
+      const href = live?'/'+page+'.html?lang='+language:'/studio/?preview=published&page='+encodeURIComponent(page)+'&lang='+language;
+      const link = el('a',live?'Veröffentlichte Website öffnen':'Veröffentlichte Testvorschau öffnen','dialog-link');
       link.href = href; link.target = '_blank'; link.rel = 'noopener';
-      dialog('In der Testvorschau veröffentlicht',row(link,button('Fertig',dismiss)));
-      setStatus('Testvorschau veröffentlicht');
+      dialog(live?'Auf der Website veröffentlicht':'In der Testvorschau veröffentlicht',row(link,button('Fertig',dismiss)));
+      setStatus(live?'Website veröffentlicht':'Testvorschau veröffentlicht');
     } catch (error) {
       if (error.status === 409) { conflict=true; $('save').textContent='Konflikt lösen'; setStatus('Speicherkonflikt'); }
       toast(error.message);
     } finally { publish.disabled = false; }
   },'primary');
-  dialog('Testvorschau veröffentlichen?', el('p','Veröffentlicht den gespeicherten Studio-Entwurf in dieser Deploy Preview.'),row(button('Abbrechen',dismiss),publish));
+  dialog(live?'Website veröffentlichen?':'Testvorschau veröffentlichen?', el('p',live?'Veröffentlicht den gespeicherten Studio-Entwurf auf der öffentlichen Website.':'Veröffentlicht den gespeicherten Studio-Entwurf in dieser Deploy Preview.'),row(button('Abbrechen',dismiss),publish));
 };
 $('dialog-close').onclick = dismiss;
 for (const control of document.querySelectorAll('.devices [data-device]')) control.onclick = () => {

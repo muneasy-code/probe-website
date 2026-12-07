@@ -6,17 +6,35 @@ const imageKey = /^[a-f0-9-]{36}\.(png|jpg|webp|gif)$/;
 const imageTypes = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
 
 export function studioScope(url, context) {
+  if(context?.production===true && ['probe-sachsen-anhalt.de','www.probe-sachsen-anhalt.de','probe-lsa.netlify.app','main--probe-lsa.netlify.app'].includes(url.hostname))return 'probe-visual-studio-live-v1';
   return context?.preview === true && url.hostname === 'deploy-preview-7--probe-lsa.netlify.app'
     ? 'probe-visual-studio-pr-7' : '';
 }
 
-export function createStudioHandler({ context, getStudioStore, cmsStore, sessionOk, checkOrigin, validMedia, reply }) {
+export function createStudioHandler({ context, getStudioStore, cmsStore, sessionOk, checkOrigin, validMedia, reply, writable }) {
   return async function handleStudio(req, url) {
     const scope = studioScope(url, context);
     if (!scope) return reply({ error: 'Visual Studio ist nur in seiner Testvorschau verfügbar.' }, 404);
-    if (!sessionOk(req)) return reply({ error: 'Bitte anmelden.' }, 401);
     const store = getStudioStore(scope);
     const action = url.searchParams.get('studio');
+    const authenticated=sessionOk(req);
+    // Only the published document and media actually referenced by it are public.
+    if(!authenticated){
+      if(context.production && req.method==='GET' && action==='published'){
+        const entry=await store.get('editorial',{type:'json'});
+        return reply({document:entry?.published||blank()});
+      }
+      if(context.production && req.method==='GET' && action==='media' && imageKey.test(url.searchParams.get('media')||'')){
+        const name=url.searchParams.get('media');
+        const entry=await store.get('editorial',{type:'json'});
+        const reference='/api/probe-cms?studio=media&media='+name;
+        const hasReference=value=>typeof value==='string'?value===reference:!!value&&typeof value==='object'&&Object.values(value).some(hasReference);
+        if(!hasReference(entry?.published))return reply({error:'Bild nicht gefunden.'},404);
+        const bytes=await store.get('media/'+name,{type:'arrayBuffer'});
+        return bytes?new Response(bytes,{headers:{'content-type':imageTypes[name.split('.').pop()],'cache-control':'public, max-age=300','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; sandbox"}}):reply({error:'Bild nicht gefunden.'},404);
+      }
+      return reply({error:'Bitte anmelden.'},401);
+    }
     if (req.method === 'GET') {
       if (action === 'media') {
         const name = url.searchParams.get('media');
@@ -38,7 +56,7 @@ export function createStudioHandler({ context, getStudioStore, cmsStore, session
       return reply({ document: entry?.data?.[action] || blank(), etag: entry?.etag || null });
     }
     if (req.method !== 'POST') return reply({ error: 'Methode nicht erlaubt.' }, 405);
-    if (!checkOrigin(req)) return reply({ error: 'Ungültiger Ursprung.' }, 403);
+    if (!checkOrigin(req) || !writable()) return reply({ error: 'Bearbeitung nicht erlaubt.' }, 403);
     if(action==='translate'){
       if(Number(req.headers.get('content-length'))>60000)return reply({error:'Übersetzungsauftrag zu groß.'},413);
       let input;

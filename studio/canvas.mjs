@@ -101,7 +101,7 @@ export function serialize(root) {
   return cleanParts(parts);
 }
 
-export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid, articleFigure }) {
+export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid, articleFigure, publicMode=false }) {
   const original = document.querySelector('main');
   const template = original.cloneNode(true);
   const videos = original.querySelector('#participant-videos');
@@ -196,9 +196,11 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
     bridge = options.bridge;
     selected = options.selected;
     const scroll = window.scrollY;
-    const fresh = template.cloneNode(true);
-    if (videos) fresh.querySelector('#participant-videos')?.replaceWith(videos);
-    current.replaceWith(fresh);
+    const fresh = publicMode ? current : template.cloneNode(true);
+    if (!publicMode) {
+      if (videos) fresh.querySelector('#participant-videos')?.replaceWith(videos);
+      current.replaceWith(fresh);
+    }
     current = fresh;
     document.body.classList.toggle('vs-edit', mode);
     nodes.clear();
@@ -301,7 +303,7 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
       }
     }
     if (new URLSearchParams(location.search).has('artikel')) renderArticle(combined);
-    else renderNews(combined);
+    else if(!publicMode||studio.news.length) renderNews(combined);
     // Dynamic entries use their existing CMS record ID and runtime templates.
     for (const card of fresh.querySelectorAll('[data-studio-story]')) {
       const item = news.find(row => row.id === card.dataset.studioStory);
@@ -344,6 +346,7 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
     return target && current.contains(target) ? nodes.get(target.dataset.vsPick) : null;
   }
 
+  if(!publicMode){
   document.addEventListener('click', event => {
     const action = event.target.closest('[data-vs-action]')?.dataset.vsAction;
     if (mode && action) { event.preventDefault(); bridge.action(action); return; }
@@ -422,6 +425,7 @@ export function attachCanvas({ page, doc, renderNews, renderArticle, articleGrid
     }
   });
 
+  }
   function format(key, command, value, savedRange) {
     const el = nodes.get(key)?.element;
     if (!el) return null;

@@ -18,9 +18,9 @@ const STAGE_STORE = 'probe-editor-stage-v2';
 const STORE_NAME = IS_PRODUCTION ? 'probe-editor-live-v2'
   : IS_REDESIGN_PREVIEW ? 'probe-editor-schwestersite-v2' : STAGE_STORE;
 const sessionKey = () => IS_REDESIGN_PREVIEW
-  ? process.env.PROBE_REDESIGN_SESSION_KEY : process.env.PROBE_CMS_SESSION_KEY;
+  ? process.env.PROBE_REDESIGN_SESSION_KEY : IS_PRODUCTION ? process.env.PROBE_LIVE_SESSION_KEY : process.env.PROBE_CMS_SESSION_KEY;
 const passwordHash = () => IS_REDESIGN_PREVIEW
-  ? process.env.PROBE_REDESIGN_PASSWORD_HASH : process.env.PROBE_CMS_PASSWORD_HASH;
+  ? process.env.PROBE_REDESIGN_PASSWORD_HASH : IS_PRODUCTION ? process.env.PROBE_LIVE_PASSWORD_HASH : process.env.PROBE_CMS_PASSWORD_HASH;
 const COOKIE = 'probe_cms_session';
 const PAGES = new Set(['index','ueber-probe','unterstuetzung','team','kontakt','impressum','datenschutz','netzwerk','aktuelles','downloads']);
 const MAX_DOC_SIZE = 550000;
@@ -150,8 +150,8 @@ function validMedia(bytes,type){
   return false;
 }
 const handleStudio = createStudioHandler({
-  context: { preview: IS_REDESIGN_PREVIEW && !IS_PRODUCTION },
-  getStudioStore: name => store(name), cmsStore: store, sessionOk, checkOrigin, validMedia, reply
+  context: { preview: IS_REDESIGN_PREVIEW && !IS_PRODUCTION, production: IS_PRODUCTION },
+  getStudioStore: name => store(name), cmsStore: store, sessionOk, checkOrigin, validMedia, reply, writable
 });
 export default async function handler(req) {
   let phase='modules';

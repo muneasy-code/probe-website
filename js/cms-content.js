@@ -457,9 +457,10 @@
     renderAll();
 
     const isDraftPreview = new URLSearchParams(location.search).has("cms-preview");
-    if (ENABLE_REMOTE_CMS && !isDraftPreview) {
+    const isStudioCanvas = new URLSearchParams(location.search).get("studio_canvas") === "1" && window.parent !== window;
+    if (ENABLE_REMOTE_CMS && (!isDraftPreview || isStudioCanvas)) {
       // Render the fast static defaults immediately, then apply published CMS data.
-      fetchJson("/api/probe-cms?mode=published").then(response => {
+      await fetchJson("/api/probe-cms?mode=published").then(response => {
         const doc = response?.document;
         if (!doc || doc.schema !== 2 || !doc.sections) return;
         for (const kind of ["news", "team", "settings", "downloads"]) {
@@ -472,8 +473,21 @@
       });
     }
     document.dispatchEvent(new CustomEvent("probe:cmsready"));
-    if (new URLSearchParams(location.search).get("studio_canvas") === "1" && window.parent !== window) {
+    if (isStudioCanvas) {
       import("/studio/probe-runtime.mjs").then(module => module.connectStudio(state.news)).catch(error => console.error("Visual Studio:", error));
+    }
+    if(!isDraftPreview && ['probe-sachsen-anhalt.de','www.probe-sachsen-anhalt.de','probe-lsa.netlify.app','main--probe-lsa.netlify.app'].includes(location.hostname)){
+      try{
+        const response=await fetchJson('/api/probe-cms?studio=published');
+        if(response.document?.schema===1 && (response.document.pages?.[slug] || response.document.news?.length)){
+          const module=await import('/studio/probe-runtime.mjs');
+          if(module.renderPublishedStudio(state.news,response.document)){
+            document.addEventListener('probe:languagechange',()=>{
+              const target=new URL(location.href);target.searchParams.set('lang',currentLanguage());location.replace(target.href);
+            },{once:true});
+          }
+        }
+      }catch(error){console.warn('ProBe: veröffentlichte Studio-Inhalte nicht verfügbar.',error);}
     }
     if (ENABLE_REMOTE_CMS && isDraftPreview && window.parent !== window) {
       window.parent.postMessage({type: "probe:cmsready"}, location.origin);

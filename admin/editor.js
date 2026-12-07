@@ -1,6 +1,7 @@
 (() => {
 "use strict";
 const API="/api/probe-cms";
+const LIVE=["probe-sachsen-anhalt.de","www.probe-sachsen-anhalt.de","probe-lsa.netlify.app","main--probe-lsa.netlify.app"].includes(location.hostname);
 const LANGS=[["de","Deutsch"],["en","English"],["ar","العربية"],["ru","Русский"],["tr","Türkçe"],["uk","Українська"],["vi","Tiếng Việt"]];
 const PAGES=[["index","Startseite"],["ueber-probe","Über ProBe"],["unterstuetzung","Unterstützung"],["team","Teamseite"],["kontakt","Kontakt"],["impressum","Impressum"],["datenschutz","Datenschutz"],["netzwerk","Netzwerk"],["aktuelles","Aktuelles-Archiv"],["downloads","Downloads & Materialien"]];
 const URLS={news:"/content/news.json",team:"/content/team.json",settings:"/content/settings.json",downloads:"/content/downloads.json"};
@@ -102,11 +103,11 @@ async function save(){
 }
 async function publish(){
   if(busy)return;
-  if(!confirm("Diesen Entwurf wirklich in der ProBe-TESTVORSCHAU veröffentlichen? Die öffentliche Live-Website bleibt unverändert."))return;
+  if(!confirm(LIVE?"Diesen Entwurf auf der öffentlichen ProBe-Website veröffentlichen?":"Diesen Entwurf wirklich in der ProBe-TESTVORSCHAU veröffentlichen? Die öffentliche Live-Website bleibt unverändert."))return;
   const ok=await save();if(!ok)return;
   setBusy(true);
-  try{const p=await post("publish",{etag});$("saveStatus").textContent="In Testvorschau veröffentlicht";
-    toast("In Testvorschau veröffentlicht ✓");refreshPreview();
+  try{const p=await post("publish",{etag});$("saveStatus").textContent=LIVE?"Auf Website veröffentlicht":"In Testvorschau veröffentlicht";
+    toast(LIVE?"Auf Website veröffentlicht ✓":"In Testvorschau veröffentlicht ✓");refreshPreview();
   }catch(err){toast("Veröffentlichen fehlgeschlagen: "+err.message);}
   finally{setBusy(false);}
 }
@@ -178,7 +179,7 @@ function render(){
 function moveTo(tab){view=tab;render();refreshPreview();}
 function renderHome(root){
   const intro=panel(root,"Alles an einem Ort");
-  note(intro,"Deine Änderungen sind zunächst nur ein Entwurf. Du kannst sie in der Vorschau anschauen, bevor du sie veröffentlichst. Die öffentliche Website bleibt unverändert.");
+  note(intro,LIVE?"Deine Änderungen bleiben bis zur Veröffentlichung ein Entwurf.":"Deine Änderungen sind zunächst nur ein Entwurf. Die öffentliche Website bleibt unverändert.");
   const tiles=node("div","tile-grid");
   for(const [id,title,sub] of [["news","Aktuelles","Meldungen erstellen"],["team","Team","Kontakte und Fotos"],["materials","Flyer & Material","PDFs und Downloads"],["pages","Website","Texte und Bilder"],["history","Versionen","Frühere Stände"]]){
     const b=action("",()=>moveTo(id),"tile");append(b,node("strong","",title),node("small","",sub));tiles.append(b);
@@ -263,7 +264,7 @@ function renderMaterials(root){
 }
 async function renderHistory(root){
   const box=panel(root,"Vorherige Veröffentlichungen");
-  note(box,"Hier kannst du einen früheren Stand in deinen Entwurf zurückholen. Auf der Testwebsite ändert sich dadurch erst etwas, wenn du anschließend auf „In Vorschau veröffentlichen“ klickst.");
+  note(box,"Hier kannst du einen früheren Stand in deinen Entwurf zurückholen. Erst durch die Veröffentlichung wird er sichtbar.");
   const list=node("div","item-list");append(box,list,node("p","help","Lade Versionsverlauf …"));
   try{
     const data=await req("?mode=history");
