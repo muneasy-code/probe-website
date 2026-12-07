@@ -162,6 +162,33 @@ export default async function handler(req) {
     if(url.searchParams.has('studio'))return await handleStudio(req,url);
     const media=url.searchParams.get('media');
     if(req.method==='GET' && media)return await getPublicMedia('media/'+media);
+    // Authenticated, read-only release snapshot. Never transfer unpublished drafts implicitly.
+    if(req.method==='GET' && url.searchParams.get('mode')==='release-export'){
+      if(!IS_REDESIGN_PREVIEW || IS_PRODUCTION || url.hostname!=='deploy-preview-7--probe-lsa.netlify.app')return reply({error:'Nur in der freigegebenen Testumgebung verfügbar.'},404);
+      if(!sessionOk(req))return reply({error:'Bitte zuerst in der ProBe-Redaktion anmelden.'},401);
+      const [published,draft,studio]=await Promise.all([
+        getDocument('published'),getDocument('draft'),
+        store('probe-visual-studio-pr-7').get('editorial',{type:'json'})
+      ]);
+      const cms=published.doc;
+      const visual=studio?.published||null;
+      const links=new Set();
+      function scan(value){
+        if(typeof value==='string'){for(const match of value.matchAll(/\/api\/probe-cms\?(?:studio=media&)?media=[a-f0-9-]{36}\.(?:webp|jpg|png|gif|pdf)/g))links.add(match[0]);}
+        else if(value&&typeof value==='object')Object.values(value).forEach(scan);
+      }
+      scan(cms);scan(visual);
+      const media=await Promise.all([...links].map(async url=>{
+        const studioMedia=url.includes('studio=media&');
+        const key='media/'+url.split('media=').pop();
+        const source=studioMedia?store('probe-visual-studio-pr-7'):store();
+        const found=await source.getMetadata(key) || (!studioMedia?await store(LEGACY_STAGE_STORE).getMetadata(key):null);
+        return {url,available:!!found};
+      }));
+      return reply({format:'probe-release-snapshot-1',exportedAt:new Date().toISOString(),cmsPublished:cms,studioPublished:visual,
+        unpublishedChanges:{cms:!!draft.doc&&JSON.stringify(draft.doc)!==JSON.stringify(cms),studio:!!studio?.draft&&JSON.stringify(studio.draft)!==JSON.stringify(visual)},
+        media},200,{'content-disposition':'attachment; filename="ProBe-Freigabestand.json"'});
+    }
     if(req.method==='GET' && url.searchParams.get('mode')==='session')
       return reply({authenticated:sessionOk(req),configured:writable(),environment:process.env.CONTEXT === 'production'?'live':'test'});
     if(req.method==='GET' && url.searchParams.get('mode')==='media'){
