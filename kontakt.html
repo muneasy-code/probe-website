@@ -4,55 +4,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Über ProBe | Projekt Berufsbegleitung</title>
+  <title>Kontakt | ProBe Projekt Berufsbegleitung</title>
 
  <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/kontakt.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/redesign.css">
+<link rel="stylesheet" href="css/cinematic.css">
+<link rel="stylesheet" href="css/light-theme.css">
+<link rel="stylesheet" href="css/desktop-compact.css">
+<link rel="stylesheet" href="css/rtl-light-fix.css">
+<link rel="stylesheet" href="css/contact-page-v2.css">
+<script defer src="js/light-images.js"></script>
+<link rel="stylesheet" href="css/editorial.css">
+<script defer src="js/navigation.js"></script>
 </head>
 
-<body>
+<body class="page-contact">
 
+<a class="skip-to-content" href="#main-content" data-i18n="skipContent">Zum Inhalt springen</a>
 <header>
   <div class="container header-inner">
 <div class="mobile-header-top">
 
-<a class="logo" href="index.html">
-  <img src="probe-logo.png" alt="ProBe" class="logo-img">
+<a data-cms-link="link-0" class="logo" href="index.html">
+  <img fetchpriority="high" decoding="async" loading="eager" data-cms-original="probe-logo.png" data-cms-image="image-0" src="/.netlify/images?url=/probe-logo.png&amp;w=440&amp;q=94" alt="ProBe" class="logo-img">
 </a>
 
-<button class="menu-toggle" aria-label="Menü öffnen">
-  ☰
-</button>
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menü öffnen" data-i18n-aria="menuOpen"><span></span><span></span><span></span></button>
 </div>
-<nav class="main-nav">
-  <a href="index.html" data-i18n="navStart">Start</a>
-  <a href="ueber-probe.html" data-i18n="navAbout">Über ProBe</a>
-  <a href="unterstuetzung.html" data-i18n="navSupport">Unterstützung</a>
-  <a href="team.html" data-i18n="navTeam">Team</a>
-  <a href="kontakt.html" data-i18n="navContact">Kontakt</a>
+<nav class="main-nav" id="site-navigation" aria-label="Hauptnavigation" data-i18n-aria="mainNavigation">
+  <a data-cms-link="link-1" href="index.html" data-i18n="navStart">Start</a>
+  <a data-cms-link="link-2" href="ueber-probe.html" data-i18n="navAbout">Über ProBe</a>
+  <a data-cms-link="link-3" href="unterstuetzung.html" data-i18n="navSupport">Unterstützung</a>
+  <a data-cms-link="link-4" href="team.html" data-i18n="navTeam">Team</a>
+  <a data-cms-link="link-5" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
+
+  <a href="aktuelles.html" data-i18n="newsLabel">Aktuelles</a>
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
+  <a data-cms-link="link-6" href="kontakt.html" aria-current="page" data-i18n="navContact">Kontakt</a>
 </nav>
 
-<div class="language-switcher" aria-label="Sprachauswahl">
+<div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria="languageLabel">
         <button class="active" type="button" data-lang="de">DE</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ar">AR</button>
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="uk">UK</button>
+        <button type="button" data-lang="vi">VI</button>
+        <select class="language-select" data-language-select aria-label="Sprache auswählen" data-i18n-aria="languageLabel">
+          <option value="de">Deutsch</option><option value="en">English</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="vi">Tiếng Việt</option>
+        </select>
       </div>
 
 
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
-  <section class="contact-page-hero">
-    <div class="container">
+  <section class="contact-page-hero contact-page-hero-v2">
+    <div class="container contact-hero-inner">
       <p class="label" data-i18n="contactPageLabel">Kontakt</p>
-     <div class="contact-badge" data-i18n="contactBadge">✦ Persönlich • Vertraulich • Kostenfrei</div>
       <h1 data-i18n="contactHeroTitle">Kontakt aufnehmen</h1>
       <p class="lead-text" data-i18n="contactHeroText">Sie möchten ProBe nutzen, haben Fragen oder möchten als Einrichtung Kontakt aufnehmen? Schreiben Sie uns gern.</p>
+      <p class="contact-motto" data-i18n="mobileEntryBenefit">Persönlich. Auf Augenhöhe. Kostenfrei.</p>
     </div>
   </section>
 
@@ -69,8 +86,8 @@
           <div class="contact-page-data">
             <span data-i18n="contactOrg1">ProBe Berufs-Begleitung</span>
                   <span data-i18n="contactOrg2">Deutsches Rotes Kreuz Landesverband Sachsen-Anhalt e.V.</span>
-            <span data-cms-contact-email data-cms-prefix="✉ ">✉ probe@sachsen-anhalt.drk.de</span>
-            <span data-cms-contact-phone data-cms-prefix="☎ ">☎ 0391 / 61068972</span>
+            <a href="mailto:probe@sachsen-anhalt.drk.de" data-cms-contact-email data-cms-prefix="✉ ">✉ probe@sachsen-anhalt.drk.de</a>
+            <a href="tel:+4939161068972" data-cms-contact-phone data-cms-prefix="☎ ">☎ 0391 / 61068972</a>
             <span data-cms-contact-address data-cms-prefix="📍 ">📍 Altes Fischerufer 49/50 in 39104 Magdeburg</span>
           </div>
         </div>
@@ -92,7 +109,7 @@
     type="text"
     name="name"
     placeholder="Name"
-    data-i18n-placeholder="namePlaceholder"
+    data-i18n-placeholder="namePlaceholder" data-i18n-aria="namePlaceholder"
     required
   >
 
@@ -100,20 +117,18 @@
     type="email"
     name="email"
     placeholder="E-Mail"
-    data-i18n-placeholder="emailPlaceholder"
+    data-i18n-placeholder="emailPlaceholder" data-i18n-aria="emailPlaceholder"
     required
   >
 
   <textarea
     name="nachricht"
     placeholder="Nachricht"
-    data-i18n-placeholder="messagePlaceholder"
+    data-i18n-placeholder="messagePlaceholder" data-i18n-aria="messagePlaceholder"
     required
   ></textarea>
 
-  <p class="form-note" style="font-size:0.82rem;color:#64748b;line-height:1.5;margin:0;">
-    Informationen zum Datenschutz lesen Sie bitte <a href="datenschutz.html" style="color:var(--teal);font-weight:700;text-decoration:underline;">hier</a>.
-  </p>
+  <p class="form-note"><span data-i18n="formPrivacyLead">Informationen zum Datenschutz lesen Sie bitte hier:</span> <a data-cms-link="link-7" href="datenschutz.html" data-i18n="privacy">Datenschutz</a>.</p>
 
   <button class="submit" type="submit" data-i18n="sendBtn">
     Anfrage senden
@@ -129,12 +144,14 @@
 
 <footer>
   <span data-i18n="footerProject">ProBe · Projekt Berufsbegleitung</span>
-  <br>
-    <section class="funding-section">
+
+  <section class="funding-section">
   <p class="funding-title" data-i18n="fundedBy">Gefördert durch</p>
 
   <div class="funding-logos">
-    <img src="ms-logo.png" alt="">
+    <a data-cms-link="link-8" class="ministry-logo-viewport" href="https://ms.sachsen-anhalt.de/">
+      <img decoding="async" loading="lazy" data-cms-original="ms-logo.png" data-cms-image="image-1" src="/.netlify/images?url=/ms-logo.png&amp;w=620&amp;q=92" alt="Ministerium für Arbeit, Soziales, Gesundheit und Gleichstellung des Landes Sachsen-Anhalt">
+    </a>
 
   </div>
 </section>
@@ -143,15 +160,15 @@
   <p class="funding-title" data-i18n="inCooperationWith">In Kooperation mit</p>
 
   <div class="partner-main">
-    <img src="drk-logo.png" alt="DRK Landesverband Sachsen-Anhalt">
-    <img src="bpa-png.png" alt="Bundesverband privater Anbieter sozialer Dienste">
+    <img decoding="async" loading="lazy" data-cms-original="drk-logo.png" data-cms-image="image-2" src="/.netlify/images?url=/drk-logo.png&amp;w=520&amp;q=92" alt="DRK Landesverband Sachsen-Anhalt">
+    <img decoding="async" loading="lazy" data-cms-original="bpa-png.png" data-cms-image="image-3" src="/.netlify/images?url=/bpa-png.png&amp;w=520&amp;q=92" alt="Bundesverband privater Anbieter sozialer Dienste">
   </div>
 
   <div class="partner-regions">
-    <img src="drkalt.png" alt="DRK Kreisverband Altmark">
-    <img src="drkbö.png" alt="DRK Kreisverband Börde">
-    <img src="drkjl.png" alt="DRK Regionalverband Magdeburg–Jerichower Land">
-    <img src="drkwnz.png" alt="DRK Kreisverband Wanzleben">
+    <img decoding="async" loading="lazy" data-cms-original="drkalt.png" data-cms-image="image-4" src="/.netlify/images?url=/drkalt.png&amp;w=520&amp;q=92" alt="DRK Kreisverband Altmark">
+    <img decoding="async" loading="lazy" data-cms-original="drkbö.png" data-cms-image="image-5" src="/.netlify/images?url=/drkbö.png&amp;w=520&amp;q=92" alt="DRK Kreisverband Börde">
+    <img decoding="async" loading="lazy" data-cms-original="drkjl.png" data-cms-image="image-6" src="/.netlify/images?url=/drkjl.png&amp;w=520&amp;q=92" alt="DRK Regionalverband Magdeburg–Jerichower Land">
+    <img decoding="async" loading="lazy" data-cms-original="drkwnz.png" data-cms-image="image-7" src="/.netlify/images?url=/drkwnz.png&amp;w=520&amp;q=92" alt="DRK Kreisverband Wanzleben">
   </div>
 </div>
 
@@ -160,25 +177,22 @@
 </span>
 
 <div class="footer-links">
-    <a href="https://instagram.com/probe.sachsenanhalt"
+  <a href="downloads.html" data-i18n="materialsNav">Materialien</a>
+  <a data-cms-link="link-9" href="netzwerk.html" data-i18n="networkNav">Netzwerk</a>
+    <a data-cms-link="link-10" href="https://instagram.com/probe.sachsenanhalt"
    target="_blank"
    class="social-link">
    Instagram
 </a>
-  <a href="impressum.html" data-i18n="imprint">Impressum</a>
-  <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
+  <a data-cms-link="link-11" href="impressum.html" data-i18n="imprint">Impressum</a>
+  <a data-cms-link="link-12" href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
 </div>
 </footer>
 <script src="js/translations.js"></script>
+<script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
 
-<script>
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mainNav = document.querySelector(".main-nav");
 
-  menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-</script>
 </body>
 </html>
+

@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "visible": true,
+      "file": "/uploads/probe-teilnehmendenflyer-de.pdf",
+      "translations": {
+        "de": {
+          "title": "Flyer für Teilnehmende",
+          "description": "PDF · 445 KB · Deutsch"
+        },
+        "en": {
+          "title": "Flyer for participants",
+          "description": "PDF · 445 KB · German"
+        },
+        "ar": {
+          "title": "منشور للمشاركين",
+          "description": "PDF · 445 KB · الألمانية"
+        },
+        "ru": {
+          "title": "Буклет для участников",
+          "description": "PDF · 445 KB · Немецкий"
+        },
+        "tr": {
+          "title": "Katılımcılar için broşür",
+          "description": "PDF · 445 KB · Almanca"
+        },
+        "uk": {
+          "title": "Буклет для учасників",
+          "description": "PDF · 445 KB · Німецька"
+        },
+        "vi": {
+          "title": "Tờ giới thiệu dành cho người tham gia",
+          "description": "PDF · 445 KB · Tiếng Đức"
+        }
+      }
+    },
+    {
+      "visible": true,
+      "file": "/uploads/probe-einrichtungsflyer-de.pdf",
+      "translations": {
+        "de": {
+          "title": "Flyer für Einrichtungen",
+          "description": "PDF · 742 KB · Deutsch"
+        },
+        "en": {
+          "title": "Flyer for care providers",
+          "description": "PDF · 742 KB · German"
+        },
+        "ar": {
+          "title": "منشور للمؤسسات",
+          "description": "PDF · 742 KB · الألمانية"
+        },
+        "ru": {
+          "title": "Буклет для учреждений",
+          "description": "PDF · 742 KB · Немецкий"
+        },
+        "tr": {
+          "title": "Kurumlar için broşür",
+          "description": "PDF · 742 KB · Almanca"
+        },
+        "uk": {
+          "title": "Буклет для закладів",
+          "description": "PDF · 742 KB · Німецька"
+        },
+        "vi": {
+          "title": "Tờ giới thiệu dành cho cơ sở chăm sóc",
+          "description": "PDF · 742 KB · Tiếng Đức"
+        }
+      }
+    }
+  ]
+}

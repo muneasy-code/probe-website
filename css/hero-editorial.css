@@ -1,0 +1,167 @@
+/* ProBe desktop opening: editorial, photo-led and calm.
+   Mobile target-group navigation stays unchanged. */
+@media (min-width: 821px) {
+  /* News remains available below the main offer, without a moving ticker. */
+  body.page-home .news-ticker { display: none !important; }
+  body.page-home .campaign-hero {
+    display: block;
+    padding: clamp(24px, 3vw, 46px) 0 clamp(28px, 4vw, 54px);
+    min-height: 0;
+    background: #fff;
+    color: #193b58;
+  }
+  body.page-home .campaign-hero-grid {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    width: min(94%, 1380px);
+    max-width: 1380px;
+    min-height: clamp(470px, 40vw, 570px);
+    padding: 0;
+    margin-inline: auto;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #f3f8f6;
+    gap: 0;
+  }
+  body.page-home .campaign-hero-copy,
+  html[dir="rtl"] body.page-home .campaign-hero-copy {
+    position: relative;
+    z-index: 3;
+    width: 43%;
+    max-width: 590px;
+    margin: 0;
+    padding: clamp(28px, 4vw, 64px);
+    padding-inline-end: 0;
+    box-sizing: border-box;
+    text-align: start;
+  }
+  body.page-home .campaign-hero-copy > * {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  body.page-home .campaign-hero .campaign-eyebrow {
+    display: block;
+    color: #16766e;
+    font-size: .79rem;
+    font-weight: 650;
+    letter-spacing: .045em;
+    text-transform: none;
+    line-height: 1.4;
+    margin: 0 0 18px;
+  }
+  body.page-home .campaign-hero .campaign-eyebrow::before { display: none; }
+  body.page-home .campaign-hero h1,
+  html[dir="rtl"] body.page-home .campaign-hero h1 {
+    max-width: none;
+    margin: 0;
+    color: #193b58;
+    font-family: inherit;
+    font-size: clamp(2.15rem, 3.05vw, 3.65rem);
+    font-weight: 690;
+    line-height: 1.13;
+    letter-spacing: -.038em;
+    text-transform: none !important;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+  }
+  body.page-home .campaign-hero h1 span { color: #14796f; font-weight: inherit; }
+  html[dir="rtl"] body.page-home .campaign-hero h1 { letter-spacing: normal; line-height: 1.35; }
+  body.page-home .campaign-lead,
+  html[dir="rtl"] body.page-home .campaign-lead {
+    max-width: 470px;
+    margin: 21px 0 0;
+    color: #3c5260;
+    font-size: clamp(1rem, 1.16vw, 1.12rem);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+  body.page-home .campaign-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    margin: 26px 0 0;
+  }
+  body.page-home .campaign-hero .campaign-button {
+    min-height: 48px;
+    padding: 12px 17px;
+    border-radius: 10px;
+    gap: 13px;
+    font-size: .91rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-transform: none;
+    box-shadow: none;
+    text-decoration: none;
+    white-space: normal;
+    text-align: start;
+  }
+  body.page-home .campaign-hero .campaign-button-primary {
+    background: #14796f; border-color: #14796f; color: #fff;
+  }
+  body.page-home .campaign-hero .campaign-button-primary:hover { background: #0e655d; }
+  body.page-home .campaign-hero .campaign-button-secondary {
+    background: transparent; border-color: #95b0b4; color: #193b58;
+  }
+  body.page-home .campaign-hero .campaign-button-secondary:hover { background: #fff; }
+  body.page-home .campaign-hero .campaign-button:focus-visible { outline: 3px solid #193b58; outline-offset: 3px; }
+  body.page-home .campaign-hero-media,
+  html[dir="rtl"] body.page-home .campaign-hero-media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 66%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #f3f8f6;
+    z-index: 0;
+  }
+  body.page-home .campaign-hero-media picture { position: absolute; inset: 0; }
+  body.page-home .campaign-hero-media img,
+  html[dir="rtl"] body.page-home .campaign-hero-media img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 70% center;
+    filter: none; animation: none !important; transform: none !important;
+  }
+  body.page-home .campaign-hero-media::after {
+    background: linear-gradient(90deg, #f3f8f6 0%, rgba(243,248,246,.98) 9%, rgba(243,248,246,.82) 17%, rgba(243,248,246,.22) 29%, transparent 42%);
+    border: 0; pointer-events: none;
+  }
+  html[dir="rtl"] body.page-home .campaign-hero-media { inset: 0 auto 0 0; }
+  html[dir="rtl"] body.page-home .campaign-hero-media img { transform: scaleX(-1) !important; }
+  html[dir="rtl"] body.page-home .campaign-hero-media::after {
+    background: linear-gradient(270deg, #f3f8f6 0%, rgba(243,248,246,.98) 9%, rgba(243,248,246,.82) 17%, rgba(243,248,246,.22) 29%, transparent 42%);
+  }
+  body.page-home .audience-section { padding-top: clamp(28px, 4vw, 56px); }
+}
+@media (min-width: 821px) and (max-width: 1080px) {
+  body.page-home .campaign-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+    border-radius: 22px;
+  }
+  body.page-home .campaign-hero-copy,
+  html[dir="rtl"] body.page-home .campaign-hero-copy {
+    width: 100%; max-width: 720px; padding: 34px;
+  }
+  body.page-home .campaign-hero-media,
+  html[dir="rtl"] body.page-home .campaign-hero-media {
+    position: relative; inset: auto; width: 100%; height: clamp(300px, 45vw, 470px);
+  }
+  body.page-home .campaign-hero-media::after,
+  html[dir="rtl"] body.page-home .campaign-hero-media::after {
+    background: linear-gradient(180deg, #f3f8f6 0%, transparent 16%);
+  }
+  body.page-home .campaign-hero-media img,
+  html[dir="rtl"] body.page-home .campaign-hero-media img { object-position: center 45%; }
+}
+@media (max-width: 820px) {
+  /* Only the exceptional full-page mobile route shows this hero. */
+  body.page-home .campaign-hero h1 { text-transform: none !important; line-height: 1.12; }
+}
