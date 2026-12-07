@@ -1197,3 +1197,58 @@ body.page-news-archive main .cms-news-archive-section .news-preview-card > p:las
   }
   body.page-home .audience-grid .audience-card { min-height: 0; }
 }
+
+/* Tablet and phone: normal desktop photography, in the document flow.
+   One full-width column, including RTL; no absolute hero layers or cropped
+   mobile-only substitutions. Keep the approved desktop layout above 1100px. */
+@media (max-width: 1100px) {
+  html body main :is(.campaign-hero,.about-hero-v2,.support-hero-v2,.team-hero-v2) {
+    display: block !important; height: auto !important; min-height: 0 !important;
+    padding-block: 24px 36px !important; overflow: visible !important;
+  }
+  html body main :is(.campaign-hero,.about-hero-v2,.support-hero-v2,.team-hero-v2)
+    > :is(.campaign-hero-grid,.about-hero-grid,.support-hero-grid,.team-hero-grid) {
+    display: grid !important; grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto !important; align-items: start !important;
+    gap: clamp(20px,3vw,32px) !important; width: calc(100% - var(--editorial-gutter,20px) * 2) !important;
+    max-width: 100% !important; min-height: 0 !important; height: auto !important;
+    padding: 0 !important; margin-inline: auto !important; position: relative !important; overflow: visible !important;
+  }
+  html body main :is(.campaign-hero-grid,.about-hero-grid,.support-hero-grid,.team-hero-grid)
+    > :is(.campaign-hero-copy,.about-hero-copy,.support-hero-copy,.team-hero-copy,.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) {
+    grid-column: 1 / -1 !important; grid-row: auto !important; width: 100% !important;
+    max-width: none !important; min-width: 0 !important; height: auto !important;
+    min-height: 0 !important; position: relative !important; inset: auto !important;
+    transform: none !important; margin: 0 !important; box-sizing: border-box;
+    align-self: start !important; justify-self: stretch !important;
+  }
+  html body main :is(.campaign-hero-copy,.about-hero-copy,.support-hero-copy,.team-hero-copy) {
+    padding: 0 !important; text-align: start !important; order: 0;
+  }
+  html body main :is(.campaign-hero-copy,.about-hero-copy,.support-hero-copy,.team-hero-copy) :is(h1,p,.lead-text,.campaign-lead) {
+    max-width: 100% !important; white-space: normal !important; overflow-wrap: anywhere;
+  }
+  html body main :is(.campaign-hero-copy,.about-hero-copy,.support-hero-copy,.team-hero-copy) h1 {
+    font-size: clamp(2rem,5.1vw,3.8rem) !important; line-height: 1.13 !important;
+  }
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) {
+    padding: 0 !important; aspect-ratio: auto !important; order: 1;
+    background: transparent !important; overflow: hidden !important;
+  }
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) > picture {
+    position: static !important; display: block !important; width: 100% !important; height: auto !important;
+  }
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) img {
+    display: block !important; position: static !important; inset: auto !important;
+    width: 100% !important; max-width: 100% !important; height: auto !important;
+    max-height: none !important; min-height: 0 !important; aspect-ratio: auto !important;
+    object-fit: contain !important; object-position: center !important;
+    margin: 0 !important; transform: none !important; filter: none !important;
+  }
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map)::after {display:none!important}
+  html body main :is(.campaign-actions,.about-quickfacts,.zusatzinfo) {max-width:100%;flex-wrap:wrap}
+  html body main :is(.campaign-story-grid,.audience-grid,.home-support-grid,.support-columns,.two-col,.contact-panel-v2) {
+    grid-template-columns:minmax(0,1fr)!important; min-width:0!important;
+  }
+  html body main :is(.campaign-story-grid,.audience-grid,.home-support-grid,.support-columns,.two-col,.contact-panel-v2) > * {min-width:0;max-width:100%;grid-column:auto}
+}

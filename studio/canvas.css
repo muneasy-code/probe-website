@@ -155,3 +155,11 @@ main > [data-cms-hidden]{display:none!important}
 .vs-gallery[data-count="1"] > figure{height:100%}
 .vs-gallery[data-count="1"] .vs-crop{height:100%}
 .vs-edit [data-vs-pick] .vs-crop img{position:static}
+
+/* Keep the same responsive layout inside the visual editor. */
+@media(max-width:1100px){
+  html body main [data-vs-layout] :is(.campaign-hero-grid,.about-hero-grid,.support-hero-grid,.team-hero-grid,.campaign-story-grid){grid-template-columns:minmax(0,1fr)!important}
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) .vs-gallery,
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) .vs-gallery > figure,
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) .vs-crop{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+}
