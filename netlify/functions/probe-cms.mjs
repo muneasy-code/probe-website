@@ -9,7 +9,8 @@ import { randomUUID, createHmac, timingSafeEqual, scryptSync } from 'node:crypto
 
 const JSON_HEADERS = {'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};
 const REGION = 'eu-central-1';
-const IS_PRODUCTION = process.env.CONTEXT === 'production';
+// Netlify's build CONTEXT is not guaranteed in the function runtime.
+const IS_PRODUCTION = process.env.PROBE_CMS_LIVE_ENABLED === 'true' || process.env.CONTEXT === 'production';
 const IS_REDESIGN_PREVIEW = !IS_PRODUCTION && (
   process.env.CONTEXT === 'deploy-preview' || Boolean(process.env.PROBE_REDESIGN_SESSION_KEY)
 );
@@ -76,7 +77,7 @@ function normalize(raw) {
 }
 const blank = () => normalize({});
 const writable = () => mutationAllowed() &&
-  (process.env.CONTEXT !== 'production' || process.env.PROBE_CMS_LIVE_ENABLED === 'true');
+  (!IS_PRODUCTION || process.env.PROBE_CMS_LIVE_ENABLED === 'true');
 
 function cookieValue(req){
   const cookie=req.headers.get('cookie')||'';
@@ -111,7 +112,7 @@ function comparePassword(v){
   const expected=Buffer.from(hash,'hex');
   return actual.length===expected.length && timingSafeEqual(actual,expected);
 }
-const mutationAllowed=()=>Boolean(passwordHash()&&sessionKey()?.length>=32);
+const mutationAllowed=()=>Boolean(/^[^:]{8,100}:[0-9a-f]{128}$/i.test(passwordHash()||'')&&sessionKey()?.length>=32);
 const readJson=async (req)=>{
   if(Number(req.headers.get('content-length')||0)>MAX_DOC_SIZE)throw Error('Zu große Anfrage.');
   const text=await req.text();
@@ -190,7 +191,7 @@ export default async function handler(req) {
         media},200,{'content-disposition':'attachment; filename="ProBe-Freigabestand.json"'});
     }
     if(req.method==='GET' && url.searchParams.get('mode')==='session')
-      return reply({authenticated:sessionOk(req),configured:writable(),environment:process.env.CONTEXT === 'production'?'live':'test'});
+      return reply({authenticated:sessionOk(req),configured:writable(),environment:IS_PRODUCTION?'live':'test'});
     if(req.method==='GET' && url.searchParams.get('mode')==='media'){
       if(!sessionOk(req))return reply({error:'Nicht angemeldet.'},401);
       const local=await store().list({prefix:'media/'});
@@ -255,7 +256,7 @@ export default async function handler(req) {
         try { await store().setJSON(name,published.doc); }
         catch(error) { console.error('ProBe CMS: backup failed',error?.message); }
       }
-      return reply({ok:true,publishedAt:new Date().toISOString(),environment:process.env.CONTEXT === 'production'?'live':'test'});
+      return reply({ok:true,publishedAt:new Date().toISOString(),environment:IS_PRODUCTION?'live':'test'});
     }
     if(action==='restore'){
       const input=await readJson(req);
