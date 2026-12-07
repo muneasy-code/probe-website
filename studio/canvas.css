@@ -163,3 +163,25 @@ main > [data-cms-hidden]{display:none!important}
   html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) .vs-gallery > figure,
   html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.team-hero-map) .vs-crop{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
 }
+
+/* The visual canvas uses the public responsive rules, including edited galleries.
+   Do not let the generic gallery's intrinsic sizing recreate tall or narrow cards. */
+@media(max-width:1100px){
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.audience-card-media,.campaign-story-image) > .vs-gallery {
+    display:grid!important;position:relative!important;inset:auto!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    height:100%!important;min-height:0!important;margin:0!important;
+    overflow:hidden!important;
+  }
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.audience-card-media,.campaign-story-image) .vs-gallery > figure,
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.audience-card-media,.campaign-story-image) .vs-gallery .vs-crop {
+    position:relative!important;width:100%!important;min-width:0!important;
+    height:100%!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;overflow:hidden!important;
+  }
+  html body main :is(.campaign-hero-media,.about-hero-media,.support-hero-media,.audience-card-media) .vs-gallery .vs-crop img {
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;
+  }
+  html body main .campaign-story-image > .vs-gallery .vs-crop img {
+    position:static!important;height:auto!important;aspect-ratio:16/9!important;
+  }
+}
