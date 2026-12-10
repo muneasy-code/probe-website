@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/team-page-v2.css">
 <script defer src="js/light-images.js"></script>
 <link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/probe-interactive-map.css">
 <script defer src="js/navigation.js"></script>
 </head>
 
@@ -63,21 +64,38 @@
 
 <main id="main-content" tabindex="-1">
 
-<section class="team-hero team-hero-v2">
-  <div class="container team-hero-grid">
-    <div class="team-hero-copy">
-      <p class="label" data-i18n="teamPageLabel">Team</p>
-      <h1 data-i18n="teamHeroTitle">Ihre regionalen Ansprechpersonen</h1>
-      <p class="lead-text" data-i18n="teamHeroText">Persönliche Unterstützung für Menschen mit Migrationsgeschichte und Einrichtungen in den nördlichen Projektregionen Sachsen-Anhalts.</p>
-    </div>
-    <div class="team-hero-map">
-      <img data-cms-original="assets/probe-2026/regionen-magdeburg.webp" data-cms-image="image-8" src="assets/probe-2026/regionen-magdeburg.webp" loading="eager" decoding="async" alt="ProBe-Projektregionen mit Stendal, Haldensleben, Burg und Magdeburg">
-    </div>
-  </div>
-</section>
-
-<section class="content team-section">
+<section class="content team-section probe-region-section" id="regionen" aria-label="Regionale Ansprechpersonen finden">
   <div class="container">
+    <div class="probe-region-layout" id="probe-region-widget">
+      <div class="probe-map-title">
+        <span class="probe-section-kicker">UNSERE PROJEKTREGIONEN</span>
+        <h1>Ihre Region. Ihre Unterstützung. Ihre Ansprechperson.</h1>
+        <p>Klicken Sie auf Ihren Landkreis – oder wählen Sie rechts eine Region aus.</p>
+      </div>
+      <div class="probe-region-map-panel">
+        <div class="probe-region-widget">
+          <figure class="probe-map-figure">
+            <div class="probe-map-svg-host" id="probe-map-svg-host">
+              <img class="probe-map-fallback" data-cms-original="assets/probe-2026/regionen-magdeburg.webp" data-cms-image="image-8" src="assets/probe-2026/regionen-magdeburg.webp" loading="eager" decoding="async" alt="Die vier ProBe-Projektregionen A bis D in Sachsen-Anhalt">
+            </div>
+            <figcaption class="probe-map-caption">Kreisgrenzen: © GeoBasis-DE / BKG 2019, Stand 31.12.2018 (vereinfacht). <a href="https://github.com/opendatalab-de/simple-geodata-selector" target="_blank" rel="noopener noreferrer">Geodatenquelle</a> · <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener noreferrer">Datenlizenz Deutschland – Namensnennung 2.0</a></figcaption>
+          </figure>
+
+        </div>
+      </div>
+      <div class="probe-region-contacts-panel">
+        <div class="probe-region-contact-heading" aria-live="polite" aria-atomic="true">
+          <span class="probe-section-kicker" id="probe-map-status-kicker">IHRE ANSPRECHPERSON</span>
+          <h2 id="probe-map-status-title">Region A · Altmark / Stendal</h2>
+          <p id="probe-map-status-text">Ihre persönliche Berufsbegleitung vor Ort.</p>
+        </div>
+        <div class="probe-region-sidebar-label">REGION AUSWÄHLEN</div>
+        <div class="probe-map-picker" role="group" aria-label="ProBe-Projektregion auswählen">
+          <button type="button" data-probe-region="A" aria-pressed="true"><span class="probe-map-swatch">A</span><span class="probe-map-choice-copy"><strong>Altmark / Stendal</strong><small>Natalia Giesbrecht</small></span></button>
+          <button type="button" data-probe-region="B" aria-pressed="false"><span class="probe-map-swatch">B</span><span class="probe-map-choice-copy"><strong>Landkreis Börde</strong><small>Sascha Bornkampf</small></span></button>
+          <button type="button" data-probe-region="C" aria-pressed="false"><span class="probe-map-swatch">C</span><span class="probe-map-choice-copy"><strong>Jerichower Land</strong><small>Maren Körner</small></span></button>
+          <button type="button" data-probe-region="D" aria-pressed="false"><span class="probe-map-swatch">D</span><span class="probe-map-choice-copy"><strong>Magdeburg</strong><small>Annelie Neumann</small></span></button>
+        </div>
     <div class="team-grid" data-cms-team-list>
       <article class="team-card">
         <div class="team-card-header">
@@ -101,7 +119,7 @@
         <div class="team-card-header">
           <img decoding="async" loading="lazy" src="/.netlify/images?url=/annelie.png&amp;w=820&amp;q=87" alt="Annelie Neumann" class="team-photo">
           <div class="team-card-identity">
-            <p class="team-region" data-i18n="teamAnnelieRegion">BÖRDE & MAGDEBURG</p>
+            <p class="team-region" data-i18n="teamAnnelieRegion">MAGDEBURG</p>
             <h3 data-cms-text="text-1">Annelie Neumann</h3>
             <p class="team-role" data-i18n="teamAnnelieRole">Berufsbegleiterin, Standort Wanzleben</p>
           </div>
@@ -119,7 +137,7 @@
         <div class="team-card-header">
           <img decoding="async" loading="lazy" src="/.netlify/images?url=/probe-logo.png&amp;w=440&amp;q=94" alt="ProBe – Projekt Berufsbegleitung" class="team-photo team-photo--logo">
           <div class="team-card-identity">
-            <p class="team-region" data-i18n="teamPlaceholderRegion">JERICHOWER LAND & MAGDEBURG</p>
+            <p class="team-region" data-i18n="teamPlaceholderRegion">JERICHOWER LAND</p>
             <h3 data-i18n="teamPlaceholderName">Maren Körner</h3>
             <p class="team-role" data-i18n="teamPlaceholderRole">Berufsbegleiterin, Standort Burg</p>
           </div>
@@ -150,6 +168,10 @@
   <details class="team-details"><summary><span>Mehr über Sascha</span><span aria-hidden="true">＋</span></summary><div class="team-details-body"><p class="team-about" data-i18n="teamSaschaAbout">Als staatlich anerkannter Sozialarbeiter M.A. gilt mein fachliches Interesse unter anderem gesellschaftlichen Veränderungen und wie wir damit umgehen. Durch den demografischen, sozialen und wirtschaftlichen Wandel gewinnen besonders Berufe im Pflege- und Gesundheitswesen zunehmend an Bedeutung. Bereits heute zeigt sich, dass qualifizierte Fachkräfte aus dem Ausland unverzichtbar sind, um den wachsenden Anforderungen einer sich verändernden Gesellschaft gerecht zu werden. Die bedarfsgerechte Unterstützung von Menschen mit Migrationsgeschichte auf ihrem Weg in diese Berufsfelder eröffnet die Möglichkeit, Fachkräftesicherung und gelingende Integration sinnvoll miteinander zu verbinden. Als Berufsbegleiter im Landkreis Börde unterstütze ich bereits ausländische Auszubildende des DRK-Kreisverbandes auf ihrem Weg und verstehe diese anspruchsvolle Aufgabe als zukunftsorientiert und zugleich als große Chance, Integration im Alltag und im Beruf erlebbar zu machen.</p></div></details>
 </div>
       </article>
+    </div>
+        <p class="probe-map-empty" id="probe-map-empty" hidden>Für diese Region ist derzeit keine Ansprechperson hinterlegt. <a href="kontakt.html">Schreiben Sie uns.</a></p>
+        <p class="probe-region-help">Sie haben weitere Fragen? <a href="kontakt.html">Kontaktieren Sie das ProBe-Team.</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -205,6 +227,7 @@
 <script src="js/translations.js"></script>
 <script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
+<script src="js/probe-region-map.js"></script>
 
 
 </body>
