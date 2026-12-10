@@ -102,3 +102,18 @@
   .page-team .probe-region-contact-heading{height:232px!important;min-height:232px!important}
   .page-team .probe-region-contact-heading h2{font-size:clamp(1.5rem,5.5vw,2rem)!important}
 }
+
+
+/* Visual balance: both columns share the same top and bottom baseline on desktop.
+   The contact help link sits at the bottom, aligned with the map's license caption. */
+@media (min-width:771px){
+  .page-team .probe-region-layout{align-items:stretch!important}
+  .page-team .probe-region-map-panel,
+  .page-team .probe-region-map-panel > .probe-region-widget{
+    display:flex;flex-direction:column;min-height:0
+  }
+  .page-team .probe-region-map-panel > .probe-region-widget{flex:1}
+  .page-team .probe-map-figure{flex:1;min-height:0}
+  .page-team .probe-region-contacts-panel{align-self:stretch;height:100%}
+  .page-team .probe-region-help{margin: auto 4px 0!important;padding-top:18px}
+}
