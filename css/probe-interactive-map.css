@@ -117,3 +117,28 @@
   .page-team .probe-region-contacts-panel{align-self:stretch;height:100%}
   .page-team .probe-region-help{margin: auto 4px 0!important;padding-top:18px}
 }
+
+
+/* Real shared baseline: the introduction spans both columns above the map/contact row. */
+@media (min-width:771px) {
+  .page-team .probe-region-layout > .probe-map-title {
+    grid-column:1 / -1;
+    margin:0!important;
+  }
+  .page-team .probe-region-layout {
+    row-gap:24px!important;
+  }
+  .page-team .probe-region-map-panel,
+  .page-team .probe-region-contacts-panel {
+    align-self:stretch;
+  }
+}
+@media (max-width:770px) {
+  .page-team .probe-region-layout > .probe-map-title {
+    grid-column:1;
+    margin:0!important;
+  }
+  .page-team .probe-region-layout {
+    row-gap:20px!important;
+  }
+}
