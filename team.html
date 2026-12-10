@@ -76,13 +76,13 @@
 
 <section class="content team-section probe-region-section" id="regionen" aria-label="Regionale Ansprechpersonen finden">
   <div class="container">
-    <div class="probe-region-layout">
+    <div class="probe-region-layout" id="probe-region-widget">
       <div class="probe-region-map-panel">
-        <div class="probe-region-widget" id="probe-region-widget">
+        <div class="probe-region-widget">
           <div class="probe-map-title">
             <span class="probe-section-kicker">UNSERE PROJEKTREGIONEN</span>
-            <h2>Finden Sie Ihre Region.</h2>
-            <p>Wählen Sie Ihren Landkreis auf der Karte oder eine Region aus der Liste.</p>
+            <h2>Ihre Region. Ihre Unterstützung.</h2>
+            <p>Klicken Sie auf Ihren Landkreis – oder wählen Sie rechts eine Region aus.</p>
           </div>
           <figure class="probe-map-figure">
             <div class="probe-map-svg-host" id="probe-map-svg-host">
@@ -90,12 +90,7 @@
             </div>
             <figcaption class="probe-map-caption">Kreisgrenzen: © GeoBasis-DE / BKG 2019, Stand 31.12.2018 (vereinfacht). <a href="https://github.com/opendatalab-de/simple-geodata-selector" target="_blank" rel="noopener noreferrer">Geodatenquelle</a> · <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener noreferrer">Datenlizenz Deutschland – Namensnennung 2.0</a></figcaption>
           </figure>
-          <div class="probe-map-picker" role="group" aria-label="ProBe-Projektregion auswählen">
-            <button type="button" data-probe-region="A" aria-pressed="false"><span class="probe-map-swatch">A</span><span>Altmark / Stendal</span></button>
-            <button type="button" data-probe-region="B" aria-pressed="false"><span class="probe-map-swatch">B</span><span>Börde</span></button>
-            <button type="button" data-probe-region="C" aria-pressed="false"><span class="probe-map-swatch">C</span><span>Jerichower Land</span></button>
-            <button type="button" data-probe-region="D" aria-pressed="false"><span class="probe-map-swatch">D</span><span>Magdeburg</span></button>
-          </div>
+
         </div>
       </div>
       <div class="probe-region-contacts-panel">
@@ -103,6 +98,13 @@
           <span class="probe-section-kicker" id="probe-map-status-kicker">IHRE ANSPRECHPERSON</span>
           <h2 id="probe-map-status-title">Region A · Altmark / Stendal</h2>
           <p id="probe-map-status-text">Ihre persönliche Berufsbegleitung vor Ort.</p>
+        </div>
+        <div class="probe-region-sidebar-label">REGION AUSWÄHLEN</div>
+        <div class="probe-map-picker" role="group" aria-label="ProBe-Projektregion auswählen">
+          <button type="button" data-probe-region="A" aria-pressed="true"><span class="probe-map-swatch">A</span><span class="probe-map-choice-copy"><strong>Altmark / Stendal</strong><small>Natalia Giesbrecht</small></span></button>
+          <button type="button" data-probe-region="B" aria-pressed="false"><span class="probe-map-swatch">B</span><span class="probe-map-choice-copy"><strong>Landkreis Börde</strong><small>Sascha Bornkampf</small></span></button>
+          <button type="button" data-probe-region="C" aria-pressed="false"><span class="probe-map-swatch">C</span><span class="probe-map-choice-copy"><strong>Jerichower Land</strong><small>Maren Körner</small></span></button>
+          <button type="button" data-probe-region="D" aria-pressed="false"><span class="probe-map-swatch">D</span><span class="probe-map-choice-copy"><strong>Magdeburg</strong><small>Annelie Neumann</small></span></button>
         </div>
     <div class="team-grid" data-cms-team-list>
       <article class="team-card">
@@ -178,6 +180,7 @@
       </article>
     </div>
         <p class="probe-map-empty" id="probe-map-empty" hidden>Für diese Region ist derzeit keine Ansprechperson hinterlegt. <a href="kontakt.html">Schreiben Sie uns.</a></p>
+        <p class="probe-region-help">Sie haben weitere Fragen? <a href="kontakt.html">Kontaktieren Sie das ProBe-Team.</a></p>
       </div>
     </div>
   </div>
