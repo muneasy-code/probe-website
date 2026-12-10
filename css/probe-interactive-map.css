@@ -137,3 +137,25 @@
     row-gap:20px!important;
   }
 }
+
+
+/* Hotfix: keep contact cards completely stationary on pointer hover.
+   Legacy team styles contained lift/transition effects that are unsuitable
+   for the new CMS-powered single-contact region selector. */
+.page-team .probe-region-contacts-panel .team-card,
+.page-team .probe-region-contacts-panel .team-card:hover,
+.page-team .probe-region-contacts-panel .team-card:focus-within {
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  transition: none !important;
+  animation: none !important;
+}
+.page-team .probe-region-contacts-panel .team-card .team-photo,
+.page-team .probe-region-contacts-panel .team-card .team-photo:hover,
+.page-team .probe-region-contacts-panel .team-card .team-card-header {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
