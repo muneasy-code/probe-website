@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/team-page-v2.css">
 <script defer src="js/light-images.js"></script>
 <link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/probe-interactive-map.css">
 <script defer src="js/navigation.js"></script>
 </head>
 
@@ -71,7 +72,26 @@
       <p class="lead-text" data-i18n="teamHeroText">Persönliche Unterstützung für Menschen mit Migrationsgeschichte und Einrichtungen in den nördlichen Projektregionen Sachsen-Anhalts.</p>
     </div>
     <div class="team-hero-map">
-      <img data-cms-original="assets/probe-2026/regionen-magdeburg.webp" data-cms-image="image-8" src="assets/probe-2026/regionen-magdeburg.webp" loading="eager" decoding="async" alt="ProBe-Projektregionen mit Stendal, Haldensleben, Burg und Magdeburg">
+      <div class="probe-region-widget" id="probe-region-widget">
+        <figure class="probe-map-figure">
+          <div class="probe-map-svg-host" id="probe-map-svg-host">
+            <img class="probe-map-fallback" data-cms-original="assets/probe-2026/regionen-magdeburg.webp" data-cms-image="image-8" src="assets/probe-2026/regionen-magdeburg.webp" loading="eager" decoding="async" alt="Die vier ProBe-Projektregionen A bis D in Sachsen-Anhalt">
+          </div>
+          <figcaption class="probe-map-caption">Kreisgrenzen: © GeoBasis-DE / BKG 2019, Stand 31.12.2018 (vereinfacht). <a href="https://github.com/opendatalab-de/simple-geodata-selector" target="_blank" rel="noopener noreferrer">Geodatenquelle</a> · <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener noreferrer">Datenlizenz Deutschland – Namensnennung 2.0</a></figcaption>
+        </figure>
+        <div class="probe-map-picker" role="group" aria-label="ProBe-Projektregion auswählen">
+          <button type="button" data-probe-region="A" aria-pressed="false"><span class="probe-map-swatch">A</span><span>Altmark / Stendal</span></button>
+          <button type="button" data-probe-region="B" aria-pressed="false"><span class="probe-map-swatch">B</span><span>Börde</span></button>
+          <button type="button" data-probe-region="C" aria-pressed="false"><span class="probe-map-swatch">C</span><span>Jerichower Land</span></button>
+          <button type="button" data-probe-region="D" aria-pressed="false"><span class="probe-map-swatch">D</span><span>Magdeburg</span></button>
+        </div>
+        <div class="probe-map-status" id="probe-map-status" aria-live="polite" aria-atomic="true">
+          <span class="probe-map-status-kicker" id="probe-map-status-kicker">DEINE REGION · DEINE UNTERSTÜTZUNG</span>
+          <strong id="probe-map-status-title">Wo brauchst du Unterstützung?</strong>
+          <p id="probe-map-status-text">Wähle eine Region auf der Karte oder in der Liste.</p>
+          <div class="probe-map-contact-links" id="probe-map-contact-links"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -205,6 +225,7 @@
 <script src="js/translations.js"></script>
 <script src="js/page-content.js"></script>
 <script src="js/cms-content.js"></script>
+<script src="js/probe-region-map.js"></script>
 
 
 </body>
